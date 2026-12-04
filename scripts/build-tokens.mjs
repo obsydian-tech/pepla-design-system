@@ -46,6 +46,20 @@ export function resolvedThemes() {
   return { light: L, dark: D };
 }
 
+// Sized stand-in for Manrope: until the web font arrives, text sets at about the same width and line height
+// (measured against Manrope 800), so the swap does not move the page. Arial Bold and Liberation Sans Bold are metric twins.
+const FALLBACK_FACE = `/* Sized stand-in for Manrope, shown until the web font arrives. */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 700 800;
+  size-adjust: 102.2%;
+  ascent-override: 104.7%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+`;
+
 function build() {
   const { light: L, dark: D } = resolvedThemes();
   const files = {};
@@ -80,7 +94,7 @@ function build() {
     typeVars.push([`font.${name}`, `${w} ${px(size)}/${px(line)} ${fam[f]}`]);
     typeVars.push([`font.${name}.tracking`, track]);
   }
-  files['typography.css'] = HEAD('type tokens (font shorthand + tracking per style)') + block(':root', typeVars) +
+  files['typography.css'] = HEAD('type tokens (font shorthand + tracking per style)') + FALLBACK_FACE + '\n' + block(':root', typeVars) +
     '\n/* Optional utility classes; components use the variables directly. */\n' + classes.join('\n') + '\n';
 
   files['spacing.css'] = HEAD('space and layout tokens') + block(':root', [...Object.entries(F.space), ...Object.entries(F.layout)]) +

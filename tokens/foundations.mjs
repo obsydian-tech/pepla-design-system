@@ -4,7 +4,7 @@ import { siteMotion, siteLayout, siteType, siteShape } from './site.mjs';
 export { siteType };
 
 export const fonts = {
-  'font.family.display': '"Manrope", "Inter", system-ui, sans-serif',
+  'font.family.display': '"Manrope", "Manrope Fallback", "Inter", system-ui, sans-serif',
   'font.family.body': '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif',
   'font.family.code': 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
   'font.weight.regular': '400',
