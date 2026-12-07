@@ -26,6 +26,7 @@ A radio group picks exactly one option from two to six that should all be visibl
 | `pp-radio` | Most single choices, stacked | For a setting that applies at once (use Toggle or a segmented button) |
 | `pp-field__options--inline` | Two or three very short options: "Yes" and "No" | When labels are longer than two words |
 | `pp-radio--tile` | Choices that each need a sentence, on onboarding and setup screens | In dense drawers and tables |
+| `pp-field__options--2` | One group of tiles in two columns (one column on a phone), such as a four-choice decision; put all choices in ONE group with one `name` | One single-choice group per tile |
 
 ## States
 
