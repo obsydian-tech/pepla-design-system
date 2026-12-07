@@ -97,6 +97,8 @@ button: {
 
 `p-button [loading]` maps to the working state; never use PrimeNG's own loading icon.
 
+On a phone (up to 767px wide) a small text button is as tall as a small field, 48px. Icon-only and link-look small buttons stay 32px, and keep their 44px tap area on touch screens.
+
 ## In Naleko People today
 
 The registration form's "Register employee", candidate workspace "Advance stage", and the drawers' "Save" and "Cancel" pairs. Today these mix `p-button` severities with hand-styled `.btn-primary` classes and four different blues.

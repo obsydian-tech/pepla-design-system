@@ -87,6 +87,10 @@ Field has no PrimeNG component; it wraps them. Do not use `p-floatlabel` or `p-i
 message: { root: { class: 'pp-field__error' } }   // when p-message is used for field errors
 ```
 
+## Label beside a picker, in a filter row
+
+In a filter row the label sits to the left of a small picker, on one line: `pp-inline pp-gap-075`, then `label.pp-text.pp-text--small.pp-text--subtle` with `for` pointing at the picker, then a `pp-select--small pp-select--fit` picker. No new class: these already exist.
+
 ## In Naleko People today
 
 The new employee registration form (591 lines of template), candidate create, and every TalentFlow config drawer. Each lays out its own labels, help text and errors.
