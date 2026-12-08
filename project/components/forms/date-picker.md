@@ -2,7 +2,7 @@
 name: Date picker
 group: forms
 status: ready
-classes: pp-date-picker, pp-date-picker__panel
+classes: pp-date-picker, pp-date-picker__panel, pp-date-picker__panel--with-time, pp-date-picker__calendar, pp-date-picker__times, pp-date-picker__time
 primeng: DatePicker (p-datepicker, formerly p-calendar) — reference only (built without PrimeNG) — the app's date picker (`src/app/ds/forms/date-picker/`) is Naleko People's own calendar grid, following the WAI-ARIA date picker dialog pattern, placed with the Angular CDK overlay.
 replaces: p-calendar with default theme, input type="date", dates shown as 2026-11-03 or 11/03/2026
 ---
@@ -45,7 +45,7 @@ A date picker takes one date. People can type it or pick it from a calendar. Dat
 
 ## Content
 
-- Format: `3 Nov 2026`. With a time: `3 Nov 2026, 14:30` (24-hour).
+- Format: `3 Nov 2026`. With a time: `Tue 17 Nov 2026, 14:30` (24-hour, true weekday). See "Date and time".
 - Help says what the date is for and turns it into words: "Monday, in 12 days".
 - Errors say what is wrong and show the format: "November has 30 days. Check the date, for example 30 Nov 2026." For a date before the limit: "The start date cannot be in the past. Choose today or later."
 - Never put the format in the placeholder alone.
@@ -57,6 +57,23 @@ A date picker takes one date. People can type it or pick it from a calendar. Dat
 - The panel is `role="dialog"` labelled by the month title, which is a polite live region so month changes are announced.
 - Days are buttons in a `role="grid"` with full labels: "Monday 23 November 2026". Today adds ", today" and `aria-current="date"`; the chosen day has `aria-pressed="true"` (or `aria-selected` on a grid cell).
 - Weekday headings use `<abbr title>` with the full name.
+
+## Date and time
+
+One field that takes a day and a time, for things like an interview slot. It is the same Text field and `calendar-days` action; nothing else is added beside it.
+
+**Anatomy.** The panel is the date picker's panel with the modifier `pp-date-picker__panel--with-time`. It holds the calendar (`pp-date-picker__calendar`: header, weekdays, days, optional footer) and a **Time list** (`pp-date-picker__times`): a listbox named "Time" with one option (`pp-date-picker__time`) per time, 24-hour, such as `10:00`. The page gives the list of times, so the part does not decide the steps. On screens wider than 767 px the Time list sits beside the calendar. Up to 767 px the panel is the bottom sheet described above, and the Time list sits under the calendar inside the sheet and scrolls inside itself, so nothing scrolls sideways at 390 px.
+
+**Behaviour.**
+- Typing is always allowed. Accept the date forms above, with an optional weekday in front (ignored, so a wrong weekday does not block a correct date) and an optional time after a comma or a space, as `10:00` or `9:30`. On blur, rewrite the value as `Tue 17 Nov 2026, 10:00`.
+- The panel opens from the button, or with Alt + Down arrow, as for the date picker. Choosing a day keeps the panel open until a time is chosen; choosing a time keeps it open until a day is chosen. When both are set the panel closes and focus returns to the field. When only one is set, focus moves to the missing part. There is no Done button.
+- In the Time list, Up and Down arrows move by one time, Home and End to the first and last, Enter or Space chooses, Escape closes and returns focus to the field.
+- The value is a day plus a time (`10:00`), not one date with hours, so a time zone or summer-time shift in the person's browser cannot move the time.
+- One message at a time under the field.
+
+**Content.** The text reads `Tue 17 Nov 2026, 10:00`: short weekday, day, month, year, a comma, then the 24-hour time. The weekday is the true weekday of that date. A day with no time yet reads `Tue 17 Nov 2026`. The help text and error lines are written by the page that uses the field.
+
+**Accessibility.** The action's name is "Choose date and time" (the field's label in lower case, as for the date picker), with `aria-haspopup="dialog"` and `aria-expanded`. The Time list is `role="listbox"` with `aria-label="Time"`; each time is `role="option"` with `aria-selected`. The calendar is as described for the date picker.
 
 ## PrimeNG mapping
 
