@@ -131,7 +131,7 @@ export const light = {
   'color.brand.mint': '{mint.500}',
 
   // ---- Elevation
-  'elevation.surface': '#faf7f2',
+  'elevation.surface': '#ffffff',
   'elevation.surface.hovered': '#f4efe7',
   'elevation.surface.pressed': '#eee8de',
   'elevation.surface.sunken': '#f3eee5',

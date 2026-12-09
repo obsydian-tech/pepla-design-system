@@ -22,9 +22,9 @@ A card groups everything about one thing: a person, a document, a task, a settin
 
 | Class | Use | Never |
 | --- | --- | --- |
-| `pp-card` | A standalone object on the cream page | Inside another card |
+| `pp-card` | A standalone object on the white page | Inside another card |
 | `pp-card--compact` | Dense lists of cards, sidebar panels | For the main object of a page |
-| `pp-card--sunken` | A quiet group inside a raised area, such as a settings block in a drawer | On the cream page (it disappears) |
+| `pp-card--sunken` | A quiet group inside a raised area, such as a settings block in a drawer | On the white page (it disappears) |
 | `pp-card--overlay` | Something that floats: a proposal shown over a list | Static page content |
 | `pp-card--interactive` | The whole card opens something | When the card also holds other buttons; then only the title is a link |
 | `pp-card--selected` | Chosen option in a set of cards (a template, a plan) | For highlighting importance |
@@ -72,4 +72,4 @@ Document detail card, laptop and access card, hiring-manager task card, AI templ
 
 - **Do** use a card to set one object apart. **Don't** card every section of a page.
 - **Do** keep one action in the header. **Don't** add a row of five icon buttons.
-- **Do** use borders on the cream page. **Don't** add drop shadows to static cards.
+- **Do** use borders on the white page. **Don't** add drop shadows to static cards.
