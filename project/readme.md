@@ -87,7 +87,7 @@ The Angular app runs the same rules on its templates and stylesheets, plus a ban
 
 ## Visual foundations
 
-- **Ground** is cream (`--elevation-surface`), cards and panels are white (`--elevation-surface-raised`), overlays are white with the overlay shadow. Dark theme swaps to ink-night surfaces.
+- **Ground** is white (`--elevation-surface`), cards and panels are white (`--elevation-surface-raised`), overlays are white with the overlay shadow. Dark theme swaps to ink-night surfaces.
 - **Type:** Manrope 700/800 for display, the four largest headings and metrics; Inter for everything else. Never Manrope below 16px.
 - **Shape:** buttons, chips and lozenges are pills (`--radius-full`); tags are 8px rounded rectangles so they never read as a status; fields 12px; cards 16px; dialogs 24px.
 - **Shadows** are ink-tinted, never black; most surfaces separate by colour and a 1px border, not shadow.
