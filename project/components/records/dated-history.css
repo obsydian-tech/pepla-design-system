@@ -1,0 +1,16 @@
+/* Dated history: lines with a date range, newest start first (job and pay). Spec: dated-history.md
+   The root is a size container: below 600px the range sits above the title. */
+.pp-dated-history { container-type: inline-size; margin: 0; padding: 0; list-style: none; }
+.pp-dated-line { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) auto; align-items: start; gap: var(--space-050) var(--space-200); padding: var(--space-150) 0; border-bottom: var(--border-width) solid var(--color-border); font: var(--font-body); letter-spacing: var(--font-body-tracking); color: var(--color-text); }
+.pp-dated-line:last-child { border-bottom: 0; }
+.pp-dated-line__range { font: var(--font-body-small); letter-spacing: var(--font-body-small-tracking); color: var(--color-text-subtle); }
+.pp-dated-line__body { display: flex; flex-direction: column; gap: var(--space-025); min-width: 0; }
+.pp-dated-line__title { font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); overflow-wrap: anywhere; }
+.pp-dated-line__meta { font: var(--font-body-small); letter-spacing: var(--font-body-small-tracking); color: var(--color-text-subtle); }
+.pp-dated-line__value { min-width: 0; }
+.pp-dated-line__status { justify-self: end; }
+
+@container (max-width: 599px) {
+  .pp-dated-line { grid-template-columns: minmax(0, 1fr) auto; }
+  .pp-dated-line__range { grid-column: 1 / -1; }
+}

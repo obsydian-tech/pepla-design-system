@@ -1,0 +1,14 @@
+/* Section card: one section of a record that switches between showing and editing. Spec: section-card.md
+   Built on Card, Description list, Field and Button. The root is a size container: below 600px
+   Save and Cancel stack full width, Save first. */
+.pp-section-card { container-type: inline-size; }
+.pp-section-card__form { display: flex; flex-direction: column; gap: var(--space-200); min-width: 0; margin: 0; }
+.pp-section-card__fields { display: flex; flex-direction: column; gap: var(--space-200); min-width: 0; }
+.pp-section-card__message { margin: 0; }
+.pp-section-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-100); padding-top: var(--space-200); border-top: var(--border-width) solid var(--color-border); }
+.pp-section-card__note { margin: 0; font: var(--font-body-small); letter-spacing: var(--font-body-small-tracking); color: var(--color-text-subtle); }
+
+@container (max-width: 599px) {
+  .pp-section-card__actions { flex-direction: column; align-items: stretch; }
+  .pp-section-card__actions > .pp-button { width: 100%; justify-content: center; }
+}

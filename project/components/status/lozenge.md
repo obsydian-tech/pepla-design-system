@@ -38,6 +38,25 @@ There is no coral lozenge. Coral is warmth, never a status (rule 3).
 | (default) | 24px | Tables, lists, cards |
 | `pp-lozenge--large` | 32px | Page headers and the top of a record |
 
+## Record statuses
+
+The employee record uses these words. They add no class: each is a Lozenge with the appearance and icon shown, and the record's header adds `pp-lozenge--large`.
+
+| Status | Word | Appearance | Icon |
+| --- | --- | --- | --- |
+| Person | New employee | `pp-lozenge--information` | `user-plus` |
+| Person | Active | `pp-lozenge--success` | `circle-check` |
+| Person | On notice | `pp-lozenge--warning` | `clock` |
+| Person | Left | neutral (`pp-lozenge`) | `circle-slash` |
+| Person | Withdrawn | neutral (`pp-lozenge`) | `circle-x` |
+| Request | Waiting for HR | `pp-lozenge--information` | `info` |
+| Request | Approved | `pp-lozenge--success` | `circle-check` |
+| Request | Declined | neutral (`pp-lozenge`) | `circle-x` |
+| Request | Cancelled | neutral (`pp-lozenge`) | `circle-slash` |
+
+- No record status is ever red. Leaving or a decline is not an error.
+- "New employee" may carry the onboarding step beside it in subtle text. The step words belong to the screen.
+
 ## States
 
 | State | How |

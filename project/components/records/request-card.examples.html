@@ -1,0 +1,161 @@
+<section data-example="Full, for HR: now, asked for, proof, and the decision">
+  <article class="pp-card pp-request-card pp-measure-form" aria-labelledby="rc-1-t">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-1-t">Thandi Mokoena asked to change the bank account</h3><p class="pp-card__subtitle">Asked 10 Dec 2026, 18:40 · from My details</p></div>
+      <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Now</dt><dd><span class="pp-masked"><span class="pp-masked__value" id="rc-1-now" aria-label="Bank account hidden">FNB · •••• 4417</span><button class="pp-button pp-button--link pp-button--small" type="button" aria-describedby="rc-1-now">Show</button></span></dd>
+      <dt>Asked for</dt><dd><span class="pp-masked"><span class="pp-masked__value" id="rc-1-new" aria-label="Bank account hidden">Capitec · •••• 9035</span><button class="pp-button pp-button--link pp-button--small" type="button" aria-describedby="rc-1-new">Show</button></span></dd>
+      <dt>Proof</dt><dd><a href="#proof">Bank letter, 10 Dec 2026.pdf</a></dd>
+    </dl>
+    <form class="pp-request-card__decide" aria-label="Decide this request">
+      <div class="pp-field">
+        <label class="pp-field__label" for="rc-1-reason">Reason, if you decline</label>
+        <textarea class="pp-textarea" id="rc-1-reason" rows="2"></textarea>
+      </div>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--primary" type="button">Approve</button>
+        <button class="pp-button pp-button--default" type="button">Decline</button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="With a checks slot">
+  <article class="pp-card pp-request-card pp-measure-form" aria-labelledby="rc-2-t">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-2-t">Thandi Mokoena asked to change the bank account</h3><p class="pp-card__subtitle">Asked 10 Dec 2026, 18:40 · from My details</p></div>
+      <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Now</dt><dd>FNB · •••• 4417</dd>
+      <dt>Asked for</dt><dd>Capitec · •••• 9035</dd>
+      <dt>Proof</dt><dd><a href="#proof-2">Bank letter, 10 Dec 2026.pdf</a></dd>
+    </dl>
+    <div class="pp-request-card__checks">
+      <p class="pp-inline-message pp-inline-message--agent"><i data-lucide="sparkles"></i><span>Checked by Batsi. Account holder name matches the record.</span></p>
+    </div>
+  </article>
+</section>
+<section data-example="Deciding: Approve is working and presses do nothing more">
+  <article class="pp-card pp-request-card pp-measure-form" aria-labelledby="rc-3-t">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-3-t">Thandi Mokoena asked to change the bank account</h3><p class="pp-card__subtitle">Asked 10 Dec 2026, 18:40 · from My details</p></div>
+      <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Now</dt><dd>FNB · •••• 4417</dd>
+      <dt>Asked for</dt><dd>Capitec · •••• 9035</dd>
+      <dt>Proof</dt><dd><a href="#proof-3">Bank letter, 10 Dec 2026.pdf</a></dd>
+    </dl>
+    <form class="pp-request-card__decide" aria-label="Decide this request">
+      <div class="pp-field">
+        <label class="pp-field__label" for="rc-3-reason">Reason, if you decline</label>
+        <textarea class="pp-textarea" id="rc-3-reason" rows="2"></textarea>
+      </div>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--primary" type="button" aria-busy="true"><span>Approve</span><span class="pp-spinner pp-spinner--inverse" aria-hidden="true"></span></button>
+        <button class="pp-button pp-button--default" type="button" aria-busy="true"><span>Decline</span><span class="pp-spinner" aria-hidden="true"></span></button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="Decline without a reason, and a failed decision">
+  <article class="pp-card pp-request-card pp-measure-form" aria-labelledby="rc-4-t">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-4-t">Thandi Mokoena asked to change the bank account</h3><p class="pp-card__subtitle">Asked 10 Dec 2026, 18:40 · from My details</p></div>
+      <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Now</dt><dd>FNB · •••• 4417</dd>
+      <dt>Asked for</dt><dd>Capitec · •••• 9035</dd>
+      <dt>Proof</dt><dd><a href="#proof-4">Bank letter, 10 Dec 2026.pdf</a></dd>
+    </dl>
+    <form class="pp-request-card__decide" aria-label="Decide this request">
+      <p class="pp-inline-message pp-inline-message--error" role="alert"><i data-lucide="octagon-alert"></i><span>This could not be saved. Your changes are still here. Try again.</span></p>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rc-4-reason">Reason, if you decline</label>
+        <textarea class="pp-textarea" id="rc-4-reason" rows="2" aria-invalid="true" aria-describedby="rc-4-error"></textarea>
+        <div class="pp-field__error" id="rc-4-error"><i data-lucide="octagon-alert"></i><span>Write a reason to decline.</span></div>
+      </div>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--primary" type="button">Approve</button>
+        <button class="pp-button pp-button--default" type="button">Decline</button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="Compact, in a list or at the top of My details">
+  <div class="pp-stack pp-gap-150 pp-measure-form">
+    <article class="pp-card pp-card--compact pp-request-card pp-request-card--compact" aria-labelledby="rc-5-t">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-5-t">Your bank account change</h3></div>
+        <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+      </header>
+      <p class="pp-request-card__line">Sent 9 Dec. Your pay still goes to your current account until HR approves it.</p>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--default pp-button--small" type="button">View</button>
+        <button class="pp-button pp-button--subtle pp-button--small" type="button">Cancel request</button>
+      </div>
+    </article>
+    <article class="pp-card pp-card--compact pp-request-card pp-request-card--compact" aria-labelledby="rc-6-t">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-6-t">Thandi Mokoena asked to change the bank account</h3></div>
+        <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+      </header>
+      <p class="pp-request-card__line">Asked 10 Dec 2026, 18:40 · from My details</p>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--default pp-button--small" type="button">Open</button>
+      </div>
+    </article>
+  </div>
+</section>
+<section data-example="Decided: Approved, Declined with its reason, Cancelled">
+  <div class="pp-stack pp-gap-150 pp-measure-form">
+    <article class="pp-card pp-card--compact pp-request-card pp-request-card--compact" aria-labelledby="rc-7-t">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-7-t">Your bank account change</h3></div>
+        <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--success"><i data-lucide="circle-check"></i>Approved</span></div>
+      </header>
+      <p class="pp-request-card__line">Asked 3 Dec 2026, 09:12 · from My details</p>
+    </article>
+    <article class="pp-card pp-card--compact pp-request-card pp-request-card--compact" aria-labelledby="rc-8-t">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-8-t">Your bank account change</h3></div>
+        <div class="pp-card__aside"><span class="pp-lozenge"><i data-lucide="circle-x"></i>Declined</span></div>
+      </header>
+      <p class="pp-request-card__line">Asked 3 Dec 2026, 09:12 · from My details</p>
+      <p class="pp-request-card__reason">Reason: Wrong account</p>
+    </article>
+    <article class="pp-card pp-card--compact pp-request-card pp-request-card--compact" aria-labelledby="rc-9-t">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-9-t">Your bank account change</h3></div>
+        <div class="pp-card__aside"><span class="pp-lozenge"><i data-lucide="circle-slash"></i>Cancelled</span></div>
+      </header>
+      <p class="pp-request-card__line">Asked 3 Dec 2026, 09:12 · from My details</p>
+    </article>
+  </div>
+</section>
+<section data-example="On a phone: Approve above Decline, each the full width">
+  <article class="pp-card pp-request-card pp-measure-narrow" aria-labelledby="rc-10-t">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title" id="rc-10-t">Thandi Mokoena asked to change the bank account</h3><p class="pp-card__subtitle">Asked 10 Dec 2026, 18:40 · from My details</p></div>
+      <div class="pp-card__aside"><span class="pp-lozenge pp-lozenge--information"><i data-lucide="info"></i>Waiting for HR</span></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Now</dt><dd>FNB · •••• 4417</dd>
+      <dt>Asked for</dt><dd>Capitec · •••• 9035</dd>
+      <dt>Proof</dt><dd><a href="#proof-10">Bank letter, 10 Dec 2026.pdf</a></dd>
+    </dl>
+    <form class="pp-request-card__decide" aria-label="Decide this request on a phone">
+      <div class="pp-field">
+        <label class="pp-field__label" for="rc-10-reason">Reason, if you decline</label>
+        <textarea class="pp-textarea" id="rc-10-reason" rows="2"></textarea>
+      </div>
+      <div class="pp-request-card__actions">
+        <button class="pp-button pp-button--primary" type="button">Approve</button>
+        <button class="pp-button pp-button--default" type="button">Decline</button>
+      </div>
+    </form>
+  </article>
+</section>

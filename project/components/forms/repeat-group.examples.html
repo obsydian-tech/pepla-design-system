@@ -1,0 +1,113 @@
+<section data-example="Emergency contacts: one item, no Remove">
+  <div class="pp-repeat-group pp-measure-form" role="group" aria-label="Emergency contacts">
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 1</legend>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-1-name">Name</label>
+        <input class="pp-text-field" id="rg-1-name" type="text" value="Sizwe Mokoena" autocomplete="off">
+      </div>
+      <div class="pp-form-row">
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-1-rel">Relationship</label>
+          <input class="pp-text-field" id="rg-1-rel" type="text" value="Brother" autocomplete="off">
+        </div>
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-1-phone">Phone</label>
+          <input class="pp-text-field" id="rg-1-phone" type="tel" value="083 555 0192" autocomplete="off">
+        </div>
+      </div>
+    </fieldset>
+    <div class="pp-repeat-group__footer">
+      <button class="pp-button pp-button--default" type="button"><i data-lucide="plus"></i><span>Add another emergency contact</span></button>
+    </div>
+  </div>
+</section>
+<section data-example="Two items: each can be removed">
+  <div class="pp-repeat-group pp-measure-form" role="group" aria-label="Emergency contacts">
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 1</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 1"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-2-name-1">Name</label>
+        <input class="pp-text-field" id="rg-2-name-1" type="text" value="Sizwe Mokoena" autocomplete="off">
+      </div>
+      <div class="pp-form-row">
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-2-rel-1">Relationship</label>
+          <input class="pp-text-field" id="rg-2-rel-1" type="text" value="Brother" autocomplete="off">
+        </div>
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-2-phone-1">Phone</label>
+          <input class="pp-text-field" id="rg-2-phone-1" type="tel" value="083 555 0192" autocomplete="off">
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 2</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 2"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-2-name-2">Name</label>
+        <input class="pp-text-field" id="rg-2-name-2" type="text" value="Nomsa Mokoena" autocomplete="off">
+      </div>
+      <div class="pp-form-row">
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-2-rel-2">Relationship</label>
+          <input class="pp-text-field" id="rg-2-rel-2" type="text" value="Mother" autocomplete="off">
+        </div>
+        <div class="pp-field">
+          <label class="pp-field__label" for="rg-2-phone-2">Phone</label>
+          <input class="pp-text-field" id="rg-2-phone-2" type="tel" value="082 555 0143" autocomplete="off">
+        </div>
+      </div>
+    </fieldset>
+    <div class="pp-repeat-group__footer">
+      <button class="pp-button pp-button--default" type="button"><i data-lucide="plus"></i><span>Add another emergency contact</span></button>
+    </div>
+  </div>
+</section>
+<section data-example="At the limit: no Add button, a line says why">
+  <div class="pp-repeat-group pp-measure-form" role="group" aria-label="Emergency contacts">
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 1</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 1"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-3-name-1">Name</label>
+        <input class="pp-text-field" id="rg-3-name-1" type="text" value="Sizwe Mokoena" autocomplete="off">
+      </div>
+    </fieldset>
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 2</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 2"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-3-name-2">Name</label>
+        <input class="pp-text-field" id="rg-3-name-2" type="text" value="Nomsa Mokoena" autocomplete="off">
+      </div>
+    </fieldset>
+    <div class="pp-repeat-group__footer">
+      <p class="pp-repeat-group__limit">You can add up to 2.</p>
+    </div>
+  </div>
+</section>
+<section data-example="On a phone: Add is the full width, Remove on the heading row">
+  <div class="pp-repeat-group pp-measure-narrow" role="group" aria-label="Emergency contacts on a phone">
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 1</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 1"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-4-name-1">Name</label>
+        <input class="pp-text-field" id="rg-4-name-1" type="text" value="Sizwe Mokoena" autocomplete="off">
+      </div>
+    </fieldset>
+    <fieldset class="pp-repeat-group__item">
+      <legend class="pp-repeat-group__legend" tabindex="-1">Emergency contact 2</legend>
+      <button class="pp-button pp-button--subtle pp-button--small pp-repeat-group__remove" type="button" aria-label="Remove emergency contact 2"><i data-lucide="trash-2"></i><span>Remove</span></button>
+      <div class="pp-field">
+        <label class="pp-field__label" for="rg-4-name-2">Name</label>
+        <input class="pp-text-field" id="rg-4-name-2" type="text" value="Nomsa Mokoena" autocomplete="off">
+      </div>
+    </fieldset>
+    <div class="pp-repeat-group__footer">
+      <button class="pp-button pp-button--default" type="button"><i data-lucide="plus"></i><span>Add another emergency contact</span></button>
+    </div>
+  </div>
+</section>
