@@ -9,5 +9,6 @@
 .pp-repeat-group__limit { margin: 0; font: var(--font-body-small); letter-spacing: var(--font-body-small-tracking); color: var(--color-text-subtle); }
 
 @container (max-width: 599px) {
+  .pp-repeat-group__footer > .pp-button, .pp-repeat-group__remove { min-height: 44px; }
   .pp-repeat-group__footer > .pp-button { width: 100%; justify-content: center; }
 }

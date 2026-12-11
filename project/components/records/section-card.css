@@ -9,6 +9,7 @@
 .pp-section-card__note { margin: 0; font: var(--font-body-small); letter-spacing: var(--font-body-small-tracking); color: var(--color-text-subtle); }
 
 @container (max-width: 599px) {
+  .pp-section-card .pp-card__aside > .pp-button { min-height: 44px; }
   .pp-section-card__actions { flex-direction: column; align-items: stretch; }
-  .pp-section-card__actions > .pp-button { width: 100%; justify-content: center; }
+  .pp-section-card__actions > .pp-button { width: 100%; justify-content: center; min-height: 44px; }
 }

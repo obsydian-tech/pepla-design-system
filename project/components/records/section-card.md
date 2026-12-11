@@ -18,7 +18,7 @@ One section of a person's record (Contact, Current job) that shows its values an
 3. **Edit**: a form with the section's fields (`pp-section-card__fields`) replacing the list.
 4. **Message** (`pp-section-card__message`, optional): an Inline message above the fields or the list.
 5. **Actions** (`pp-section-card__actions`): **Save** (primary) then **Cancel** (default).
-6. **Note** (`pp-section-card__note`, optional): one quiet line under the values: "You can change these yourself. HR sees each change."
+6. **Note** (`pp-section-card__note`, optional): one quiet line under the values; its words are the screen's.
 
 ## Appearances
 

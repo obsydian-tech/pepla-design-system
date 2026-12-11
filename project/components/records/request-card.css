@@ -16,5 +16,5 @@
   .pp-request-card .pp-dl dd { margin-bottom: var(--space-150); }
   .pp-request-card .pp-card__header { flex-wrap: wrap; }
   .pp-request-card__actions { flex-direction: column; align-items: stretch; }
-  .pp-request-card__actions > .pp-button { width: 100%; justify-content: center; }
+  .pp-request-card__actions > .pp-button { width: 100%; justify-content: center; min-height: 44px; }
 }
