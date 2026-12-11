@@ -1,0 +1,125 @@
+<section data-example="Viewing: values and an Edit button">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+      <div class="pp-card__aside"><button class="pp-button pp-button--default pp-button--small" type="button"><i data-lucide="pencil"></i><span>Edit<span class="pp-visually-hidden"> contact</span></span></button></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Mobile</dt><dd>082 555 0147</dd>
+      <dt>Personal email</dt><dd>thandi.m@example.com</dd>
+      <dt>Home address</dt><dd>14 Bree Street, Cape Town, 8001</dd>
+    </dl>
+  </article>
+</section>
+<section data-example="Editing: fields in place, Save and Cancel at the foot">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+    </header>
+    <form class="pp-section-card__form" aria-label="Contact">
+      <div class="pp-section-card__fields">
+        <div class="pp-field">
+          <label class="pp-field__label" for="sc-mobile">Mobile</label>
+          <input class="pp-text-field" id="sc-mobile" type="tel" value="082 555 0147" autocomplete="tel">
+        </div>
+        <div class="pp-field">
+          <label class="pp-field__label" for="sc-email">Personal email</label>
+          <input class="pp-text-field" id="sc-email" type="email" value="thandi.m@example.com" autocomplete="email">
+        </div>
+        <div class="pp-field">
+          <label class="pp-field__label" for="sc-address">Home address</label>
+          <input class="pp-text-field" id="sc-address" type="text" value="14 Bree Street, Cape Town, 8001" autocomplete="street-address">
+        </div>
+      </div>
+      <div class="pp-section-card__actions">
+        <button class="pp-button pp-button--primary" type="submit">Save</button>
+        <button class="pp-button pp-button--default" type="button">Cancel</button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="Saving: Save is working and presses do nothing more">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+    </header>
+    <form class="pp-section-card__form" aria-label="Contact">
+      <div class="pp-section-card__fields">
+        <div class="pp-field">
+          <label class="pp-field__label" for="sc-s-mobile">Mobile</label>
+          <input class="pp-text-field" id="sc-s-mobile" type="tel" value="082 555 0147" autocomplete="tel">
+        </div>
+      </div>
+      <div class="pp-section-card__actions">
+        <button class="pp-button pp-button--primary" type="submit" aria-busy="true"><span>Save</span><span class="pp-spinner pp-spinner--inverse" aria-hidden="true"></span></button>
+        <button class="pp-button pp-button--default" type="button">Cancel</button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="The save failed: everything typed is kept">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+    </header>
+    <form class="pp-section-card__form" aria-label="Contact">
+      <p class="pp-inline-message pp-inline-message--error pp-section-card__message" role="alert"><i data-lucide="octagon-alert"></i><span>This could not be saved. Your changes are still here. Try again.</span></p>
+      <div class="pp-section-card__fields">
+        <div class="pp-field">
+          <label class="pp-field__label" for="sc-f-mobile">Mobile</label>
+          <input class="pp-text-field" id="sc-f-mobile" type="tel" value="082 555 0199" autocomplete="tel">
+        </div>
+      </div>
+      <div class="pp-section-card__actions">
+        <button class="pp-button pp-button--primary" type="submit">Save</button>
+        <button class="pp-button pp-button--default" type="button">Cancel</button>
+      </div>
+    </form>
+  </article>
+</section>
+<section data-example="Changed elsewhere: the view comes back with the latest">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+      <div class="pp-card__aside"><button class="pp-button pp-button--default pp-button--small" type="button"><i data-lucide="pencil"></i><span>Edit<span class="pp-visually-hidden"> contact</span></span></button></div>
+    </header>
+    <p class="pp-inline-message pp-inline-message--warning pp-section-card__message"><i data-lucide="triangle-alert"></i><span>Someone else changed this. Here is the latest.</span></p>
+    <dl class="pp-dl">
+      <dt>Mobile</dt><dd>082 555 0161</dd>
+      <dt>Personal email</dt><dd>thandi.m@example.com</dd>
+      <dt>Home address</dt><dd>14 Bree Street, Cape Town, 8001</dd>
+    </dl>
+  </article>
+</section>
+<section data-example="Not editable: no Edit button">
+  <article class="pp-card pp-section-card pp-measure-form">
+    <header class="pp-card__header">
+      <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+    </header>
+    <dl class="pp-dl">
+      <dt>Mobile</dt><dd>082 555 0147</dd>
+      <dt>Personal email</dt><dd>thandi.m@example.com</dd>
+    </dl>
+  </article>
+</section>
+<section data-example="On a phone: Save above Cancel, each the full width">
+  <div class="pp-measure-narrow">
+    <article class="pp-card pp-section-card">
+      <header class="pp-card__header">
+        <div class="pp-card__titles"><h3 class="pp-card__title">Contact</h3></div>
+      </header>
+      <form class="pp-section-card__form" aria-label="Contact on a phone">
+        <div class="pp-section-card__fields">
+          <div class="pp-field">
+            <label class="pp-field__label" for="sc-p-mobile">Mobile</label>
+            <input class="pp-text-field" id="sc-p-mobile" type="tel" value="082 555 0147" autocomplete="tel">
+          </div>
+        </div>
+        <div class="pp-section-card__actions">
+          <button class="pp-button pp-button--primary" type="submit">Save</button>
+          <button class="pp-button pp-button--default" type="button">Cancel</button>
+        </div>
+      </form>
+    </article>
+  </div>
+</section>
