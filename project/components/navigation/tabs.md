@@ -13,7 +13,7 @@ Tabs split one record into views of the same level: a candidate's profile, CV, i
 
 ## Anatomy
 
-1. **Tab list**: a row of tabs on a 1px border, scrolls sideways when it overflows.
+1. **Tab list**: a row of tabs on a 1px border. On phone, up to four tabs share the row with the count under the word; five or more scroll sideways.
 2. **Tab**: label in `--font-label`, an optional 16px Lucide icon before it, an optional count after it. 40px tall; 44px on touch; 48px on phone.
 3. **Indicator**: a 2px violet line under the selected tab.
 4. **Panel**: the content, 24px below the list.
@@ -32,7 +32,7 @@ Tabs split one record into views of the same level: a candidate's profile, CV, i
 
 - Selecting a tab swaps the panel without reloading the page and updates the URL (`?tab=interviews`), so the view can be shared and Back works.
 - Arrow keys move between tabs and select them at once (automatic activation); Home and End jump to the ends.
-- When tabs overflow on phone, the list scrolls sideways and the selected tab scrolls into view.
+- When tabs overflow on phone (five or more tabs), the list scrolls sideways and the selected tab scrolls into view.
 - Counts show only what needs attention or a short total (documents, notes); they hide at 0.
 - Use 2 to 7 tabs. If one view is used far more than others, it goes first.
 
