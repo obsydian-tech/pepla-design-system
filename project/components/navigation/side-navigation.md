@@ -13,7 +13,7 @@ The side navigation is Naleko People's one main menu, the same in every module: 
 
 ## Anatomy
 
-1. **Company switcher** (`pp-side-navigation__product`): the Naleko People mark, the wordmark "Naleko People", the company name and `chevrons-up-down`. Opens a Dropdown menu of the companies the person belongs to (an accountant or HR partner may serve several). A person with one company sees the name with no chevron, and it is not a button. 56px tall, lined up with the top navigation.
+1. **Company switcher** (`pp-side-navigation__product`): the Naleko People mark, the wordmark "Naleko People", the company name and `chevrons-up-down`. In a company's frame it is `pp-side-navigation__company` instead: the company logo box (see Company logo) with the company's name under it in `--font-label`, `--color-text-subtle`, and no Naleko mark or wordmark. With no logo the name shows once, as the logo box's text, with no second name line. The header grows to fit both lines. The Naleko mark and wordmark are for the shared sign-in and public pages only. Opens a Dropdown menu of the companies the person belongs to (an accountant or HR partner may serve several). A person with one company sees the name with no chevron, and it is not a button. 56px tall, lined up with the top navigation.
 2. **Sections**: groups of items. The first has no heading; later ones have a short heading in `--font-heading-xxsmall`.
 3. **Item**: 20px Lucide icon from the vocabulary, a label, and an optional count. 40px tall; 44px on touch; 48px on phone.
 4. **Selected item**: selected fill, violet text and icon, a 4px bar on the left edge.
@@ -27,6 +27,7 @@ The side navigation is Naleko People's one main menu, the same in every module: 
 | (default) | 256px (`--layout-sidebar-width`), desktop and tablet |
 | `pp-side-navigation--collapsed` | 64px (`--layout-sidebar-width-collapsed`): icons only, counts become a small bubble on the icon, section headings become dividers. The person chooses it; Batsi remembers |
 | `pp-side-navigation--inline` | Rendered in place for docs; skips the phone drawer |
+| `pp-side-navigation__company` (on the switcher) | A company's frame: the header shows the company logo box and the company name under it, in place of the mark and wordmark. The company switcher (chevron, menu) works inside it |
 
 ## States
 
@@ -53,7 +54,7 @@ The side navigation is Naleko People's one main menu, the same in every module: 
 
 - Item labels are the area names from the icon vocabulary: "Hire", "Onboard", "Leave", "Help desk", "Move and exit", "Comply", "Perform". One or two words, sentence case.
 - Section headings are one word: "Work", "Admin".
-- The wordmark reads "Naleko People" in the heading font.
+- The wordmark reads "Naleko People" in the heading font. It is not shown in a company's frame after sign-in.
 
 ## Accessibility
 
@@ -88,4 +89,5 @@ There are several shells, each with its own navigation: the shared `sidebar` use
 
 - **Do** use one icon per area, from the vocabulary. **Don't** invent an icon for a page.
 - **Do** keep counts for things waiting on this person. **Don't** show totals ("38 people").
-- **Do** write the wordmark as "Naleko People". **Don't** colour the mark's circles yourself; use `pp-logo__mark`, which follows the theme.
+- **Do** show the company's logo box and name in a company's frame. **Don't** show the Naleko mark or wordmark there.
+- **Do** write the wordmark as "Naleko People" (shared sign-in and public pages). **Don't** colour the mark's circles yourself; use `pp-logo__mark`, which follows the theme.

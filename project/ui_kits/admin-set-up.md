@@ -12,8 +12,8 @@ John Doe registered Mokoena Logistics, so he is its Admin; he may not be HR. Aft
 ## Screens
 
 - **Set-up list**. Six steps to a working company with the number done, and the modules Naleko has switched on, read-only. Uses page header, checklist, progress bar, button, lozenge, card, icon tile, table.
-- **Company and branding**. Name, logo and accent colour with the light and dark preview, a locked "Powered by Naleko People" note, and locale. Uses card, icon tile, avatar, text field, select, tenant branding preview, section message, config version badge, inline message.
-- **Company colour kept for the header**. A colour that is too light for buttons: it stays on the header and sign-in page, buttons stay violet, and a darker colour is suggested. Uses tenant branding preview, button.
+- **Company and branding**. Name, logo and accent colour with the light and dark preview, and locale. Uses card, icon tile, avatar, text field, select, tenant branding preview, section message, config version badge, inline message.
+- **Company colour kept for the header**. A colour that is too light for buttons: it stays on the header, buttons keep the standard colour, and a darker colour is suggested. Uses tenant branding preview, button.
 - **Invite a person**. Email, name, one or more of the five roles, and extra access (Recruitment, Approve offers, Laptop and access, which is off when Naleko has not switched it on). Uses drawer, field, text field, checkbox, button.
 - **Users and roles, invite sent**. The list with an Invited status and its expiry date, with Resend invite. Uses table, person, role pill, lozenge, button, section message.
 - **Users and roles, link expired**. A Link expired status with Resend invite as the default button. Uses table, person, role pill, lozenge, button.
@@ -29,4 +29,4 @@ John Doe registered Mokoena Logistics, so he is its Admin; he may not be HR. Aft
 - **Any email address.** The invite field is "Email", not "Work email", and accepts Gmail and other personal addresses.
 - **Modules are Naleko's switch.** The Admin sees which modules are on and cannot change them.
 - **Every change audited.** Invites, role changes, branding and sign-in set-up are written to an audit log that cannot be changed.
-- **Branding keeps Naleko People's frame.** "Powered by Naleko People", the mint colour and the status colours stay; a colour that fails contrast stays off buttons and links.
+- **Branding keeps the mint colour and the status colours.** They stay the same for every company; a colour that fails contrast stays off buttons and links.

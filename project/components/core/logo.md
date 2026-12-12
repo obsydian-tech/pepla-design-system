@@ -51,7 +51,7 @@ The mark is never smaller than 20px wide.
 
 - In the app, the logo links to the person's home (HR home, or My onboarding for a new employee).
 - Clear space around the lockup is one circle radius on every side.
-- A customer's own logo and colour (tenant branding) lead the header and the sign-in page. Naleko People then shows as a small "Powered by Naleko People" line. Mint and Batsi's mark never change.
+- A customer's own logo and colour (tenant branding) lead the header. Naleko People's name and mark do not appear after sign-in. Mint and Batsi's mark never change.
 
 ## Content
 

@@ -1,0 +1,24 @@
+/* Company logo box. Spec: company-logo.md. One logo in a fixed white box, or the company name as text.
+   The box carries data-theme="light" in markup so a logo drawn for white stays readable in dark theme. */
+.pp-company-logo {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  max-width: 180px;
+  padding: 4px 8px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--elevation-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  vertical-align: middle;
+}
+.pp-company-logo--large { height: 48px; max-width: 240px; padding: 6px 10px; }
+.pp-company-logo__image { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* A drawn sample mark in the docs and kits: a Lucide icon stands in for an image */
+.pp-company-logo__mark { display: block; flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); color: var(--color-text-accent-sky); }
+.pp-company-logo__mark > svg { display: block; width: 100%; height: 100%; }
+.pp-company-logo--text { min-width: 0; }
+.pp-company-logo__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--font-heading-small); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-small-tracking); }
+a.pp-company-logo:hover { color: var(--color-text); }

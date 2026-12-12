@@ -15,7 +15,7 @@ The app shell is the frame of every Naleko People page. It places the side navig
 
 1. **Banner slot** (optional): one `pp-banner`, full width above everything, for problems that affect the whole account ("The payroll connection stopped at 06:00").
 2. **Side navigation**: `pp-side-navigation`, 256px, or 64px collapsed. On phone it becomes a drawer from the left.
-3. **Top navigation**: `pp-top-navigation`, 56px, across the content column. On phone it holds the menu button and the mark.
+3. **Top navigation**: `pp-top-navigation`, 56px, across the content column. On phone it holds the menu button and the mark. In a company's frame (`pp-top-navigation--company`, with `pp-side-navigation__company` in the side menu) the company's logo box takes the place of the Naleko mark and wordmark, and the bar takes the company colour. Naleko People's name and mark show only on the shared sign-in and public pages.
 4. **Main**: `<main class="pp-app-shell__main">`, the only part that scrolls on desktop. 24px side padding on desktop, 16px on phone. `pp-app-shell__content` caps the width at 1280px.
 5. **Flag group**: `pp-flag-group`, bottom left of the main column, clear of the sidebar.
 6. **Bottom action bar** (phone, optional): `pp-app-shell__actions`, one or two buttons pinned to the bottom, 48px tall.
