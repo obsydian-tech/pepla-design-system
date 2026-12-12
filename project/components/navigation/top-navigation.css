@@ -100,3 +100,16 @@
 .pp-top-navigation--compact .pp-button--icon { width: var(--size-touch-target); min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
 .pp-top-navigation--compact .pp-top-navigation__launcher { width: var(--size-touch-target); min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; }
 .pp-top-navigation--compact .pp-top-navigation__launcher > span { display: none; }
+
+/* Company frame: the whole bar takes the company colour. The app, docs and kits set the two inputs
+   --_company-header and --_company-header-text (colour of the bar, colour of its text and subtle icon buttons).
+   They have no default, so a bar without this modifier looks as it always did. Spec: top-navigation.md */
+.pp-top-navigation--company {
+  --_bar: var(--_company-header, var(--elevation-surface-raised));
+  --_bar-text: var(--_company-header-text, var(--color-text));
+  border-bottom: 0;
+  background: var(--_bar);
+  color: var(--_bar-text);
+}
+.pp-top-navigation--company .pp-button--subtle { color: var(--_bar-text); }
+.pp-top-navigation--company .pp-top-navigation__badge { border-color: var(--_bar); }

@@ -15,7 +15,7 @@ The top navigation is the 56px bar across the top of every Naleko People app: th
 
 1. **Bar**: 56px (`--layout-topbar-height`), raised surface, a 1px border below, sticky at the top.
 2. **Menu button** (phone): `menu`, opens the side navigation as a drawer.
-3. **Mark** (phone): the Naleko People mark, links home. On desktop the mark lives in the side navigation.
+3. **Mark** (phone): the Naleko People mark, links home. On desktop the mark lives in the side navigation. In a company's frame the company logo box sits here instead, links home and is named "{company name} home". The Naleko mark is for the shared sign-in and public pages only.
 4. **Modules button** (`pp-top-navigation__launcher`): a default button at the left end of the bar, before the mark and search, with the `layout-grid` icon and the word "Modules". It opens the list of the modules the person's company has (Popup on desktop, Drawer on phone). On phone it shows the icon alone, as a 44px button, and its name stays "Modules". It is only in the bar of apps that have more than one module.
 5. **Search**: a pill field, up to 480px, `search` icon, placeholder that names what it finds, a `/` shortcut hint. On phone it shrinks to an icon button that opens full-screen search.
 6. **Notifications**: `bell` icon button with a count badge; opens the notification list in a Popup.
@@ -31,6 +31,7 @@ The bar holds the Modules button, search, notifications and the account, and Ask
 | (default) | Desktop and tablet |
 | `pp-top-navigation--compact` | The phone layout, applied by the phone breakpoint on its own; the class forces it in narrow containers |
 | `pp-top-navigation--inline` | Rendered in place for docs; not sticky |
+| `pp-top-navigation--company` | A company's frame: the whole bar takes the company colour (`--_company-header`), with its text and subtle icon buttons in `--_company-header-text`, and no bottom border. They are inputs, set inline on the bar by the app, the docs and the kits; they have no default in the tokens, so a bar without this class looks as it always did. Buttons and links in the page are not part of it: they take the company colour only through the readme's rule 10, and only when it passes |
 
 ## States
 
@@ -88,3 +89,4 @@ The shared `topbar` (HR dashboard) has the notification dropdown, built as its o
 - **Do** keep the bar to the Modules button, search, notifications and account. **Don't** add page actions or tabs to it.
 - **Do** put the count in the bell's label. **Don't** use a red dot with no number.
 - **Do** show the mark here on phone only. **Don't** show two marks on desktop.
+- **Do** show the company logo box here in a company's frame. **Don't** show the Naleko mark or the words "Naleko People" next to it.

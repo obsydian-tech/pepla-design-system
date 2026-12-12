@@ -105,3 +105,10 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
   .pp-side-navigation__item { min-height: var(--size-control-large); }
 }
 @media (prefers-reduced-motion: reduce) { .pp-side-navigation { transition: none; } }
+
+/* Company frame: the header shows the company's logo box and its name under it, with no Naleko mark or wordmark.
+   The header grows to fit both lines. Spec: side-navigation.md */
+.pp-side-navigation__company { align-items: center; padding: var(--space-050) var(--space-100); }
+.pp-side-navigation__company > .pp-side-navigation__product-name { gap: var(--space-025); align-items: flex-start; }
+.pp-side-navigation__company-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--font-label); letter-spacing: var(--font-label-tracking); color: var(--color-text-subtle); }
+.pp-side-navigation__company .pp-company-logo { align-self: flex-start; }

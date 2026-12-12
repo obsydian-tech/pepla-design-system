@@ -27,6 +27,10 @@ A banner tells everyone using the app about a problem or change that affects the
 | `pp-banner--error` | Something is broken for the whole company and blocks work: contracts can't be sent | For a form error |
 | `pp-banner--announcement` | A product change everyone should know about | For marketing or upsell; for anything urgent |
 
+### Company paused
+
+When a company is paused, the default (warning) banner sits at the top of `main` on every page, with no dismiss button and no link. The employee's version is an inline Section message on their own pages, not a banner. It is a pattern, not a new part: it uses the classes above. The words are proposed and belong to the pause card (MT-09), which waits for the project lead's OK on them: "Your company is paused. You can look at and export your records. To change anything, contact us." See the company frame kit, screens "Company paused, HR (desktop)" and "Company paused, Employee (phone)".
+
 There is no success or agent banner. Success is a Flag; work Batsi did is an Agent proposal or a Section message.
 
 ## States
