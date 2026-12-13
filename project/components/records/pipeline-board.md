@@ -24,6 +24,7 @@ A kanban board of hiring stages for one role. Each column is a stage with a coun
 
 | State | How |
 | --- | --- |
+| Column at rest | `__column`: the column is white (the surface colour) with a 1px border like the cards; on a phone the list has no background and no border |
 | Card at rest | Raised surface, 1px border; hover darkens the border |
 | Dragging | `__card--dragging`: selected border and overlay shadow (use as `cdkDragPreviewClass`) |
 | Placeholder | `__placeholder`: dashed box where the card will land (`*cdkDragPlaceholder`) |
