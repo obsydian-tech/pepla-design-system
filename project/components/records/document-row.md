@@ -2,7 +2,7 @@
 name: Document row
 group: records
 status: ready
-classes: pp-document-row, pp-document-row__body, __name, __meta, __reason, __status, __actions, pp-document-row--attention, pp-document-checklist, pp-document-checklist__header, __titles, __title, __subtitle, __list, __footer
+classes: pp-document-row, pp-document-row__body, __name, __meta, __reason, __status, __actions, pp-document-row--attention, pp-document-checklist, pp-document-checklist--review, pp-document-checklist__header, __titles, __title, __subtitle, __list, __footer
 primeng: none (plain Angular template); upload uses File upload
 replaces: app-document-row and app-document-checklist; the HR document detail card's status block
 ---
@@ -18,6 +18,7 @@ One required document: what it is, where it stands, who did what and when, and w
 1. **Icon tile**: `id-card` for ID, `landmark` for bank letters, `graduation-cap` for qualifications, `file-text` for everything else.
 2. **Name** (`__name`): the document type in plain words: "Bank confirmation letter".
 3. **Meta** (`__meta`): who and when: "Uploaded by Kagiso, 9 Nov 2026, 08:02". An agent lozenge when Batsi checked it. A deadline chip while it is still requested.
+   A second meta line may follow for what a person decided: "HR decision: Accepted". Batsi's check stays in the status, so each is said once.
 4. **Reason** (`__reason`, rejected only): what is wrong and what to do.
 5. **Status** (`__status`): one lozenge.
 6. **Actions** (`__actions`): "View", "Request again", "Send reminder" or "Upload".
@@ -40,6 +41,15 @@ One required document: what it is, where it stands, who did what and when, and w
 | Expired | warning, `clock-alert`, "Expired 2 Oct" | "Valid until 2 Oct 2026" | View, Request again |
 
 `pp-document-row--attention` gives a rejected row a quiet danger wash so it stands out in a long list.
+
+## On a person's record
+
+`pp-document-checklist--review` is HR's list on a record: one card for all the documents, one row each, one "Open" button per row. Use it instead of a card per document.
+
+- The status is Batsi's check. HR's decision is the second meta line. Neither is repeated.
+- A document nobody has uploaded keeps its row, with the neutral status "Not uploaded yet" and no button. Its status sits at the edge, in line with the buttons above.
+- Below 600px the status and the one button share a line under the name.
+- The header is the title alone. Leave out the count and the progress bar when the page already shows the onboarding steps.
 
 ## Behaviour
 
@@ -78,4 +88,5 @@ No PrimeNG component for the row. The upload action uses `p-fileUpload` in basic
 
 - **Do** say who checked a document, and mark Batsi's checks with the agent lozenge. **Don't** say "AI OCR".
 - **Do** give the reason with every rejection. **Don't** show "REJECTED" alone.
+- **Do** put a person's documents in one checklist on their record. **Don't** give each document its own card.
 - **Do** keep one primary upload action on a phone. **Don't** put three buttons in every row.
