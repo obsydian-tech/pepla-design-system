@@ -18,7 +18,8 @@ The sign-in page is the layout for every screen a person sees before they are in
 3. **Card** (`pp-sign-in__card`): the heading, the form or message, and the actions.
 4. **Heading** (`pp-sign-in__heading`): the title (`pp-sign-in__title`), and a lead line (`pp-sign-in__lead`) or the company name (`pp-sign-in__company`).
 5. **Actions** (`pp-sign-in__actions`): one primary button at full width, and at most one link or default button under it.
-6. **Footer** (`pp-sign-in__footer`): who sent the link, when it expires, or how to get help. Outside the card.
+6. **Person check slot** (`pp-sign-in__check`, optional): a dashed 65px box that only holds the place of the check provider's widget on the sign-up form. The real widget draws its own box; this part is never shown in the app.
+7. **Footer** (`pp-sign-in__footer`): who sent the link, when it expires, or how to get help. Outside the card.
 
 ## States
 

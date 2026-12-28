@@ -21,6 +21,11 @@ The screens a person sees before they are inside Naleko People, each at desktop 
 - **Enter the code**. Step 2: the 6-digit code, a new password with its help text, a "Send a new code" link and a link to use a different email. Further screens show a wrong code, an expired code, a new code sent (the link waits 30 seconds, with the time left), and a password that breaks a rule. Uses sign-in page, field, text field, password, inline message, button, link.
 - **Sign in after a reset**. Sign in with a success message that the password is changed. Uses sign-in page, field, text field, password, section message, button, link.
 - **Reset code email**. The email with the 6-digit code: it works for 1 hour, and says to ignore it if the person did not ask. Uses sign-in page, logo.
+- **Create your company account** (NH-396). The public sign-up form: company name, country, your name, email, the terms tick, a place for the person check, and "Send me a code". States drawn: empty with errors, company name not allowed, sign-up full for today, too many attempts, person check failed, something went wrong. Uses sign-in page, field, text field, select, checkbox, link, section message, button.
+- **Sign-up code**. "Enter the code" for sign-up, with the code field, "Send a new code", "Create my company" and "Use a different email". States drawn: wrong code (4 tries left), one try left, locked, code expired, already in use, something went wrong. Uses sign-in page, field, text field, section message, button, link.
+- **Sign-up code email** and **Already have an account email**. The code email (15 minutes, ignore it if not asked) and the email sent when the address already has an account, with a Sign in button. Uses sign-in page, logo, button.
+
+Words in these screens were approved by Iggie on 28 Dec 2026.
 
 ## Where the redraw changes today's app
 
