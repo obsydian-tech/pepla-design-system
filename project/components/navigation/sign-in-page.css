@@ -1,6 +1,7 @@
 /* Sign-in page. Spec: sign-in-page.md */
 .pp-sign-in {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   min-height: 100%;
