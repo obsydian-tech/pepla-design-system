@@ -14,7 +14,9 @@ This system is the only way to build Naleko People UI. There is no second style,
 5. A part (`pp-x__y`) only appears inside its block (`pp-x`).
 6. Run `npm test` before you finish. `verify:design`, the content audit and the contrast check must pass; never weaken them.
 
-Standing rules, never broken:
+Building the iPhone and Android app? Read `phone/readme.md` instead. The rules here are for the web.
+
+Standing rules, never broken on the web:
 - Semantic tokens only. No hex, rgb or palette step in a component or screen. CI rejects raw colours.
 - Mint (`agent` tokens) only for what Batsi did or proposed. Coral (`warmth`) never for status or errors.
 - Every status is an icon and a word. Every deadline is said in words.
