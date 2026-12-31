@@ -282,3 +282,4 @@ Naleko People is one product with modules inside it, not a set of apps. Every mo
 | `components/` | components grouped as core, layout, actions, forms, status, messages, overlays, navigation, data, agent, records |
 | `ui_kits/` | full example screens per product area |
 | `SKILL.md` | how coding and design agents must use this system |
+| `phone/` | the iPhone and Android app: its own look and parts. The web rules here do not apply to it, and it has its own values (`tokens/phone.mjs`) |
