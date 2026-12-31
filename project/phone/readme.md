@@ -4,7 +4,7 @@ The look and parts of the iPhone and Android app ([`obsydian-tech/naleko-people-
 
 The app is its own product. It keeps the Naleko People colour, and nothing of the web's layout. **The web rules in [`../readme.md`](../readme.md) on fonts, icons, shape, motion, tokens and `pp-*` components do not apply to it, and nothing here applies to the web.**
 
-**The approved prototype is the source: <https://claude.ai/artifact/6Nxt81RZeEd5LBBSfVuw6k>.** This page writes it down. Where a build differs, the build is wrong unless the difference is listed at the end. "In the app" means built on the app's `feat/prototype-match` branch (cards NH-536 and NH-537); "Next" means card NH-540.
+**The approved prototype is the source: <https://claude.ai/artifact/6Nxt81RZeEd5LBBSfVuw6k>.** This page writes it down. Where a build differs, the build is wrong unless the difference is listed at the end. Each part is in the app's own package, `packages/phone_parts` (card NH-540). Most screens that use the parts come with later cards. To see them all, open "See the parts" in a test build, or run `lib/dev/gallery.dart` in a browser.
 
 ## Rules
 
@@ -70,7 +70,7 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 
 **Icons** are Lucide's thin line icons, stroke 1.9, 22 unless a part says otherwise. The app ships only the ones it uses, as a small font.
 
-## Parts in the app
+## Parts
 
 | Part | In code | What it is |
 | --- | --- | --- |
@@ -98,27 +98,22 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 | Check ticks | `CheckList` | A `card` block, corners 22. Each row at least 48: a small spinner, then a 26 round (`#0f7b3f` tick or `#c4320a` cross, white mark). A failed row's words are `warn` |
 | Spinner | `AppSpinner`, `SendingView` | A 96 ring, 7 thick, `fill` with an `accent` top, one turn in 0.8s |
 | Sent | `SentView` | A 120 `accent` circle; the tick draws itself |
-
-## Next
-
-| Part | What it is |
-| --- | --- |
-| Labelled field | `card` block, corners 16, a small name above the value, which is 17 semibold |
-| Long answer | `card` block, corners 22, at least 110 high, padding 16 |
-| Search box | `fill`, corners 14, at least 46 high, a search icon first |
-| Reason buttons | Pills in `card`, 15 medium, wrapping, 8 apart. Chosen: `accent` |
-| HR row | `card` block, corners 22, padding 14: icon square, name, second line, and a `fill` pill button of 44 at the end. When done it slides off to the right, 0.4s |
-| Two buttons | Side by side, 8 apart, or 1 to 1.4 when the right one is the main one |
-| Progress ring | 52, stroke 4.5, `accent` arc from the top, filling in 1s |
-| Progress dashes | Equal bars 5 high, 6 apart. Done: `accent`. On the camera the rest are white at 25% |
-| Score buttons | Five squares of 56, corners 18, `card`, bold 20. Chosen: `accent` |
-| Chat bubble | At most 80% wide, corners 22, padding 11 by 15. Theirs `card` on the left, yours `accent` on the right. Three hopping dots while waiting |
-| Message box | A pill field at least 48 high and a 48 round `accent` send button |
-| Batsi answer | Plain words with no bubble, 17, line 1.5 |
-| Thinking line | The three circles turning in a 30 square, and words with a light passing over them |
-| Suggestion card | `card` block with a 1.5 line of the accent at 45%; two buttons, the main one first and wider |
-| Chat drawer | From the left, 84% wide. Past chats in rows of at least 46, the open one in `fill`. Swipe left to close |
-| Going back | Swipe from the left edge. Swipe a panel down to close it |
+| Labelled field | `LabelledField` | `card` block, corners 16, a small name above the value, which is 17 semibold |
+| Long answer | `LongAnswer` | `card` block, corners 22, at least 110 high, padding 16 |
+| Search box | `SearchBox` | `fill`, corners 14, at least 46 high, a search icon first |
+| Reason buttons | `ChoicePills` | Pills in `card`, 15 medium, wrapping, 8 apart. Chosen: `accent` |
+| HR row | `ActionRow` | `card` block, corners 22, padding 14: icon square, name, second line, and a `fill` pill button of 44 at the end. When done it slides off to the right, 0.4s |
+| Two buttons | `ButtonPair` | Side by side, 8 apart, or 1 to 1.4 when the right one is the main one |
+| Progress ring | `ProgressRing`, `ProgressCard` | 52, stroke 4.5, `accent` arc from the top, filling in 1s |
+| Progress dashes | `ProgressDashes` | Equal bars 5 high, 6 apart. Done: `accent`. On the camera the rest are white at 25% |
+| Score buttons | `ScoreButtons` | Five squares of 56, corners 18, `card`, bold 20. Chosen: `accent` |
+| Chat bubble | `ChatBubble`, `TypingBubble` | At most 80% wide, corners 22, padding 11 by 15. Theirs `card` on the left, yours `accent` on the right. Three hopping dots while waiting |
+| Message box | `MessageBox`, `AskBox` | A pill field at least 48 high and a 48 round `accent` send button |
+| Batsi answer | `AnswerText` | Plain words with no bubble, 17, line 1.5 |
+| Thinking line | `ThinkingLine` | The three circles turning in a 30 square, and words with a light passing over them |
+| Suggestion card | `SuggestionCard` | `card` block with a 1.5 line of the accent at 45%; two buttons, the main one first and wider |
+| Chat drawer | `showChatDrawer`, `ChatDrawer` | From the left, 84% wide. Past chats in rows of at least 46, the open one in `fill`. Swipe left to close |
+| Going back | `openScreen`, `BackBar` | A 44 round with a back arrow. On iPhone, swipe from the left edge. Swipe a panel down to close it |
 
 ## Movement
 
