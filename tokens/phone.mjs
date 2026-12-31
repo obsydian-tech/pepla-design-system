@@ -1,6 +1,6 @@
-// The phone app's values (obsydian-tech/naleko-people-mobile), light and dark. Written down from
-// lib/ui/ there; parts not built yet come from the approved prototype. The spec that explains them is
-// project/phone/readme.md, and scripts/phone.test.mjs fails when the two disagree.
+// The phone app's values (obsydian-tech/naleko-people-mobile), light and dark, from the
+// approved prototype. The spec that explains them is project/phone/readme.md, and
+// scripts/phone.test.mjs fails when the two disagree.
 // These are not web tokens: no web component or screen may use them.
 
 export const colour = {
@@ -22,5 +22,7 @@ export const fixed = {
   inkOnWhite: '#16132b', // words on the white button inside the accent card
   scrim: '#00000061',    // behind the bottom panel
   shadow: '#00000026',   // under the floating iPhone tab bar
-  camera: '#050507',     // camera screen, not built yet
+  markLeft: '#ff7a59',   // the mark's left circle; the middle one is the accent
+  markRight: '#2bb3a3',
+  camera: '#050507',     // camera screen
 };
