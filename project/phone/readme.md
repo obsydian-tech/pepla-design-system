@@ -1,23 +1,27 @@
 # Naleko People phone app
 
-The look and parts of the iPhone and Android app ([`obsydian-tech/naleko-people-mobile`](https://github.com/obsydian-tech/naleko-people-mobile)), for the first journey: HR asks for a new ID, the new starter photographs it, and HR checks it.
+The look and parts of the iPhone and Android app ([`obsydian-tech/naleko-people-mobile`](https://github.com/obsydian-tech/naleko-people-mobile)).
 
 The app is its own product. It keeps the Naleko People colour, and nothing of the web's layout. **The web rules in [`../readme.md`](../readme.md) on fonts, icons, shape, motion, tokens and `pp-*` components do not apply to it, and nothing here applies to the web.**
 
-Sources: the app's `lib/ui/` at commit `c869561` (card NH-521), and the approved prototype (<https://claude.ai/artifact/6Nxt81RZeEd5LBBSfVuw6k>). Each part says whether it is **in the app** or **not built yet**. Values for parts not built yet come from the prototype.
+**The approved prototype is the source: <https://claude.ai/artifact/6Nxt81RZeEd5LBBSfVuw6k>.** This page writes it down. Where a build differs, the build is wrong unless the difference is listed at the end. Each part is in the app's own package, `packages/phone_parts` (card NH-540). Most screens that use the parts come with later cards. To see them all, open "See the parts" in a test build, or run `lib/dev/gallery.dart` in a browser.
 
 ## Rules
 
-1. Home shows the one thing to do now, with one button. When nothing is due, it says so.
-2. Three tabs along the bottom: Home, Me, Help. No hamburger menu. HR's first tab is headed "HR".
-3. Detail opens in a panel from the bottom, not a new page.
-4. Camera first for documents. Check the photo, send, see "Sent".
-5. Native on each phone: the phone's own font and its own shapes.
-6. Every tap answers. Nothing should move when the phone asks for reduced motion.
-7. Text follows the phone's size setting. Only tab names stop growing, at 1.3 times.
-8. Anything tappable is at least 44.
-9. Short words. Screen words are logged in the app's `docs/PHONE-DECISIONS.md`.
-10. The employee does not see Batsi's name or ID checks, apart from the privacy notice, which uses the web's words.
+1. Home shows the one thing to do now, with one button. When nothing is due it says "You're all set for today".
+2. Bottom tabs, no hamburger menu. Employees: Home, Me, Help. HR: Home, Search, Batsi, Me.
+3. The three-circle mark is top left on Home. Employees have their initials top right on every tab; they open the account panel. HR Home has a + there.
+4. Detail opens in a panel from the bottom, not a new page.
+5. Camera first for documents. HR signs out on Me, where Auto, Light and Dark also sit (decided 31 December; the prototype had no HR sign-out).
+6. Native on each phone: the phone's own font and its own shapes. iPhone buttons press in, Android buttons also ripple.
+7. Every tap answers. Nothing moves when the phone asks for reduced motion.
+8. Text follows the phone's size setting. Only tab names stop growing, at 1.3 times.
+9. Anything tappable is at least 44.
+10. Screens use the parts below and never draw their own button, field or card.
+11. Short words. Screen words are logged in the app's `docs/PHONE-DECISIONS.md`.
+12. A tab or button with nothing behind it yet says "This is coming soon."
+13. The employee does not see Batsi's name or ID checks, apart from the privacy notice, which uses the web's words.
+14. No product name on the opening or sign-in screens.
 
 ## Colour
 
@@ -49,7 +53,8 @@ The phone's own font: San Francisco on iPhone, Roboto on Android. No font is shi
 | Title | 34, bold, tracking -0.75, line 1.1 | 30, medium, line 1.1 | Top of a screen, scrolls with it |
 | Heading | 20, bold, tracking -0.2 | 20, medium, tracking -0.2 | Panel title |
 | Body | 17, line 1.35 | 17, line 1.35 | Text |
-| Label | 17, semibold | 17, medium | Button and row names |
+| Button | 17, semibold | 17, medium | Words on buttons |
+| Strong | 17, semibold | 17, semibold | Row names, choices |
 | Small | 13, line 1.3, `subtle` | 13, line 1.3, `subtle` | Second lines, chips |
 
 ## Shape and space
@@ -61,71 +66,81 @@ The phone's own font: San Francisco on iPhone, Roboto on Android. No font is shi
 | Home card corners | 28 | 16 |
 | Bottom panel top corners | 34 | 28 |
 
-Screen edges 18, between blocks 14, inside a card 16.
+Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 
-## Parts in the app
+**Icons** are Lucide's thin line icons, stroke 1.9, 22 unless a part says otherwise. The app ships only the ones it uses, as a small font.
+
+## Parts
 
 | Part | In code | What it is |
 | --- | --- | --- |
-| Screen | `AppPage` | Large title that scrolls with the content; room left at the bottom for the tabs |
-| Press | `Pressable` | Shrinks to 95% on touch. Buttons and tiles give a small tap feel; list rows do not. Wraps everything tappable |
-| Primary button | `BigButton` | Full width, at least 56 high, `accent`. One per screen. Icon 22 optional. Off: 40% strength |
-| Quiet button | `BigButton` quiet | `fill` with `ink` words. The second choice |
-| Button on the accent | `BigButton` onAccent | White with `#16132b` words |
-| Home card | `NowCard` | `accent` fill, padding 22, title 28, icon 34 in a 64 square, one button. Says the one thing to do, or that there is nothing |
+| Mark | `BrandMark` | Three circles of 46: `#ff7a59`, the accent, `#2bb3a3`. 42 wide at the top of a screen, 96 on sign-in |
+| Opening | `SplashScreen` | The mark at 1.5 times. The circles grow from one spot and part, 1.6s |
+| Screen | `AppPage` | Mark and account button, then the large title, scrolling with the content. Room left at the bottom for the tabs |
+| Press | `Pressable` | Shrinks to 95% and darkens a little; on Android it also ripples. Buttons and tiles give a small buzz. Wraps everything tappable |
+| Big button | `BigButton` | Full width, at least 56 high, `accent`. Icon 22 optional, may pulse. Off: 40% strength. Quiet: `fill` with `ink` words. On the accent: white with `#16132b` words |
+| Quiet link | `QuietLink` | `subtle` words, centred, such as "Forgot password?" |
+| Input | `AppField` | At least 54 high, corners 16, `card` fill, 17. The name sits inside in `subtle`; an `accent` line of 2 when typing |
+| Tick box | `AppCheckbox` | A 28 box, words semibold, row at least 52 |
+| Switch of three | `AppSegments` | Track `fill`, corners 12, padding 3. The chosen one is `card`, corners 10, with a light shadow. Auto, Light, Dark |
+| Home card | `NowCard` | `accent` fill, padding 22, title 28, icon 34 in a 64 square top left, a chip top right, one button |
 | Card | `AppCard` | `card` block, padding 16 |
-| Icon tile | `IconTile` | 62 square, corners 22, icon 26, name under it in 13 medium |
-| Status chip | `StatusChip` | Pill in `fill`, icon 14 and a word. Never colour alone |
-| List and row | `AppList`, `AppListItem` | Rows at least 62 high, icon 19 in a 36 square (corners 11), chevron when it opens, 0.5 `line` between rows |
-| Bottom tabs, iPhone | `AppTabBar` | Floating frosted pill, 10 above the bottom edge. Each tab 92 by at least 54, icon 24, name 11 semibold. A `fill` pill slides to the chosen tab |
-| Bottom tabs, Android | `AppTabBar` | Full-width `card` bar, icon 24, name 12 medium. A 68 by 30 pill of `accent` at 22% behind the chosen icon |
+| Tile | `IconTile` | 62 square, corners 22, icon 26, name under it in 12.5 medium. Four across |
+| Chip | `StatusChip` | Pill in `fill`, icon 14 and a word. Never colour alone |
+| List and row | `AppList`, `AppListItem` | Rows at least 62 high, icon 19 in a 36 square (corners 11), chevron 18 or a chip at the end, 0.5 `line` between rows |
+| Bottom tabs, iPhone | `AppTabBar` | Floating frosted pill, 10 above the bottom edge. Each tab 92 wide, 80 when there are four, 54 high, icon 22, name 11 semibold. A `fill` pill slides to the chosen tab and its icon hops |
+| Bottom tabs, Android | `AppTabBar` | Full-width `card` bar, icon 22, name 12 semibold. A 68 by 30 pill of `accent` at 22% behind the chosen icon |
 | Bottom panel | `showAppSheet` | Slides up over a dimmed screen. Handle 38 by 5, sides 18, scrolls when tall |
-
-## Parts not built yet
-
-The cards are the phone app cards in Jira. Change this page in the same piece of work if a build has to differ.
-
-| Part | Card | What it is |
-| --- | --- | --- |
-| Unlock button | NH-523 | Primary button with the face or fingerprint icon. The password screen stays behind it |
-| Text field | NH-524 | At least 54 high, corners 16, `card` fill, 17. Placeholder in `subtle` |
-| Camera | NH-524 | `#050507` with white, in light and dark. Close and choose-a-file as 44 rounds of white at 16%. A frame in the shape of an ID card (1.586 wide to 1 high) with 38 corner marks, 4 thick, corners 16, gently pulsing (1.8s; still with reduced motion). Shutter 80 with a 4 white ring and a 62 white centre |
-| Photo check | NH-524 | The photo, corners 12, the question, then "Yes, send it" (primary) over "Retake" (quiet) |
-| Sending | NH-524 | A 96 ring, 7 thick, `fill` with an `accent` top, turning once in 0.8s, and the word "Sending" |
-| Sent | NH-524 | A 120 `accent` circle with a tick, the title "Sent", one line, then "Done" |
-| Check rows | NH-526, HR only | A `card` block, corners 22. Each row at least 48: a 26 round (`#0f7b3f` tick or `#c4320a` cross, white mark) and words. A failed row's words are `warn` |
-| Two choices | NH-526 | Two buttons side by side, quiet on the left, primary on the right |
-| Short notice | NH-526 | A bar above the tabs: `ink` fill with `background` words, corners 16, gone after 2.6s |
-
-The privacy notice (NH-524) uses the web's exact words in the bottom panel.
+| Account panel | `AccountPanel` | Initials, name, second line, Auto/Light/Dark, Sign out |
+| Toast | `showAppToast` | A bar 92 above the bottom: `ink` fill with `background` words, corners 16, gone after 2.6s |
+| Camera screen | `CameraLayout` | `#050507` with white, in light and dark. Close and choose-a-file as 44 rounds of white at 16%. A frame 1.586 wide to 1 high, 26 from the sides, with 38 corner marks, 4 thick, corners 16, gently pulsing. Shutter 80 with a 4 white ring and a 62 white centre |
+| Photo card | `PhotoCard` | The photo at 1.586 to 1, corners 12. While checking, an `accent` beam passes down it |
+| Check ticks | `CheckList` | A `card` block, corners 22. Each row at least 48: a small spinner, then a 26 round (`#0f7b3f` tick or `#c4320a` cross, white mark). A failed row's words are `warn` |
+| Spinner | `AppSpinner`, `SendingView` | A 96 ring, 7 thick, `fill` with an `accent` top, one turn in 0.8s |
+| Sent | `SentView` | A 120 `accent` circle; the tick draws itself |
+| Labelled field | `LabelledField` | `card` block, corners 16, a small name above the value, which is 17 semibold |
+| Long answer | `LongAnswer` | `card` block, corners 22, at least 110 high, padding 16 |
+| Search box | `SearchBox` | `fill`, corners 14, at least 46 high, a search icon first |
+| Reason buttons | `ChoicePills` | Pills in `card`, 15 medium, wrapping, 8 apart. Chosen: `accent` |
+| HR row | `ActionRow` | `card` block, corners 22, padding 14: icon square, name, second line, and a `fill` pill button of 44 at the end. When done it slides off to the right, 0.4s |
+| Two buttons | `ButtonPair` | Side by side, 8 apart, or 1 to 1.4 when the right one is the main one |
+| Progress ring | `ProgressRing`, `ProgressCard` | 52, stroke 4.5, `accent` arc from the top, filling in 1s |
+| Progress dashes | `ProgressDashes` | Equal bars 5 high, 6 apart. Done: `accent`. On the camera the rest are white at 25% |
+| Score buttons | `ScoreButtons` | Five squares of 56, corners 18, `card`, bold 20. Chosen: `accent` |
+| Chat bubble | `ChatBubble`, `TypingBubble` | At most 80% wide, corners 22, padding 11 by 15. Theirs `card` on the left, yours `accent` on the right. Three hopping dots while waiting |
+| Message box | `MessageBox`, `AskBox` | A pill field at least 48 high and a 48 round `accent` send button |
+| Batsi answer | `AnswerText` | Plain words with no bubble, 17, line 1.5 |
+| Thinking line | `ThinkingLine` | The three circles turning in a 30 square, and words with a light passing over them |
+| Suggestion card | `SuggestionCard` | `card` block with a 1.5 line of the accent at 45%; two buttons, the main one first and wider |
+| Chat drawer | `showChatDrawer`, `ChatDrawer` | From the left, 84% wide. Past chats in rows of at least 46, the open one in `fill`. Swipe left to close |
+| Going back | `openScreen`, `BackBar` | A 44 round with a back arrow. On iPhone, swipe from the left edge. Swipe a panel down to close it |
 
 ## Movement
 
-| Moment | Time | Curve | In the app |
-| --- | --- | --- | --- |
-| Press down | 80ms | spring | Yes |
-| Let go | 250ms | spring | Yes |
-| iPhone tab highlight slides | 450ms | spring | Yes |
-| Android tab pill | 250ms | straight | Yes |
-| Changing tab | 250ms fade | straight | Yes |
-| Bottom panel opening | 450ms | ease | Yes |
-| Bottom panel closing | 200ms | Flutter's own | Yes |
-| Sent tick pops in | 600ms | spring | Not yet |
-
-Spring is `cubic-bezier(0.32, 1.35, 0.5, 1)`. Ease is `cubic-bezier(0.32, 0.72, 0, 1)`. With reduced motion every time should be zero and nothing shrinks. On iPhone the app does not do this yet (below).
-
-## Where the app and the prototype differ
-
-The tables above record what the app does. These are open:
-
-| What | Prototype | App or this page |
+| Moment | Time | Curve |
 | --- | --- | --- |
-| Icons | Thin line icons | Material icons |
-| Android tap | Ripple | Shrinks only |
-| Reduced motion on iPhone | Movement stops | The app reads only Flutter's `disableAnimations`, which the iPhone's Reduce Motion setting does not set. From reading the code, not tried on an iPhone |
-| Home heading | A greeting with the person's name, and an account button | "Home" or "HR"; sign out is on Me |
-| Press | Shrinks and darkens a little | Shrinks only |
-| Screen opening | Blocks rise in one after another | No rise |
-| iPhone chosen tab | Icon hops | No hop |
-| HR tabs | Home, Search, Batsi, Me | Home, Me, Help, the first headed "HR" |
-| Sign-in screen | The app's own fields and big button | Plain Material fields and button |
+| Press down | 80ms | spring |
+| Let go | 250ms | spring |
+| Android ripple | 550ms | ease out |
+| iPhone tab highlight slides | 450ms | spring |
+| Chosen tab's icon hops | 500ms | spring |
+| Android tab pill | 250ms | straight |
+| Changing tab | 250ms fade | straight |
+| Blocks rise in, 60ms apart | 500ms | ease |
+| Bottom panel opening | 450ms | ease |
+| Sent tick pops in | 600ms | spring |
+| Tick draws | 500ms after 300ms | ease |
+| Camera corners pulse | 1.8s, repeating | straight |
+
+Spring is `cubic-bezier(0.32, 1.35, 0.5, 1)`. Ease is `cubic-bezier(0.32, 0.72, 0, 1)`. When the phone asks for reduced motion every time is zero and nothing shrinks.
+
+## Agreed differences from the prototype
+
+| What | Prototype | App |
+| --- | --- | --- |
+| HR sign-out | None | On HR's Me tab, with Auto, Light and Dark |
+| "All four corners in view" tick | Shown while checking a photo | Left out for now, because no such check runs |
+| Alert words | Give the reason | No reason shown |
+| Main button's icon pulse | Repeats | Three times, then stops |
+| Switch of three | 38 high | 44 high, so it is easy to tap |
+| Colour swatches, iPhone or Android switch, "Journeys" button | Shown | Not built; they were for review |
