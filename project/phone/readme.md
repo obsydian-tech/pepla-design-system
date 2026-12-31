@@ -29,7 +29,7 @@ Values are in [`tokens/phone.mjs`](../../tokens/phone.mjs). Sizes below are in t
 
 | Name | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `accent` | `#5b4bd6` | `#5b4bd6` | Primary button, the Home card. The company colour replaces it |
+| `accent` | `#5b4bd6` | `#5b4bd6` | Fills: the Home card, main button, your chat bubble, the chosen pill, tick box, avatar, the middle circle of the mark. The company colour replaces it (stepped only if too faint, see below) |
 | `background` | `#f2f2f7` | `#000000` | Screen and bottom panel |
 | `card` | `#ffffff` | `#1c1c1e` | Cards, lists, tiles, Android tab bar |
 | `ink` | `#16132b` | `#f5f5f7` | Words |
@@ -40,9 +40,18 @@ Values are in [`tokens/phone.mjs`](../../tokens/phone.mjs). Sizes below are in t
 | `ok` | `#0f7b3f` | `#4cd07d` | Passed or accepted, with words and an icon |
 | `glass` | `#ffffffc7` | `#222226c7` | The floating iPhone tab bar, over a blur of 24 |
 
-The same in both: the white button inside the Home card with `#16132b` words; the dimming behind the panel `#00000061`; the tab bar shadow `#00000026` (blur 24, down 8).
+The same in both: the button inside the Home card, white with `#16132b` words (see Big button for pale colours); the dimming behind the panel `#00000061`; the tab bar shadow `#00000026` (blur 24, down 8).
 
-**Company colour.** A company changes `accent` only. Words on it are white or `#16132b`, whichever reads better. Where the colour is used as an icon or word on a card (chosen tab on iPhone, row and tile icons), the app lightens it (dark) or darkens it (light) in steps until it reads at 3 to 1.
+**Company colour.** After sign-in the app takes the company's saved colour (the web's `colour.light.header`, the same in light and dark). Four names carry it; a colour that already passes is never changed. "Step" means mix 5% towards black in light, towards white in dark, until the rule holds.
+
+| Name | Used for | Rule |
+|---|---|---|
+| `accent` | Fills (see the `accent` row) | The company's colour, stepped until at least 1.5 to 1 against `background` and `card` |
+| `onAccent` | Words and icons on `accent` | White or `#16132b`, whichever reads better; if neither reaches 4.5 to 1, black |
+| `accentInk` | Icons, rings, lines, dashes, the typing cursor | Stepped until at least 3 to 1 against `background`, `card` and `fill` |
+| `accentWords` | The chosen iPhone tab's name and its icon | Stepped until at least 4.5 to 1 against `background`, `card` and `fill` |
+
+Until someone is known (opening circles, sign-in, forgot password) the app is Naleko purple, and after "Sign out" or "Use password" it goes back to purple.
 
 ## Type
 
@@ -78,7 +87,7 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 | Opening | `SplashScreen` | The mark at 1.5 times. The circles grow from one spot and part, 1.6s |
 | Screen | `AppPage` | Mark and account button, then the large title, scrolling with the content. Room left at the bottom for the tabs |
 | Press | `Pressable` | Shrinks to 95% and darkens a little; on Android it also ripples. Buttons and tiles give a small buzz. Wraps everything tappable |
-| Big button | `BigButton` | Full width, at least 56 high, `accent`. Icon 22 optional, may pulse. Off: 40% strength. Quiet: `fill` with `ink` words. On the accent: white with `#16132b` words |
+| Big button | `BigButton` | Full width, at least 56 high, `accent`. Icon 22 optional, may pulse. Off: 40% strength. Quiet: `fill` with `ink` words. On the accent: white with `#16132b` words; when white is under 1.5 to 1 against the accent (a pale colour in dark) it is `#16132b` with white words. Only on the Home card; the camera's button stays white |
 | Quiet link | `QuietLink` | `subtle` words, centred, such as "Forgot password?" |
 | Input | `AppField` | At least 54 high, corners 16, `card` fill, 17. The name sits inside in `subtle`; an `accent` line of 2 when typing |
 | Tick box | `AppCheckbox` | A 28 box, words semibold, row at least 52 |
@@ -86,9 +95,9 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 | Home card | `NowCard` | `accent` fill, padding 22, title 28, icon 34 in a 64 square top left, a chip top right, one button |
 | Card | `AppCard` | `card` block, padding 16 |
 | Tile | `IconTile` | 62 square, corners 22, icon 26, name under it in 12.5 medium. Four across |
-| Chip | `StatusChip` | Pill in `fill`, icon 14 and a word. Never colour alone |
+| Chip | `StatusChip` | Pill in `fill`, icon 14 and a word. Never colour alone. On the Home card the chip's fill is black at 20% when the words are white, white at 20% when they are dark |
 | List and row | `AppList`, `AppListItem` | Rows at least 62 high, icon 19 in a 36 square (corners 11), chevron 18 or a chip at the end, 0.5 `line` between rows |
-| Bottom tabs, iPhone | `AppTabBar` | Floating frosted pill, 10 above the bottom edge. Each tab 92 wide, 80 when there are four, 54 high, icon 22, name 11 semibold. A `fill` pill slides to the chosen tab and its icon hops |
+| Bottom tabs, iPhone | `AppTabBar` | Floating frosted pill, 10 above the bottom edge. Each tab 92 wide, 80 when there are four, 54 high, icon 22, name 11 semibold. A `fill` pill slides to the chosen tab and its icon hops. The chosen tab's name and icon use `accentWords` |
 | Bottom tabs, Android | `AppTabBar` | Full-width `card` bar, icon 22, name 12 semibold. A 68 by 30 pill of `accent` at 22% behind the chosen icon |
 | Bottom panel | `showAppSheet` | Slides up over a dimmed screen. Handle 38 by 5, sides 18, scrolls when tall |
 | Account panel | `AccountPanel` | Initials, name, second line, Auto/Light/Dark, Sign out |
@@ -96,7 +105,7 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 | Camera screen | `CameraLayout` | `#050507` with white, in light and dark. Close and choose-a-file as 44 rounds of white at 16%. A frame 1.586 wide to 1 high, 26 from the sides, with 38 corner marks, 4 thick, corners 16, gently pulsing. Shutter 80 with a 4 white ring and a 62 white centre |
 | Photo card | `PhotoCard` | The photo at 1.586 to 1, corners 12. While checking, an `accent` beam passes down it |
 | Check ticks | `CheckList` | A `card` block, corners 22. Each row at least 48: a small spinner, then a 26 round (`#0f7b3f` tick or `#c4320a` cross, white mark). A failed row's words are `warn` |
-| Spinner | `AppSpinner`, `SendingView` | A 96 ring, 7 thick, `fill` with an `accent` top, one turn in 0.8s |
+| Spinner | `AppSpinner`, `SendingView` | A 96 ring, 7 thick, `fill` with an `accentInk` top, one turn in 0.8s |
 | Sent | `SentView` | A 120 `accent` circle; the tick draws itself |
 | Labelled field | `LabelledField` | `card` block, corners 16, a small name above the value, which is 17 semibold |
 | Long answer | `LongAnswer` | `card` block, corners 22, at least 110 high, padding 16 |
@@ -105,7 +114,7 @@ Screen edges 18 (sign-in 22), between blocks 14, inside a card 16.
 | HR row | `ActionRow` | `card` block, corners 22, padding 14: icon square, name, second line, and a `fill` pill button of 44 at the end. When done it slides off to the right, 0.4s |
 | Two buttons | `ButtonPair` | Side by side, 8 apart, or 1 to 1.4 when the right one is the main one |
 | Progress ring | `ProgressRing`, `ProgressCard` | 52, stroke 4.5, `accent` arc from the top, filling in 1s |
-| Progress dashes | `ProgressDashes` | Equal bars 5 high, 6 apart. Done: `accent`. On the camera the rest are white at 25% |
+| Progress dashes | `ProgressDashes` | Equal bars 5 high, 6 apart. Done: `accentInk` (on the camera, the dark look's `accentInk`). On the camera the rest are white at 25% |
 | Score buttons | `ScoreButtons` | Five squares of 56, corners 18, `card`, bold 20. Chosen: `accent` |
 | Chat bubble | `ChatBubble`, `TypingBubble` | At most 80% wide, corners 22, padding 11 by 15. Theirs `card` on the left, yours `accent` on the right. Three hopping dots while waiting |
 | Message box | `MessageBox`, `AskBox` | A pill field at least 48 high and a 48 round `accent` send button |
