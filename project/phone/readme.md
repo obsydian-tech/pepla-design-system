@@ -13,11 +13,11 @@ Sources: the app's `lib/ui/` at commit `c869561` (card NH-521), and the approved
 3. Detail opens in a panel from the bottom, not a new page.
 4. Camera first for documents. Check the photo, send, see "Sent".
 5. Native on each phone: the phone's own font and its own shapes.
-6. Every tap answers. Nothing moves when the phone asks for reduced motion.
+6. Every tap answers. Nothing should move when the phone asks for reduced motion.
 7. Text follows the phone's size setting. Only tab names stop growing, at 1.3 times.
 8. Anything tappable is at least 44.
 9. Short words. Screen words are logged in the app's `docs/PHONE-DECISIONS.md`.
-10. The employee does not see Batsi's name or ID checks.
+10. The employee does not see Batsi's name or ID checks, apart from the privacy notice, which uses the web's words.
 
 ## Colour
 
@@ -68,7 +68,7 @@ Screen edges 18, between blocks 14, inside a card 16.
 | Part | In code | What it is |
 | --- | --- | --- |
 | Screen | `AppPage` | Large title that scrolls with the content; room left at the bottom for the tabs |
-| Press | `Pressable` | Shrinks to 95% on touch with a small tap feel. Wraps everything tappable |
+| Press | `Pressable` | Shrinks to 95% on touch. Buttons and tiles give a small tap feel; list rows do not. Wraps everything tappable |
 | Primary button | `BigButton` | Full width, at least 56 high, `accent`. One per screen. Icon 22 optional. Off: 40% strength |
 | Quiet button | `BigButton` quiet | `fill` with `ink` words. The second choice |
 | Button on the accent | `BigButton` onAccent | White with `#16132b` words |
@@ -89,7 +89,7 @@ The cards are the phone app cards in Jira. Change this page in the same piece of
 | --- | --- | --- |
 | Unlock button | NH-523 | Primary button with the face or fingerprint icon. The password screen stays behind it |
 | Text field | NH-524 | At least 54 high, corners 16, `card` fill, 17. Placeholder in `subtle` |
-| Camera | NH-524 | `#050507` with white, in light and dark. Close and choose-a-file as 44 rounds of white at 16%. A frame in the shape of an ID card (1.586 wide to 1 high) with 38 corner marks, 4 thick, corners 16. Shutter 80 with a 4 white ring and a 62 white centre |
+| Camera | NH-524 | `#050507` with white, in light and dark. Close and choose-a-file as 44 rounds of white at 16%. A frame in the shape of an ID card (1.586 wide to 1 high) with 38 corner marks, 4 thick, corners 16, gently pulsing (1.8s; still with reduced motion). Shutter 80 with a 4 white ring and a 62 white centre |
 | Photo check | NH-524 | The photo, corners 12, the question, then "Yes, send it" (primary) over "Retake" (quiet) |
 | Sending | NH-524 | A 96 ring, 7 thick, `fill` with an `accent` top, turning once in 0.8s, and the word "Sending" |
 | Sent | NH-524 | A 120 `accent` circle with a tick, the title "Sent", one line, then "Done" |
@@ -108,19 +108,22 @@ The privacy notice (NH-524) uses the web's exact words in the bottom panel.
 | iPhone tab highlight slides | 450ms | spring | Yes |
 | Android tab pill | 250ms | straight | Yes |
 | Changing tab | 250ms fade | straight | Yes |
-| Bottom panel | 450ms | ease | Yes |
+| Bottom panel opening | 450ms | ease | Yes |
+| Bottom panel closing | 200ms | Flutter's own | Yes |
 | Sent tick pops in | 600ms | spring | Not yet |
 
-Spring is `cubic-bezier(0.32, 1.35, 0.5, 1)`. Ease is `cubic-bezier(0.32, 0.72, 0, 1)`. With reduced motion every time is zero and nothing shrinks.
+Spring is `cubic-bezier(0.32, 1.35, 0.5, 1)`. Ease is `cubic-bezier(0.32, 0.72, 0, 1)`. With reduced motion every time should be zero and nothing shrinks. On iPhone the app does not do this yet (below).
 
 ## Where the app and the prototype differ
 
 The tables above record what the app does. These are open:
 
-| What | Prototype | App today |
+| What | Prototype | App or this page |
 | --- | --- | --- |
 | Icons | Thin line icons | Material icons |
 | Android tap | Ripple | Shrinks only |
+| Reduced motion on iPhone | Movement stops | The app reads only Flutter's `disableAnimations`, which the iPhone's Reduce Motion setting does not set. From reading the code, not tried on an iPhone |
+| Home heading | A greeting with the person's name, and an account button | "Home" or "HR"; sign out is on Me |
 | Press | Shrinks and darkens a little | Shrinks only |
 | Screen opening | Blocks rise in one after another | No rise |
 | iPhone chosen tab | Icon hops | No hop |
