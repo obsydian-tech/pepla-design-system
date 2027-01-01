@@ -90,6 +90,7 @@ body{margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:var(--space-100);margin:var(--space-100) 0 var(--space-300)}
 .meta span{font:var(--font-body-small);background:var(--color-background-neutral);border-radius:var(--radius-full);padding:var(--space-050) var(--space-150);color:var(--color-text-subtle)}
 .ex{margin:var(--space-300) 0}
+.pair.wide{grid-template-columns:1fr}
 .ex > h3{font:var(--font-heading-xsmall);color:var(--color-text-subtle);margin:0 0 var(--space-100)}
 .pair{display:grid;gap:var(--space-150);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .stage{background:var(--elevation-surface);color:var(--color-text);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-large);padding:var(--space-300);min-width:0;overflow-x:auto}
@@ -132,7 +133,7 @@ const darkCopy = (html) => html
 function examplesHtml(c) {
   const sections = [...c.examples.matchAll(/<section data-example="([^"]+)">([\s\S]*?)<\/section>/g)];
   return sections.map(([, title, inner]) =>
-    `<div class="ex"><h3>${esc(title)}</h3><div class="pair">` +
+    `<div class="ex"><h3>${esc(title)}</h3><div class="pair${c.meta.wide ? ' wide' : ''}">` +
     `<div class="stage" data-theme="light"><span class="lbl">Light</span>${inner}</div>` +
     `<div class="stage" data-theme="dark"><span class="lbl">Dark</span>${darkCopy(inner)}</div>` +
     `</div></div>`).join('');
