@@ -10,13 +10,13 @@ replaces: nothing yet. It will replace the Side navigation and the Top navigatio
 
 # Top bar
 
-One bar across the top that holds the places of the app as plain words, with a number beside a word when something there waits for the person. This is the computer row. The phone rows, the second band under the bar, measuring which words fit, and hiding on scroll are not part of it yet.
+One bar across the top that holds the places of the app as plain words, with a number beside a word when something there waits for the person. Under the row is a band with the places of the open group, or the page's name. This is the computer layout. The phone rows, measuring which words fit, and hiding on scroll are not part of it yet.
 
 The Side navigation and the Top navigation stay as they are until every frame has moved.
 
 ## Anatomy
 
-1. **Bar** (`pp-top-bar`): 56px (`--layout-topbar-height`), raised surface, a 1px border below, sticky at the top.
+1. **Bar** (`pp-top-bar`): two rows that stick to the top as one piece, raised surface, a 1px border below. 100px and that border. The top row (`pp-top-bar__row`) is 56px (`--layout-topbar-height`) with its own 1px line inside; the band is 44px.
 2. **Skip link** (`pp-top-bar__skip`): "Skip to main content", first in the bar, shown when focused. In an App shell that already has its skip link, keep one of the two.
 3. **Logo** (`pp-top-bar__brand`): the company's logo box, linking home. See Company logo.
 4. **Words** (`pp-top-bar__nav`, `__list`, `__item`, `__word`): one navigation landmark named "Main", the same name as the Side navigation, with the same link names. No icons. A word may be shorter than the place's full name ("Documents" for "Documents to check"). `data-word` on the word repeats it, so the bold width is held.
@@ -26,12 +26,14 @@ The Side navigation and the Top navigation stay as they are until every frame ha
 8. **Settings**: one word at the far right of the landmark, drawn like the others.
 9. **End** (`pp-top-bar__end`): after the landmark, the person's account (`pp-top-bar__account`, their short name and a chevron). The app's other buttons go here too.
 
+10. **Band** (`pp-top-bar__band`): always there. In a group, a second navigation landmark (`pp-top-bar__places`) named after the group ("Hire"), with plain links drawn as `pp-top-bar__item`. Otherwise plain text with the page's name (`pp-top-bar__page`), or nothing.
+
 ## States
 
 | State | How |
 | --- | --- |
 | Current page | `aria-current="page"`: bold, normal text colour, a 2px line under the word |
-| Inside a group | The group's word has `aria-current="true"` and looks the same |
+| Inside a group | The group's word has `aria-current="true"` and looks the same; the open place in the band has `aria-current="page"` |
 | Current page is in More | The More button has `aria-current="true"` |
 | Nothing waiting | No number and no hidden text. Never "0" |
 | Hover | The word takes the normal text colour |
@@ -56,7 +58,8 @@ The Side navigation and the Top navigation stay as they are until every frame ha
 
 ## Accessibility
 
-- A `<header>` landmark with one `<nav aria-label="Main">`.
+- A `<header>` landmark with one `<nav aria-label="Main">`. The band is a second `<nav>` named after the group only when it holds links; its text is not a heading.
+- Tab order is the order on screen: the top row, then the band, then the page.
 - A link's accessible name is the one the Side navigation has: the place's full name, then "{N} waiting" when it has a number ("Documents to check 12 waiting", "Offers 2 waiting"). Set it with `aria-label` whenever it differs from the visible word. No number and a full word: no label. Hidden text is not used: browsers put spaces round it.
 - The search button is named by its words, or "Ask Batsi, 2 waiting" with a number, as the Top navigation names it, and has `aria-haspopup="dialog"` and `aria-expanded`.
 - The current page is marked with `aria-current`, and shown by weight and the line, not by colour alone.

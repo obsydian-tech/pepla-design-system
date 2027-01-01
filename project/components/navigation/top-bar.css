@@ -1,16 +1,24 @@
 /* Top bar. Spec: top-bar.md */
+/* The whole bar: two rows that stick as one piece, 100px and the line under them */
 .pp-top-bar {
   position: sticky;
   top: 0;
   z-index: var(--layer-navigation);
+  display: flex;
+  flex-direction: column;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--elevation-surface-raised);
+  color: var(--color-text);
+}
+/* The top row: logo, the "Main" navigation, the account */
+.pp-top-bar__row {
+  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   gap: var(--space-300);
   min-height: var(--layout-topbar-height);
   padding: 0 var(--layout-gutter-desktop);
   border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--elevation-surface-raised);
-  color: var(--color-text);
 }
 .pp-top-bar--inline { position: relative; z-index: auto; }
 
@@ -87,6 +95,12 @@ button.pp-top-bar__search > kbd { margin-left: auto; }
 /* Its words are never cut: it keeps its own width, and the words of the bar leave room for it */
 button.pp-top-bar__search { min-width: max-content; }
 .pp-top-bar__nav:has(> button.pp-top-bar__search) > .pp-top-bar__list { max-width: calc(100% - var(--space-1000) - var(--space-1000) - var(--space-1000) - var(--space-200)); }
+
+/* The band under the row is always there: the places of the open group, or the page's name, so the page never jumps */
+.pp-top-bar__band { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-height: calc(var(--space-500) + var(--space-050)); padding: 0 var(--layout-gutter-desktop); }
+.pp-top-bar__places { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-width: 0; }
+.pp-top-bar__band .pp-top-bar__item { box-sizing: border-box; min-height: calc(var(--space-500) + var(--space-050)); margin-bottom: 0; }
+.pp-top-bar__page { display: inline-flex; align-items: center; color: var(--color-text-subtle); font: var(--font-label); letter-spacing: var(--font-label-tracking); }
 
 /* After the landmark: the app's buttons and the person's account */
 .pp-top-bar__end { display: flex; flex: none; align-items: center; gap: var(--space-100); }

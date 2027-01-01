@@ -12,10 +12,25 @@ const doc = parseHTML(`<body>${read('top-bar.examples.html')}</body>`).document;
 const bars = [...doc.querySelectorAll('.pp-top-bar')];
 const rule = (selector) => { const i = css.indexOf(`${selector} {`); assert.ok(i >= 0, `no rule for ${selector}`); return css.slice(i, css.indexOf('}', i)); };
 
-test('each bar has one navigation landmark named "Main", as the side menu does', () => {
+test('each bar has one navigation named "Main", as the side menu does, and any other has its own name', () => {
   assert.match(read('app-shell.examples.html'), /class="pp-side-navigation[^>]*aria-label="Main"/);
   assert.ok(bars.length > 0);
-  for (const b of bars) assert.deepEqual([...b.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label')), ['Main']);
+  for (const b of bars) {
+    const names = [...b.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label'));
+    assert.equal(names.filter((n) => n === 'Main').length, 1);
+    assert.ok(names.every(Boolean) && new Set(names).size === names.length);
+  }
+});
+
+test('every bar is a row and then a band, which holds links in a navigation or plain text', () => {
+  for (const b of bars) {
+    assert.deepEqual([...b.children].slice(1).map((c) => c.getAttribute('class')), ['pp-top-bar__row', 'pp-top-bar__band']);
+    const band = b.querySelector('.pp-top-bar__band');
+    assert.deepEqual([...band.querySelectorAll('a')].filter((a) => !a.closest('nav')), []);
+    assert.equal(band.querySelector('h1, h2, h3'), null);
+  }
+  assert.ok(doc.querySelector('.pp-top-bar__places [aria-current="page"]'));
+  assert.ok(doc.querySelector('.pp-top-bar__page'));
 });
 
 test('the skip link comes first', () => {
@@ -50,8 +65,8 @@ test('search can be a button, with the words and number in its name', () => {
   assert.equal(b.getAttribute('aria-haspopup'), 'dialog');
 });
 
-test('at most one word is current in a bar', () => {
-  for (const b of bars) assert.ok(b.querySelectorAll('.pp-top-bar__item[aria-current]').length <= 1);
+test('at most one word is current in each navigation', () => {
+  for (const n of doc.querySelectorAll('.pp-top-bar nav')) assert.ok(n.querySelectorAll('.pp-top-bar__item[aria-current]').length <= 1);
 });
 
 test('More is the last word, a button over plain links', () => {
