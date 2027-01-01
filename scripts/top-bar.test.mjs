@@ -37,10 +37,17 @@ test('a link with a number is named "{full name} N waiting", as in the side menu
     seen += 1;
     assert.notEqual(c.textContent, '0');
     const link = c.closest('a');
+    if (!link) continue;
     const word = link.querySelector('.pp-top-bar__word').textContent;
     assert.match(link.getAttribute('aria-label'), new RegExp(`^${word}( [a-z ]+)? ${c.textContent} waiting$`));
   }
   assert.ok(seen > 0);
+});
+
+test('search can be a button, with the words and number in its name', () => {
+  const b = doc.querySelector('button.pp-top-bar__search');
+  assert.equal(b.getAttribute('aria-label'), `${b.querySelector('.pp-top-bar__search-label').textContent}, ${b.querySelector('.pp-top-bar__count').textContent} waiting`);
+  assert.equal(b.getAttribute('aria-haspopup'), 'dialog');
 });
 
 test('at most one word is current in a bar', () => {

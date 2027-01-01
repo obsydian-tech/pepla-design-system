@@ -2874,6 +2874,15 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
 .pp-top-bar__search-input::placeholder { color: var(--color-text-subtlest); }
 .pp-top-bar__search > kbd { padding: 0 var(--space-075); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-xsmall); color: var(--color-text-subtle); font: var(--font-body-small); }
 
+/* Search as a button: the same underlined look, for where pressing it opens a panel */
+button.pp-top-bar__search { padding: 0; border: 0; border-bottom: var(--border-width) solid var(--color-border-input); background: transparent; font: var(--font-body); text-align: left; cursor: pointer; }
+button.pp-top-bar__search:hover { color: var(--color-text); }
+.pp-top-bar__search-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.pp-top-bar__search > kbd { margin-left: auto; }
+/* Its words are never cut: it keeps its own width, and the words of the bar leave room for it */
+button.pp-top-bar__search { min-width: max-content; }
+.pp-top-bar__nav:has(> button.pp-top-bar__search) > .pp-top-bar__list { max-width: calc(100% - var(--space-1000) - var(--space-1000) - var(--space-1000) - var(--space-200)); }
+
 /* After the landmark: the app's buttons and the person's account */
 .pp-top-bar__end { display: flex; flex: none; align-items: center; gap: var(--space-100); }
 .pp-top-bar__account { display: inline-flex; align-items: center; gap: var(--space-075); min-height: var(--size-control-medium); padding: 0 var(--space-050); border: 0; border-radius: var(--radius-small); background: transparent; color: var(--color-text-subtle); font: var(--font-label); white-space: nowrap; cursor: pointer; }

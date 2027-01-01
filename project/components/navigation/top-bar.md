@@ -2,6 +2,7 @@
 name: Top bar
 group: navigation
 status: ready
+wide: true
 classes: pp-top-bar
 primeng: reference only (built without PrimeNG) — Menubar (p-menubar)
 replaces: nothing yet. It will replace the Side navigation and the Top navigation in the app's frames, one frame at a time
@@ -21,7 +22,7 @@ The Side navigation and the Top navigation stay as they are until every frame ha
 4. **Words** (`pp-top-bar__nav`, `__list`, `__item`, `__word`): one navigation landmark named "Main", the same name as the Side navigation, with the same link names. No icons. A word may be shorter than the place's full name ("Documents" for "Documents to check"). `data-word` on the word repeats it, so the bold width is held.
 5. **Count** (`pp-top-bar__count`): a plain number beside the word, violet, no pill. On a group word it is the total of its places.
 6. **More** (`pp-top-bar__more`): always the last word. It opens a Dropdown menu of the places the page has put there.
-7. **Search** (`pp-top-bar__search`): an underline field with the "/" hint.
+7. **Search** (`pp-top-bar__search`): an underline field with the "/" hint. Where there is nothing to type into yet and pressing it opens a panel, it is a `<button>` with the same look: its words (`pp-top-bar__search-label`, "Ask Batsi"), a number when something waits, and the hint.
 8. **Settings**: one word at the far right of the landmark, drawn like the others.
 9. **End** (`pp-top-bar__end`): after the landmark, the person's account (`pp-top-bar__account`, their short name and a chevron). The app's other buttons go here too.
 
@@ -42,7 +43,7 @@ The Side navigation and the Top navigation stay as they are until every frame ha
 - The page decides which places are words and which are in More. The bar measures nothing.
 - A place with a number is not put in More.
 - More is a button that shows and hides a list of links (`aria-expanded`). Escape and a click outside close it, and focus goes back to the button.
-- `/` focuses search from anywhere outside a field.
+- `/` focuses search, or presses the search button, from anywhere outside a field.
 - The line fades in with `--motion-duration-fast`, which is 0 for people who ask for less motion.
 - In an App shell with this bar and no Side navigation, the bar takes the top row across the whole width.
 - Below the computer widths the words wrap to a second line, so none is cut off. The phone layout is a later piece of work.
@@ -57,6 +58,7 @@ The Side navigation and the Top navigation stay as they are until every frame ha
 
 - A `<header>` landmark with one `<nav aria-label="Main">`.
 - A link's accessible name is the one the Side navigation has: the place's full name, then "{N} waiting" when it has a number ("Documents to check 12 waiting", "Offers 2 waiting"). Set it with `aria-label` whenever it differs from the visible word. No number and a full word: no label. Hidden text is not used: browsers put spaces round it.
+- The search button is named by its words, or "Ask Batsi, 2 waiting" with a number, as the Top navigation names it, and has `aria-haspopup="dialog"` and `aria-expanded`.
 - The current page is marked with `aria-current`, and shown by weight and the line, not by colour alone.
 - More holds plain links, not a `role="menu"`, so they stay links to a screen reader.
 - The skip link is the first thing Tab reaches.
