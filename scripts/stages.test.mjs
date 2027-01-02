@@ -45,3 +45,7 @@ test('one board has five stages and one has four, each with one current', () => 
   }
   assert.deepEqual([...counts].sort(), [4, 5]);
 });
+
+test('the board in lines holds its hidden words while it scrolls, so the page beside it does not get wider', () => {
+  assert.match(built, /\.pp-pipeline--lines \.pp-pipeline__board \{ position: relative;/);
+});

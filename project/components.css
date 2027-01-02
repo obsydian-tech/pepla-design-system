@@ -4371,7 +4371,7 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 @media (prefers-reduced-motion: reduce) { .pp-pipeline__board > .pp-pipeline__column { transition: none; } }
 
 /* Lines look (pp-pipeline--lines): the same board, made of thin lines and space. No boxes. */
-.pp-pipeline--lines .pp-pipeline__board { grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-pipeline--lines .pp-pipeline__board { position: relative; grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column { gap: var(--space-050); padding: var(--space-150) var(--space-150) 0; border: 0; border-left: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:first-child { padding-left: 0; border-left: 0; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:last-child { padding-right: 0; }
