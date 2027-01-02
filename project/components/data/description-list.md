@@ -24,6 +24,7 @@ Label and value pairs about one record: a person's details, a document's fields,
 | --- | --- | --- |
 | `pp-dl` | Two columns on desktop; stacks under 480px | More than about 12 pairs in one list; split into sections |
 | `pp-dl--stacked` | Narrow panels and drawers | Wide pages |
+| `pp-dl--lines` | In a list made of Lines. Each pair sits in a `<div>` with a thin line under it. `pp-dl__split` on a value puts a link at its right | Facts that open a page: use a line |
 
 ## States
 

@@ -20,6 +20,13 @@ Pagination splits a long list into pages and says, in words, which part of the l
 5. **Next**: "Next" and `chevron-right`.
 6. **Position** (phone only): "Page 2 of 7" between Previous and Next.
 
+## Appearances
+
+| Class | Use |
+| --- | --- |
+| (default) | Under a table |
+| `pp-pagination--line` | Under a list made of Lines: the same parts as plain words, no pills |
+
 ## States
 
 | State | How |

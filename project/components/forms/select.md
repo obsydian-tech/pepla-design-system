@@ -28,6 +28,8 @@ A select picks one value from a list someone already knows: a department, a coun
 | `pp-select` + native `<select>` | Up to about 10 fixed options; the phone shows its own picker | When options need a second line or an icon |
 | `pp-select` + `pp-select-panel` | The rich select (`<pp-rich-select>` in the app): long lists, people, grouped stages, search | For two or three options (use Radio) |
 
+`pp-select--plain` takes the box away: words and a chevron, for a choice over a list made of Lines. It works on both selects. Keep the label for screen readers, and put a number after an option when the app has one ("Articles 9").
+
 ## Sizes
 
 | Class | Height | Use |

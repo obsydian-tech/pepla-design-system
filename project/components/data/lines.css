@@ -1,0 +1,76 @@
+/* Lines. Spec: lines.md
+   A list made of lines and space. The root is a size container: below 600px it takes the phone look. */
+.pp-lines { container-type: inline-size; min-width: 0; color: var(--color-text); font: var(--font-body); }
+.pp-lines__items { margin: 0; padding: 0; list-style: none; }
+/* One strong line on top of the list, thin darker lines between groups */
+.pp-lines > .pp-lines__items, .pp-lines > .pp-lines__group:first-child { border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-lines__group { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: var(--space-200); padding-bottom: var(--space-150); border-top: var(--border-width) solid var(--color-border-bold); }
+.pp-lines.pp-lines--second > .pp-lines__items, .pp-lines.pp-lines--second > .pp-lines__group:first-child { border-top: var(--border-width) solid var(--color-border-bold); }
+.pp-lines__side { padding-top: var(--space-150); min-width: 0; overflow-wrap: anywhere; }
+.pp-lines__heading { margin: 0; font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-lines__note { margin: var(--space-025) 0 0; color: var(--color-text-subtle); }
+.pp-lines__body { min-width: 0; }
+/* Words and buttons in the body of a group */
+.pp-lines__text { display: grid; gap: var(--space-150); justify-items: start; padding: var(--space-150) 0; }
+.pp-lines__text > p { margin: 0; }
+/* Show all: under the lines of its group */
+.pp-lines__more { display: flex; flex-wrap: wrap; column-gap: var(--space-250); }
+.pp-lines__more > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); }
+
+/* One line: a time in front (optional), the words, one thing at the end */
+.pp-line { box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-200); min-height: var(--size-touch-target); padding: var(--space-150) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.pp-line:last-child { border-bottom: 0; }
+.pp-line__time { flex: 0 0 var(--space-600); color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+.pp-line__main { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.pp-line__name { margin: 0; font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-line__name > .pp-mark { margin-inline-start: var(--space-100); vertical-align: bottom; }
+/* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
+.pp-line__facts { color: var(--color-text-subtle); }
+.pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7  "; }
+.pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
+
+/* The link that opens the item covers the whole line */
+.pp-line__open, .pp-line__also { padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; letter-spacing: inherit; text-align: start; text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-025); cursor: pointer; }
+.pp-line__open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-small); }
+.pp-line__name .pp-line__open, .pp-line__name .pp-line__also { color: inherit; text-decoration-line: none; }
+.pp-line__open:hover, .pp-line__also:hover { text-decoration-line: underline; text-decoration-thickness: var(--border-width-selected); }
+.pp-line__open:focus-visible { outline: none; }
+.pp-line__open:focus-visible::after { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: 0; }
+/* A second link inside the line lies above it */
+.pp-line__also { position: relative; z-index: 1; border-radius: var(--radius-xsmall); }
+
+/* Something that waits: the button acts, the line opens nothing */
+.pp-line__under { flex: 1 0 100%; min-width: 0; }
+.pp-line__under .pp-line { border-bottom: 0; border-top: var(--border-width) solid var(--color-border); }
+.pp-line__under .pp-line__name { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
+.pp-line:has(> .pp-line__under) { padding-bottom: 0; }
+.pp-line:has(> .pp-line__under) > .pp-line__main { padding-bottom: var(--space-150); }
+
+/* The row over a list: search, plain choices, then links on the right */
+.pp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-050) var(--space-300); min-width: 0; }
+.pp-tools__search { flex: 0 1 var(--size-field-medium); min-width: 0; }
+.pp-tools__links { display: flex; flex-wrap: wrap; column-gap: var(--space-250); margin-left: auto; }
+.pp-tools__links > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; font: var(--font-label); }
+
+@container (max-width: 599px) {
+  .pp-lines__group { grid-template-columns: minmax(0, 1fr); }
+  .pp-line__facts { display: block; }
+  .pp-line__facts:not(:last-child)::after { content: none; }
+  .pp-line--task > .pp-line__end { flex: 1 0 100%; max-width: none; margin-top: var(--space-100); text-align: start; }
+  .pp-line--task:has(> .pp-line__time) > .pp-line__end { padding-left: calc(var(--space-600) + var(--space-200)); }
+  .pp-line--task:has(> .pp-line__under) > .pp-line__end { padding-bottom: var(--space-150); }
+  .pp-line--task:has(> .pp-line__under):has(> .pp-line__end) > .pp-line__main { padding-bottom: 0; }
+  .pp-tools__search { flex: 1 0 100%; }
+  .pp-tools__links { margin-left: 0; }
+}
+@media (max-width: 767px) {
+  .pp-tools__search { flex: 1 0 100%; }
+  .pp-tools__links { margin-left: 0; }
+}
+/* By touch a second link is 44px high. It takes the height from the line's padding, never from the link that opens the line */
+@media (pointer: coarse), (max-width: 767px) {
+  .pp-line__also { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-line__name:has(> .pp-line__also) { margin-top: calc(-1 * var(--space-150)); }
+  .pp-line__facts:last-child:has(.pp-line__also) { display: block; margin-bottom: calc(-1 * var(--space-150)); }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-lines__text .pp-button { min-height: var(--size-touch-target); } }

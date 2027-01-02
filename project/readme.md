@@ -38,6 +38,10 @@ Using only Naleko People components is not enough: a screen made of correct part
 
 `scripts/calm-audit.mjs` checks these on every kit screen as part of `verify:design`.
 
+### Lists made of lines
+
+List pages are made of lines and space: no boxes, cards, tables or number tiles. A title with one line of totals and at most one filled button (`pp-page-header--lines`), Filter words, then Lines in groups with what needs doing first. Every fact a computer shows, a phone shows too. See Lines, Filter words and Mark, and the List pages screens. Pages not yet moved keep their tables and cards.
+
 ### Enforced in CI
 
 `npm run verify:design` (`scripts/verify-design.mjs`) runs first in `npm run build`, and `npm test` runs it with the other checks, so a violation fails the build. There is no ignore comment and no allowlist in screens. Never weaken a check to get green.
@@ -123,7 +127,7 @@ The Angular app runs the same rules on its templates and stylesheets, plus a ban
 | Leave | `calendar-days` |
 | Help desk | `life-buoy` |
 | Requests and queues | `inbox` |
-| Move and exit | `door-open` |
+| Move and exit, on notice | `door-open` |
 | Comply | `scale` |
 | Perform | `target` |
 | Laptop and access (IT) | `laptop` |
@@ -161,7 +165,7 @@ The Angular app runs the same rules on its templates and stylesheets, plus a ban
 | Error / blocked | `octagon-alert` |
 | Information | `info` |
 | Deadline, due | `clock` |
-| Overdue | `clock-alert` |
+| Overdue, over time | `clock-alert` |
 | Time limit (SLA) | `timer` |
 | Deactivated | `circle-slash` |
 | Deactivate / reactivate a user | `user-x` / `user-check` |

@@ -19,6 +19,13 @@ The page header opens every page: where you are, what this page is, and the main
 4. **Actions** (optional): at most one primary, one or two default buttons, then `ellipsis` for the rest. Aligned to the end of the title row.
 5. **Tabs** (optional): the Tabs component, as the last row.
 
+## Appearances
+
+| Class | Use |
+| --- | --- |
+| (default) | Record pages and pages made of tables and cards |
+| `pp-page-header--lines` | The title of a list made of Lines: one line of totals in body text, at most one filled button, at its own width on a phone |
+
 ## States
 
 | State | How |

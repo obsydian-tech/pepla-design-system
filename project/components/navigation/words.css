@@ -1,0 +1,33 @@
+/* Filter words. Spec: words.md
+   Words with numbers over a list. One is open at a time; the row scrolls sideways when it does not fit. */
+.pp-words { display: flex; flex-wrap: nowrap; gap: var(--space-250); min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-border); }
+.pp-words::-webkit-scrollbar { display: none; }
+.pp-words__word {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-075);
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
+  padding: var(--border-width-selected) 0 0;
+  border: 0;
+  border-bottom: var(--border-width-selected) solid transparent;
+  background: transparent;
+  color: var(--color-text-subtle);
+  font: var(--font-label);
+  letter-spacing: var(--font-label-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.pp-words__word:hover { color: var(--color-text); }
+.pp-words__word:focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
+.pp-words__word:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) { border-bottom-color: var(--color-text-brand); color: var(--color-text); }
+.pp-words__word:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) > .pp-words__text { font-weight: var(--font-weight-bold); }
+/* The bold width is always held, so the words do not move when another one opens */
+.pp-words__text { display: inline-flex; flex-direction: column; align-items: center; }
+.pp-words__text::after { content: attr(data-word); height: 0; overflow: hidden; visibility: hidden; font-weight: var(--font-weight-bold); }
+.pp-words__count { color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }

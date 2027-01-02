@@ -12,3 +12,15 @@
 /* Strip: the terms of a record side by side, each term over its value (a candidate's details row) */
 .pp-dl--strip { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-025) var(--space-300); }
 @media (max-width: 767px) { .pp-dl--strip { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } }
+
+/* Lines: each pair is a <div> with a thin line under it, for a list made of lines */
+.pp-dl.pp-dl--lines { display: block; }
+.pp-dl--lines > div { box-sizing: border-box; display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: center; gap: var(--space-025) var(--space-200); min-height: var(--size-touch-target); padding: var(--space-100) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.pp-dl--lines > div:last-child { border-bottom: 0; }
+.pp-dl.pp-dl--lines dd { margin-bottom: 0; }
+/* A value with a link at the right */
+.pp-dl__split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-200); }
+.pp-dl__split > .pp-link { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); margin-block: calc(-1 * var(--space-100)); }
+@container (max-width: 599px) { .pp-dl--lines > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .pp-dl--lines > div { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 767px) { .pp-dl--lines .pp-button { min-height: var(--size-touch-target); } }

@@ -43,3 +43,12 @@
   .pp-empty-state { padding: var(--space-500) var(--layout-gutter-phone); }
   .pp-empty-state__actions .pp-button { min-height: var(--size-control-large); }
 }
+
+/* Line: nothing found, nothing yet or could not load, in a list made of lines. No circle, no centring */
+.pp-empty-state.pp-empty-state--line { align-items: flex-start; max-width: var(--layout-reading-max); margin: 0; padding: var(--space-200) 0; text-align: start; }
+.pp-empty-state--line .pp-empty-state__title { font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-empty-state--line .pp-empty-state__actions { justify-content: flex-start; margin-top: var(--space-050); }
+.pp-empty-state--failed .pp-empty-state__title { display: flex; align-items: flex-start; gap: var(--space-075); color: var(--color-text-danger); }
+.pp-empty-state--failed .pp-empty-state__title > svg { flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); }
+/* Tablets by touch; a phone already has larger buttons */
+@media (pointer: coarse) and (min-width: 768px) { .pp-empty-state--line .pp-button { min-height: var(--size-touch-target); } }

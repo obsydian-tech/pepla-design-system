@@ -32,6 +32,8 @@ A deadline chip says when something is due, in words, with a clock: "Due in 2 da
 
 "Soon" starts when the SLA rule says the item is at risk. Without a rule, it starts 3 days before the deadline.
 
+In a list made of Lines use a Mark instead: "late" and "due soon" there are plain words with an icon.
+
 ## Behaviour
 
 - Count in whole days. Under one day, count in hours. Never show minutes.

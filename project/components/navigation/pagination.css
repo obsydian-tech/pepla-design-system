@@ -42,3 +42,13 @@
   .pp-pagination__position { display: inline; }
   .pp-pagination__page { height: var(--size-control-large); min-width: var(--size-control-large); }
 }
+
+/* Lines: plain words under a list made of lines, no pills */
+.pp-pagination--line { padding-top: var(--space-100); border-top: var(--border-width) solid var(--color-border); }
+.pp-pagination--line .pp-pagination__page { box-sizing: border-box; background: transparent; }
+.pp-pagination--line .pp-pagination__page:not([aria-current="page"]):hover { text-decoration: underline; }
+.pp-pagination--line .pp-pagination__page[aria-current="page"] { background: transparent; box-shadow: none; color: var(--color-text); font-weight: var(--font-weight-bold); text-decoration: underline; text-decoration-thickness: var(--border-width-selected); text-underline-offset: var(--space-050); }
+@media (pointer: coarse) {
+  .pp-pagination--line .pp-pagination__page { min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-pagination--line .pp-pagination__page::after { content: none; }
+}
