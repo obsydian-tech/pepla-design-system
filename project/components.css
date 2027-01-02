@@ -3334,6 +3334,8 @@ button.pp-top-bar__search { min-width: max-content; }
 .pp-tools__search { flex: 0 1 var(--size-field-medium); min-width: 0; }
 .pp-tools__links { display: flex; flex-wrap: wrap; column-gap: var(--space-250); margin-left: auto; }
 .pp-tools__links > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; font: var(--font-label); }
+/* A choice among the links, such as List or Board: the current one is bold, not underlined */
+.pp-tools__links > [aria-current]:not([aria-current="false"]), .pp-tools__links > [aria-pressed="true"] { color: var(--color-text); font-weight: var(--font-weight-bold); text-decoration: none; }
 
 @container (max-width: 599px) {
   .pp-lines__group { grid-template-columns: minmax(0, 1fr); }
@@ -4292,6 +4294,10 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 
 .pp-pipeline--lines .pp-pipeline__cards { gap: 0; }
 .pp-pipeline--lines .pp-pipeline__cards > .pp-pipeline__card { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-150) 0 var(--space-100); border: 0; border-bottom: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+/* The card under the pointer is solid, so its words do not lie over the ones below */
+.pp-pipeline--lines .pp-pipeline__cards > .pp-pipeline__card--dragging { padding: var(--space-150); border: var(--border-width) solid var(--color-border-selected); background: var(--elevation-surface-raised); }
+/* The board scrolls, so the focus ring is drawn inside: the first stage has no padding to hold it */
+.pp-pipeline--lines .pp-pipeline__board :is(a, button):focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
 .pp-pipeline--lines .pp-pipeline__handle { display: none; }
 /* Facts run on after the name and wrap when they do not fit */
 .pp-pipeline--lines .pp-pipeline__card-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-100); min-width: 0; overflow-wrap: anywhere; }
@@ -4308,8 +4314,6 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 .pp-pipeline__move { display: inline-flex; align-items: center; padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); text-decoration: underline; text-underline-offset: var(--space-025); cursor: pointer; }
 .pp-pipeline--lines .pp-pipeline__empty { padding: var(--space-150) 0; border: 0; text-align: start; color: var(--color-text-subtle); }
 .pp-pipeline__more { display: inline-flex; align-items: center; align-self: flex-start; min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); text-decoration: underline; text-underline-offset: var(--space-025); cursor: pointer; }
-/* The choice between List and Board above the stages */
-.pp-pipeline--lines .pp-tools__links > [aria-current]:not([aria-current="false"]), .pp-pipeline--lines .pp-tools__links > [aria-pressed="true"] { color: var(--color-text); font-weight: var(--font-weight-bold); text-decoration: none; }
 
 @media (pointer: coarse), (max-width: 767px) {
   .pp-pipeline--lines .pp-pipeline__card-body a.pp-person__name { display: flex; align-items: center; min-height: var(--size-touch-target); }

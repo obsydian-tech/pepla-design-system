@@ -86,7 +86,7 @@ The same board made of thin lines and space, for the new Pipeline page. Drag, th
 | Person | Name, facts, then a Mark: `pp-mark--late` or `pp-mark--soon`, icon and words. No avatar, grip or lozenge |
 | Waiting decision | `__card-note`, one sentence on its own row |
 | Actions | `__move`, the word "Move", named "Move {first name}". The other actions stay behind the ellipsis button beside it |
-| Show all | `__more`. The page shows three people, longest wait first, then "Show all {n}". After that the column lists everyone and grows downward, and the line says "Show first 3" |
+| Show all | `__more`. The page shows three people, longest wait first, then "Show all {n}". After that the column lists everyone and grows downward, and the line says "Show first 3". A person who was just moved is always shown, even as a fourth, so focus can return to their Move button |
 | Above | Filter words, then `pp-tools`: search, and List and Board as links with the current one marked `aria-current="page"` (or buttons with `aria-pressed`) |
 | Phone (the board 599px or less) | One stage at a time. The stages are `pp-words` in `__picker`, not a drop-down. The open stage has `aria-current="true"`, not `aria-pressed`: it chooses a view and is not a second row of filters |
 
