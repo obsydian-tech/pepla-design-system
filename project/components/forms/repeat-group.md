@@ -44,7 +44,7 @@ The same small set of fields, once or several times: emergency contacts are the 
 
 ## Lines
 
-`pp-repeat-group--lines`: no boxes, a thin line between one item and the next; Remove is a link button under the fields.
+`pp-repeat-group--lines`: no boxes, a thin line between one item and the next; Remove is a link button under the item's number, where the keyboard reaches it first.
 
 ## Content
 

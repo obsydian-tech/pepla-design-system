@@ -17,3 +17,5 @@
 
 /* Lines: job history on a page made of lines. Current and Upcoming are words, not pills */
 .pp-dated-history--lines .pp-dated-line__status.pp-lozenge { padding: 0; border: 0; background: transparent; }
+.pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 3; }
+@container (max-width: 599px) { .pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 2; } }

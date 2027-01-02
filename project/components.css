@@ -989,7 +989,7 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 .pp-repeat-group--lines .pp-repeat-group__item { padding: var(--space-150) 0 var(--space-200); border: 0; border-top: var(--border-width) solid var(--color-border); border-radius: 0; }
 .pp-repeat-group--lines .pp-repeat-group__legend { float: left; width: 100%; padding: 0; }
 .pp-repeat-group--lines .pp-repeat-group__legend + * { clear: both; }
-.pp-repeat-group--lines .pp-repeat-group__item > .pp-repeat-group__remove { position: static; align-self: flex-start; order: 1; background: transparent; }
+.pp-repeat-group--lines .pp-repeat-group__item > .pp-repeat-group__remove { position: static; align-self: flex-start; background: transparent; }
 @media (pointer: coarse), (max-width: 767px) { .pp-repeat-group--lines .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- forms/search ---- */
@@ -1686,7 +1686,7 @@ a.pp-progress-tracker__link:hover .pp-progress-tracker__label { text-decoration:
 /* Line: stages as one line with words under it. No markers; the line over each word says where it is.
    With no done and no current step, nothing is marked (a candidate who was not hired). */
 .pp-progress-tracker-line { container-type: inline-size; min-width: 0; }
-.pp-progress-tracker.pp-progress-tracker--line { column-gap: var(--space-075); }
+.pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-075); }
 .pp-progress-tracker--line > .pp-progress-tracker__step { align-items: flex-start; gap: 0; padding: var(--space-100) 0 0; border-top: var(--border-width-selected) solid var(--color-border); text-align: start; }
 .pp-progress-tracker--line > .pp-progress-tracker__step::after { content: none; }
 .pp-progress-tracker--line .pp-progress-tracker__marker { display: none; }
@@ -2641,6 +2641,7 @@ a.pp-tag:hover { text-decoration: underline; }
 .pp-page-header--record .pp-page-header__description > .pp-mark > svg { margin-top: var(--space-050); }
 .pp-page-header__status { font-weight: var(--font-weight-semibold); }
 .pp-page-header--record .pp-page-header__meta { display: block; overflow-wrap: anywhere; }
+.pp-page-header--record .pp-page-header__meta:has(> span) { display: flex; } /* the app gives each fact its own span */
 .pp-page-header--record .pp-page-header__meta + .pp-page-header__meta { margin-top: 0; }
 .pp-page-header--record .pp-page-header__actions { justify-content: flex-end; column-gap: var(--space-200); }
 @media (max-width: 767px) {
@@ -4047,6 +4048,8 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 
 /* Lines: job history on a page made of lines. Current and Upcoming are words, not pills */
 .pp-dated-history--lines .pp-dated-line__status.pp-lozenge { padding: 0; border: 0; background: transparent; }
+.pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 3; }
+@container (max-width: 599px) { .pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 2; } }
 
 /* ---- records/deadline-chip ---- */
 /* Deadline chip. Spec: deadline-chip.md
@@ -4530,7 +4533,7 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 
 /* Line: a section of a page about one person. No box. The heading, with Edit under it, on the left;
    facts or fields on the right. Put the sections straight after each other. At 599px or less the heading sits above. */
-.pp-card.pp-section-card.pp-section-card--line { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-auto-rows: min-content; align-items: start; column-gap: var(--space-200); row-gap: var(--space-100); padding: var(--space-150) 0 var(--space-200); background: transparent; border: 0; border-top: var(--border-width) solid var(--color-border-bold); border-radius: 0; }
+.pp-card.pp-section-card.pp-section-card--line { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-auto-rows: min-content; align-items: start; column-gap: var(--space-200); row-gap: 0; padding: var(--space-150) 0 var(--space-200); background: transparent; border: 0; border-top: var(--border-width) solid var(--color-border-bold); border-radius: 0; }
 .pp-card.pp-section-card.pp-section-card--line:first-child, :not(.pp-section-card--line) + .pp-card.pp-section-card.pp-section-card--line { border-top: var(--border-width-selected) solid var(--color-text); }
 .pp-section-card--line > .pp-card__header { grid-column: 1; grid-row: 1 / span 6; flex-direction: column; align-items: flex-start; gap: var(--space-025); min-width: 0; overflow-wrap: anywhere; }
 .pp-section-card--line > .pp-card__header > .pp-card__titles { flex: none; max-width: 100%; }
@@ -4538,11 +4541,13 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 .pp-section-card--line .pp-card__title { font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
 .pp-section-card--line .pp-card__subtitle { font: var(--font-body); }
 .pp-section-card--line > :not(.pp-card__header) { grid-column: 2; min-width: 0; margin-block: 0; }
+.pp-section-card--line > :not(.pp-card__header) + :not(.pp-card__header) { margin-top: var(--space-100); }
 .pp-section-card--line .pp-section-card__actions { border-top: 0; padding-top: var(--space-100); }
 @container (max-width: 599px) {
   .pp-card.pp-section-card.pp-section-card--line { grid-template-columns: minmax(0, 1fr); }
   .pp-section-card--line > .pp-card__header { grid-row: auto; }
-  .pp-section-card--line > :not(.pp-card__header) { grid-column: 1; }
+  .pp-section-card--line > .pp-card__header, .pp-section-card--line > :not(.pp-card__header) { grid-column: 1 / -1; }
+  .pp-section-card--line > .pp-card__header + * { margin-top: var(--space-100); }
 }
 @media (pointer: coarse), (max-width: 767px) { .pp-section-card--line :is(.pp-button, .pp-text-field) { min-height: var(--size-touch-target); } }
 /* A list inside a section takes the section's line, not a second one of its own */

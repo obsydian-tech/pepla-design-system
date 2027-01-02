@@ -52,6 +52,11 @@ test('a hidden value is shown hidden, revealed and failed', () => {
   assert.match(words(kit.querySelector('.pp-masked__notice--error[role="alert"]')), /stays hidden/);
 });
 
+test('a section with Edit names what it edits', () => {
+  const edits = [...screen('Personal details').querySelectorAll('.pp-section-card--line .pp-card__aside button')];
+  assert.deepEqual(edits.map((b) => b.getAttribute('aria-label')), ['Edit contact', 'Edit emergency contacts']);
+});
+
 test('every loading screen says what is loading', () => {
   for (const file of ['record-pages', 'stage-pages', 'list-pages']) {
     const busy = [...doc(read(`ui_kits/${file}.html`)).querySelectorAll('[aria-busy="true"]')].filter((b) => b.querySelector('.pp-skeleton'));

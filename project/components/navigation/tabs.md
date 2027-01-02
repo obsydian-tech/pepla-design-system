@@ -38,7 +38,7 @@ Tabs split one record into views of the same level: a candidate's profile, CV, i
 
 ## Lines
 
-`pp-tabs--lines`: on a page made of lines every tab keeps its words on one line, also on a phone; if the row does not fit it scrolls sideways.
+`pp-tabs--lines`: on a page made of lines every tab keeps its words on one line, also on a phone; if the row does not fit it scrolls sideways. The app scrolls the chosen tab into view.
 
 ## Content
 

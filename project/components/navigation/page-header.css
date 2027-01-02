@@ -34,6 +34,7 @@
 .pp-page-header--record .pp-page-header__description > .pp-mark > svg { margin-top: var(--space-050); }
 .pp-page-header__status { font-weight: var(--font-weight-semibold); }
 .pp-page-header--record .pp-page-header__meta { display: block; overflow-wrap: anywhere; }
+.pp-page-header--record .pp-page-header__meta:has(> span) { display: flex; } /* the app gives each fact its own span */
 .pp-page-header--record .pp-page-header__meta + .pp-page-header__meta { margin-top: 0; }
 .pp-page-header--record .pp-page-header__actions { justify-content: flex-end; column-gap: var(--space-200); }
 @media (max-width: 767px) {

@@ -17,5 +17,5 @@
 .pp-repeat-group--lines .pp-repeat-group__item { padding: var(--space-150) 0 var(--space-200); border: 0; border-top: var(--border-width) solid var(--color-border); border-radius: 0; }
 .pp-repeat-group--lines .pp-repeat-group__legend { float: left; width: 100%; padding: 0; }
 .pp-repeat-group--lines .pp-repeat-group__legend + * { clear: both; }
-.pp-repeat-group--lines .pp-repeat-group__item > .pp-repeat-group__remove { position: static; align-self: flex-start; order: 1; background: transparent; }
+.pp-repeat-group--lines .pp-repeat-group__item > .pp-repeat-group__remove { position: static; align-self: flex-start; background: transparent; }
 @media (pointer: coarse), (max-width: 767px) { .pp-repeat-group--lines .pp-button { min-height: var(--size-touch-target); } }

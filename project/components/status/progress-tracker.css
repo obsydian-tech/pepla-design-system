@@ -101,7 +101,7 @@ a.pp-progress-tracker__link:hover .pp-progress-tracker__label { text-decoration:
 /* Line: stages as one line with words under it. No markers; the line over each word says where it is.
    With no done and no current step, nothing is marked (a candidate who was not hired). */
 .pp-progress-tracker-line { container-type: inline-size; min-width: 0; }
-.pp-progress-tracker.pp-progress-tracker--line { column-gap: var(--space-075); }
+.pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-075); }
 .pp-progress-tracker--line > .pp-progress-tracker__step { align-items: flex-start; gap: 0; padding: var(--space-100) 0 0; border-top: var(--border-width-selected) solid var(--color-border); text-align: start; }
 .pp-progress-tracker--line > .pp-progress-tracker__step::after { content: none; }
 .pp-progress-tracker--line .pp-progress-tracker__marker { display: none; }

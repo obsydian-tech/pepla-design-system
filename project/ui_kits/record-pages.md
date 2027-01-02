@@ -19,6 +19,7 @@ A page about one person: the top, the stages as one line, sections with Edit und
 | One with an offer | desktop, phone | A hidden salary, one filled button, a reason field |
 | History by day | desktop | Notes grouped by day |
 | One employee | desktop, phone | A change request that waits, facts, recent changes |
+| Personal details | desktop, phone | Sections with Edit under the heading |
 | Editing in place | desktop, phone | Fields with an error under one, repeated fields, hidden values shown and failed, a note where editing is not allowed |
 | Job and pay | desktop | A hidden salary and job history with a change still to come |
 | Documents on a record | desktop | Document lines, two files of one document, not uploaded yet, the upload row |
