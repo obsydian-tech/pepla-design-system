@@ -2,7 +2,7 @@
 name: Calm section
 group: site
 status: ready
-classes: pp-site-calm, pp-site-calm-wrap, pp-site-calm-section, pp-site-calm-facts
+classes: pp-site-calm, pp-site-calm-wrap, pp-site-calm-section, pp-site-calm-facts, pp-site-calm-soon
 primeng: none (public site only, no PrimeNG)
 wide: true
 ---
@@ -14,6 +14,10 @@ A heading with its lines beside it. This file also holds the white ground every 
 ## Anatomy
 
 `pp-site-calm-section` > `pp-site-calm-wrap` > `pp-site-calm-section__grid`: the heading side (`pp-site-calm-section__head`, `pp-site-calm-section__title`, `pp-site-calm-section__text`, a link) and the body (`pp-site-calm-section__body`). `pp-site-calm-section__grid--stacked` puts the body under the heading for wide content. Short facts go in `pp-site-calm-facts` > `pp-site-calm-facts__fact` (`pp-site-calm-facts__name`, `pp-site-calm-facts__text`).
+
+## Coming soon
+
+`pp-site-calm-soon` holds the words "Coming soon" beside the name of a module that is not on sale yet: in the menu, a list of modules, under a section's link (`pp-site-calm-section__more`), in a product page's opening, in "Works together with" and in the bottom links. It is words only, never a box. Today it shows for Leave Management, Compliance Management, HR Help Desk and Performance Management.
 
 ## States
 

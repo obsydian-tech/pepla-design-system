@@ -115,3 +115,16 @@ test('every calm text colour reads on its ground', () => {
     assert.ok(r >= 4.5, `${fg} on ${bg} is ${r.toFixed(2)}:1`);
   }
 });
+
+test('Leave and Compliance say Coming soon on the home and product pages', () => {
+  for (const page of ['home', 'onboarding']) {
+    const html = readFileSync(new URL(`../project/ui_kits/site-calm-${page}.html`, import.meta.url), 'utf8');
+    for (const name of ['Leave Management', 'Compliance Management']) {
+      for (const part of ['menu__name', 'footer__link']) {
+        const all = [...html.matchAll(new RegExp(`pp-site-calm-${part}"[^>]*>${name}(.{0,60})`, 'g'))];
+        assert.ok(all.length, `${page}: no ${part} for ${name}`);
+        for (const [, after] of all) assert.match(after, /^ <span class="pp-site-calm-soon">Coming soon</, `${page}: ${part} ${name}`);
+      }
+    }
+  }
+});

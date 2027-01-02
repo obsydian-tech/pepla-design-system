@@ -10,3 +10,4 @@
 .pp-site-calm-lines--plain .pp-site-calm-lines__detail { font: var(--font-body-large); }
 .pp-site-calm-lines--plain > .pp-site-calm-lines__line:first-child { border-top-color: var(--color-border-bold); }
 .pp-site-calm-lines__main { display: block; }
+.pp-site-calm-lines__side > .pp-site-calm-soon { display: block; }

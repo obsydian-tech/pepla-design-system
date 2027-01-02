@@ -34,3 +34,6 @@
   .pp-site-calm-facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-250); }
 }
 .pp-site-calm-section__body { display: block; }
+/* "Coming soon" beside a module's name: words, not a box. */
+.pp-site-calm-soon { color: var(--color-text-subtle); font: var(--font-body); white-space: nowrap; }
+.pp-site-calm .pp-site-calm-section__more { margin-top: var(--space-200); }

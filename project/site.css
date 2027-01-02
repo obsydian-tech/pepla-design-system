@@ -532,7 +532,7 @@
 .pp-site-calm .pp-site-calm-footer__about > p { max-width: 36ch; margin-top: var(--space-150); color: var(--color-text-subtle); }
 .pp-site-calm .pp-site-calm-footer__heading { margin-bottom: var(--space-075); font: var(--font-metric-small); font-weight: var(--font-weight-heavy); }
 .pp-site-calm-footer__col > .pp-site-calm-footer__links + .pp-site-calm-footer__heading { margin-top: var(--space-250); }
-.pp-site-calm .pp-site-calm-footer__link { display: flex; align-items: center; min-height: var(--size-touch-target); color: var(--color-text-subtle); }
+.pp-site-calm .pp-site-calm-footer__link { display: flex; align-items: center; min-height: var(--size-touch-target); color: var(--color-text-subtle); flex-wrap: wrap; align-content: center; column-gap: var(--space-075); padding-block: var(--space-050); }
 .pp-site-calm .pp-site-calm-footer__copy { margin-top: calc(var(--space-400) + var(--space-050)); padding-top: var(--space-200); border-top: var(--border-width) solid var(--color-border); color: var(--color-text-subtle); font: var(--font-body); }
 @container (max-width: 1023px) {
   .pp-site-calm-ending { padding: calc(var(--space-600) + var(--space-050)) 0; }
@@ -580,6 +580,7 @@
 .pp-site-calm-lines--plain .pp-site-calm-lines__detail { font: var(--font-body-large); }
 .pp-site-calm-lines--plain > .pp-site-calm-lines__line:first-child { border-top-color: var(--color-border-bold); }
 .pp-site-calm-lines__main { display: block; }
+.pp-site-calm-lines__side > .pp-site-calm-soon { display: block; }
 
 /* ---- site/site-calm-menu ---- */
 /* Calm site menu: the full-width list under the top bar, opened by Product on a computer and Menu on a phone.
@@ -689,6 +690,9 @@
   .pp-site-calm-facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-250); }
 }
 .pp-site-calm-section__body { display: block; }
+/* "Coming soon" beside a module's name: words, not a box. */
+.pp-site-calm-soon { color: var(--color-text-subtle); font: var(--font-body); white-space: nowrap; }
+.pp-site-calm .pp-site-calm-section__more { margin-top: var(--space-200); }
 
 /* ---- site/site-calm-stages ---- */
 /* Calm site stages: side by side on a computer, one under the other on a phone. Spec: site-calm-stages.md. */
