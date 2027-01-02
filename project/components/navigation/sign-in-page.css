@@ -113,3 +113,6 @@
 /* Help under a field is 14px; a ticked box that is disabled looks disabled */
 .pp-sign-in--plain .pp-field__help { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
 .pp-sign-in--plain .pp-checkbox__input:checked:disabled { --_bg: var(--color-background-disabled); --_border: var(--color-border-disabled); }
+
+/* Progress in one column may wrap at a very large text size, so nothing runs off the page */
+.pp-sign-in--plain .pp-sign-in__steps { flex-wrap: wrap; column-gap: var(--space-250); }

@@ -280,3 +280,158 @@ test('row 12: every After of section 3 is in its file, and every Before that is 
     if (!after.includes(before)) assert.ok(!text.includes(before), `${file}: the old text is still there: ${before.slice(0, 70)}`);
   }
 });
+
+// =====================================================================================================
+// Step B: the Sign-in and invite kit, redrawn with the plain parts (rows 12 (B lines), 13, 14, 15)
+const KIT = doc(read('ui_kits/sign-in-and-invite.html'));
+const kitMd = read('ui_kits/sign-in-and-invite.md');
+const shown = (name) => KIT.querySelector(`section[data-screen="${name}"]`);
+const E = 'thandeka@mokoena-logistics.co.za';
+const CODE_LEAD = `If ${E} has a Naleko People account, a 6-digit code is on its way. It works for 1 hour.`;
+const REG_CODE_LEAD = `We sent a code to ${E}. If you already have an account, we emailed you about that instead.`;
+// [screen, heading, lead, message, button, small links (in the form side), bottom line link]
+const THIRTEEN = [
+  ['Sign in', 'Sign in', '', '', 'Sign in', ['Forgot your password?'], ['Get started']],
+  ['Sign in, company known', 'Sign in to Mokoena Logistics', '', '', 'Sign in', ['Forgot your password?'], ['Not Mokoena Logistics?']],
+  ['Sign in, wrong password', 'Sign in to Mokoena Logistics', '', 'Email or password is incorrect.', 'Sign in', ['Forgot your password?'], ['Not Mokoena Logistics?']],
+  ['Sign in, too many tries', 'Sign in to Mokoena Logistics', '', 'Too many attempts. Try again in a few minutes.', 'Sign in', ['Forgot your password?'], ['Not Mokoena Logistics?']],
+  ['Sign in, no connection', 'Sign in to Mokoena Logistics', '', "We can't reach Naleko People. Check your connection and try again.", 'Sign in', ['Forgot your password?'], ['Not Mokoena Logistics?']],
+  ['Reset your password', 'Reset your password', "Enter the email you sign in with. We'll send you a 6-digit code.", '', 'Send code', ['Back to sign in'], ['Not Mokoena Logistics?']],
+  ['Enter the code', 'Enter the code', CODE_LEAD, '', 'Change password', ['Send a new code (24s)', 'Use a different email'], []],
+  ['Sign in after reset', 'Sign in to Mokoena Logistics', '', 'Your password is changed. Sign in with your new password.', 'Sign in', ['Forgot your password?'], ['Not Mokoena Logistics?']],
+  ['Create your company account', 'Create your company account', "We'll email you a 6-digit code.", '', 'Send me a code', [], ['Sign in']],
+  ['Sign-up code', 'Enter the code', REG_CODE_LEAD, '', 'Create my company', ['Send a new code (24s)', 'Use a different email'], []],
+  ['Set your password, new company', 'Set your password', '', '', 'Set password and continue', [], []],
+  ['Set your password', 'Set your password', 'Starts 18 Jan 2027', '', 'Set password and continue', [], []],
+  ['Link expired', 'This link has expired', 'Links work once and for 7 days. Thandeka Dlamini at Mokoena Logistics can send you a new one.', 'Already set your password? Sign in', '', [], []],
+];
+const SAMPLES = ['Sign in, use your invite link', 'Sign in, long company name', 'Sign in, wide logo', 'Sign in, tall logo', 'Sign in, no logo'];
+const REDRAWN_STATES = [
+  'Reset your password, too many attempts', 'Enter the code, wrong code', 'Enter the code, code expired', 'Enter the code, new code sent', 'Enter the code, password rule not met',
+  'Create your company account, with errors', 'Create your company account, company name not allowed', 'Create your company account, sign-up full for today',
+  'Create your company account, too many attempts', 'Create your company account, person check failed', 'Create your company account, something went wrong',
+  'Sign-up code, wrong code', 'Sign-up code, one try left', 'Sign-up code, locked', 'Sign-up code, code expired', 'Sign-up code, already in use', 'Sign-up code, something went wrong',
+];
+// D-609.15: these keep today's look, and the kit page says so
+const OLD_LOOK = ['Invite email', 'Company ready email', 'Set up two-step sign-in', 'Reset code email', 'Sign-up code email', 'Already have an account email'];
+const bothSizes = (names) => names.flatMap((n) => [`${n} (desktop)`, `${n} (phone)`]);
+
+test('row 13: all 13 screens, desktop and phone, with their exact words', () => {
+  for (const [name, h1, lead, message, button, links, bottom] of THIRTEEN) for (const size of ['desktop', 'phone']) {
+    const s = shown(`${name} (${size})`);
+    assert.ok(s, `missing screen ${name} (${size})`);
+    assert.equal(s.getAttribute('data-device'), size);
+    assert.equal(words(s.querySelector('h1')), h1, name);
+    assert.equal(s.querySelector('.pp-sign-in__lead') ? words(s.querySelector('.pp-sign-in__lead')) : '', lead, `${name}: lead`);
+    assert.equal([...s.querySelectorAll('.pp-section-message--plain')].map((m) => [...m.querySelectorAll('.pp-section-message__title, .pp-section-message__body')].map(words).join(' ')).join(' | '), message, `${name}: message`);
+    assert.equal([...s.querySelectorAll('.pp-sign-in__actions .pp-button')].map(words).join('|'), button, `${name}: button`);
+    assert.deepEqual([...s.querySelectorAll('.pp-sign-in__links > *')].map(words), links, `${name}: links`);
+    assert.deepEqual([...s.querySelectorAll('.pp-sign-in__footer .pp-link, .pp-sign-in__footer .pp-button--link')].map(words), bottom, `${name}: bottom line`);
+  }
+});
+
+test('row 13: the new screens are all there, desktop and phone', () => {
+  for (const n of bothSizes([...SAMPLES, ...REDRAWN_STATES])) assert.ok(shown(n), n);
+  assert.equal(words(shown('Sign in, use your invite link (desktop)').querySelector('.pp-section-message--plain')), 'Use the link in your invite email to set your password.');
+});
+
+const redrawnNames = () => bothSizes([...THIRTEEN.map((t) => t[0]), ...SAMPLES, ...REDRAWN_STATES]);
+
+test('row 14: every redrawn screen is in the plain look, with nothing of the card look left', () => {
+  for (const n of redrawnNames()) {
+    const s = shown(n);
+    assert.ok(s.querySelector('.pp-sign-in.pp-sign-in--plain'), `${n}: pp-sign-in--plain`);
+    assert.equal(s.querySelectorAll('.pp-sign-in__card, .pp-sign-in__panel, .pp-sign-in__company, .pp-logo, .pp-sign-in--phone').length, 0, `${n}: card look`);
+    assert.equal(s.querySelectorAll('[data-lucide="eye"], [data-lucide="eye-off"], .pp-password-strength, .pp-inline-message').length, 0, `${n}: eye, strength hint or inline message`);
+    for (const f of s.querySelectorAll('.pp-text-field')) assert.ok(f.classList.contains('pp-text-field--line'), `${n}: a field without a line`);
+    for (const f of s.querySelectorAll('.pp-select')) assert.ok(f.classList.contains('pp-select--line'), `${n}: a list without a line`);
+    for (const m of s.querySelectorAll('.pp-section-message')) assert.ok(m.classList.contains('pp-section-message--plain'), `${n}: a message with a box`);
+    for (const p of s.querySelectorAll('.pp-password')) assert.ok(p.classList.contains('pp-password--words'), `${n}: a password with an eye`);
+    assert.equal(s.querySelectorAll('h1').length, 1, `${n}: one h1`);
+    assert.equal(s.querySelectorAll('.pp-sign-in__naleko').length, 1, `${n}: "Naleko People" shows exactly once`);
+    const filled = s.querySelectorAll('.pp-button--primary');
+    assert.ok(filled.length <= 1, `${n}: filled buttons`);
+    for (const b of filled) assert.ok(b.classList.contains('pp-button--ink'), `${n}: the filled button is ink`);
+    for (const pw of s.querySelectorAll('input[autocomplete="new-password"]')) assert.ok(pw.closest('.pp-field').querySelector('.pp-password-rules'), `${n}: a new password shows its ticks`);
+  }
+});
+
+test('row 14: a company is known at the top with its logo, otherwise the name alone, and our name is at the top only when no company is known', () => {
+  const top = (n) => shown(n).querySelector('.pp-sign-in__who');
+  assert.ok(top('Sign in (desktop)').querySelector('.pp-sign-in__naleko'), 'no company: Naleko People on top');
+  assert.ok(shown('Sign in, company known (desktop)').querySelector('.pp-sign-in__footer .pp-sign-in__naleko'));
+  assert.ok(top('Sign in, company known (desktop)').querySelector('.pp-company-logo[data-theme="light"]'));
+  assert.equal(top('Sign in, no logo (desktop)').querySelector('.pp-company-logo'), null, 'no logo: no empty box');
+  assert.ok(words(top('Sign in, no logo (desktop)')).length > 0);
+  for (const n of ['Create your company account (desktop)']) assert.equal(words(top(n)), 'Your company', 'before a name is typed');
+  assert.ok(top('Create your company account (desktop)').querySelector('.pp-sign-in__who-name--empty'));
+  assert.equal(top('Sign in, long company name (desktop)').textContent.trim().length, 100, 'a name of 100 letters');
+  assert.match(words(top('Sign in, long company name (desktop)')), /^[A-Za-z]{100}$/);
+  assert.doesNotMatch(words(top('Sign in, long company name (desktop)')), /^[A-Z]+$/);
+  assert.ok(shown('Sign in, long company name (desktop)').querySelector('.pp-sign-in__title').textContent.includes(words(top('Sign in, long company name (desktop)'))));
+});
+
+test('row 14: only the emails and the two-step page keep the old look, and the kit page says so', () => {
+  for (const n of OLD_LOOK) for (const s of KIT.querySelectorAll('section[data-screen]')) {
+    if (!s.getAttribute('data-screen').startsWith(`${n} (`)) continue;
+    assert.ok(s.querySelector('.pp-sign-in__card, .pp-sign-in__panel'), `${n}: keeps the card look`);
+    assert.equal(s.querySelectorAll('.pp-sign-in--plain').length, 0, n);
+  }
+  for (const n of OLD_LOOK) assert.ok(shown(`${n} (desktop)`), n);
+  assert.match(kitMd, /keep(s)? today's look|keep the card look/);
+  for (const n of ['five emails', 'Set up two-step sign-in']) assert.ok(kitMd.includes(n), `the kit page names ${n}`);
+  const all = [...KIT.querySelectorAll('section[data-screen]')].map((s) => s.getAttribute('data-screen').replace(/ \((desktop|phone)\)$/, ''));
+  for (const n of new Set(all)) if (!OLD_LOOK.includes(n)) assert.ok(redrawnNames().includes(`${n} (desktop)`), `${n} is redrawn and named in the test`);
+});
+
+test('row 14: the person check stays on the registration screens', () => {
+  for (const n of bothSizes(['Create your company account', ...REDRAWN_STATES.filter((x) => x.startsWith('Create your company account'))])) assert.ok(shown(n).querySelector('.pp-sign-in__check[data-slot="person-check"]'), n);
+});
+
+test('row 15: progress says now-next, done-now-next, done-done-now, with one aria-current', () => {
+  const states = (n) => [...shown(n).querySelectorAll('.pp-sign-in__step')].map((s) => (s.className.match(/__step--(\w+)/) ?? [, 'next'])[1]);
+  const stateWords = (n) => [...shown(n).querySelectorAll('.pp-sign-in__step-state')].map(words);
+  const byScreen = [
+    ['Create your company account', ['Now', 'Next', 'Next', 'Next']], ['Sign-up code', ['Done', 'Now', 'Next', 'Next']], ['Set your password, new company', ['Done', 'Done', 'Now', 'Next']],
+  ];
+  for (const [name, w] of byScreen) for (const size of ['desktop', 'phone']) {
+    assert.deepEqual(stateWords(`${name} (${size})`), w, name);
+    assert.equal(shown(`${name} (${size})`).querySelectorAll('[aria-current="step"]').length, 1, name);
+    assert.equal(states(`${name} (${size})`).filter((x) => x === 'current').length, 1);
+  }
+  for (const n of redrawnNames()) {
+    const has = shown(n).querySelectorAll('.pp-sign-in__steps').length;
+    const isReg = /^(Create your company account|Sign-up code|Set your password, new company)/.test(n);
+    assert.equal(has, isReg ? 1 : 0, `${n}: progress only while registering`);
+    assert.equal(shown(n).querySelectorAll('[aria-current]').length, isReg ? 1 : 0, n);
+  }
+  assert.deepEqual([...shown('Create your company account (desktop)').querySelectorAll('.pp-sign-in__step-short')].map(words), ['Company', 'Code', 'Password']);
+});
+
+test('the sample logos: two drawn pictures, with width and height, starting %3Csvg, no hex colour', () => {
+  const imgs = [...KIT.querySelectorAll('.pp-company-logo__image')];
+  const srcs = new Set(imgs.map((i) => i.getAttribute('src')));
+  assert.equal(srcs.size, 2, 'one wide and one tall');
+  for (const src of srcs) {
+    assert.ok(src.startsWith('data:image/svg+xml,%3Csvg'), 'starts %3Csvg');
+    assert.match(decodeURIComponent(src), /<svg[^>]*\swidth='\d+'[^>]*\sheight='\d+'|<svg[^>]*\sheight='\d+'[^>]*\swidth='\d+'/, 'width and height');
+    assert.doesNotMatch(src, /%23|#[0-9a-f]{3}/i, 'no hex colour');
+  }
+  for (const i of imgs) assert.equal(i.getAttribute('alt'), '', 'an empty text alternative: the name stands beside it');
+  for (const n of ['Sign in, wide logo', 'Sign in, tall logo']) assert.ok(shown(`${n} (desktop)`).querySelector('.pp-company-logo__image'), n);
+});
+
+// row 12, step B lines, and the kit page
+const COPY_B = [
+  ['components/core/company-logo.md', 'because the design system draws no raw images.', 'because the design system draws no raw images. The one exception is the Sign-in and invite kit, which has two drawn sample pictures, one wide and one tall, to show the fit.'],
+  ['ui_kits/sign-in-and-invite.md', '- **The email matches the page it opens.** The welcome email uses the same layout, so the step reads as one.', '- **The emails keep the card look.** The pages before sign-in have the plain look.'],
+];
+test('row 12: the step B lines are written, and the kit page keeps its approval line', () => {
+  for (const [file, before, after] of COPY_B) {
+    const text = read(file);
+    assert.ok(text.includes(after), `${file}: the new text is missing`);
+    if (!after.includes(before)) assert.ok(!text.includes(before), `${file}: the old text is still there`);
+  }
+  assert.match(kitMd, /The new visible words were seen by Iggie on 2 Jan 2027\./);
+  for (const n of [...THIRTEEN.map((t) => t[0]), ...SAMPLES]) assert.ok(kitMd.includes(`**${n}**`) || kitMd.includes(`"${n}"`), `the kit page lists ${n}`);
+});
