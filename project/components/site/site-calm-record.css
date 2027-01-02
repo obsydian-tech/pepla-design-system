@@ -1,0 +1,18 @@
+/* Calm site record: one thick line on top, then a line for each thing that happened: time, what, who. The line that
+   waits for a person is last and set apart. Spec: site-calm-record.md. */
+.pp-site-calm-record { border-top: calc(var(--border-width-selected) + var(--border-width)) solid var(--color-border-bold); border-top-color: var(--color-text); }
+.pp-site-calm-record__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-150); padding: var(--space-150) 0; }
+.pp-site-calm-record__title { font: var(--font-metric-small); font-weight: var(--font-weight-heavy); }
+.pp-site-calm-record__note { color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm-record__note--batsi { color: var(--color-text-agent); font-weight: var(--font-weight-semibold); }
+.pp-site-calm-record__line { display: grid; grid-template-columns: calc(var(--space-600) + var(--space-100)) 1fr auto; gap: var(--space-050) var(--space-150); align-items: baseline; padding: var(--space-150) 0; border-top: var(--border-width) solid var(--color-border); }
+.pp-site-calm-record__time { color: var(--color-text-subtle); font: var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp-site-calm-record__who { color: var(--color-text-subtle); font: var(--font-body); text-align: right; white-space: nowrap; }
+.pp-site-calm-record__line--batsi > .pp-site-calm-record__who { color: var(--color-text-agent); font-weight: var(--font-weight-semibold); }
+.pp-site-calm-record__line--wait { border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-site-calm-record__line--wait > .pp-site-calm-record__what { font-weight: var(--font-weight-semibold); }
+@container (max-width: 1023px) {
+  .pp-site-calm-record__line { grid-template-columns: calc(var(--space-600) + var(--space-100)) 1fr; gap: var(--space-025) var(--space-100); }
+  .pp-site-calm-record__who { grid-column: 2; text-align: left; white-space: normal; }
+}
+.pp-site-calm-record__list { display: block; }

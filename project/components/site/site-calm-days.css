@@ -1,0 +1,9 @@
+/* Calm site days: one week, the days taken underlined, a public holiday struck through. Spec: site-calm-days.md. */
+.pp-site-calm-days { display: grid; grid-template-columns: repeat(7, 1fr); border-top: calc(var(--border-width-selected) + var(--border-width)) solid var(--color-text); }
+.pp-site-calm-days__day { padding: var(--space-150) 0; border-bottom: var(--border-width) solid var(--color-border); color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm-days__date { display: block; margin-top: var(--space-050); font: var(--font-heading-xxlarge); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-xxlarge-tracking); }
+.pp-site-calm-days__day--on { border-bottom: var(--space-050) solid var(--color-border-brand); padding-bottom: calc(var(--space-100) + var(--space-025) + var(--border-width)); color: var(--color-text); }
+.pp-site-calm-days__day--holiday > .pp-site-calm-days__date { text-decoration: line-through; text-decoration-thickness: var(--border-width-selected); }
+@container (max-width: 1023px) {
+  .pp-site-calm-days__date { font: var(--font-heading-large); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-large-tracking); }
+}

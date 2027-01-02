@@ -1,0 +1,2 @@
+/* Calm site app picture: a still picture of the app under a thick line. Spec: site-calm-picture.md. */
+.pp-site-calm-picture { display: block; width: 100%; height: auto; border-top: calc(var(--border-width-selected) + var(--border-width)) solid var(--color-text); border-bottom: var(--border-width) solid var(--color-border); }

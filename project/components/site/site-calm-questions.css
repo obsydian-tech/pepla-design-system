@@ -1,0 +1,8 @@
+/* Calm site questions: a question and a line. Opens when pressed, at once. Spec: site-calm-questions.md. */
+.pp-site-calm-faq__item { border-top: var(--border-width) solid var(--color-border); }
+.pp-site-calm-faq__question { display: flex; justify-content: space-between; align-items: center; gap: var(--space-200); min-height: var(--size-control-large); padding: var(--space-050) 0; font-weight: var(--font-weight-semibold); list-style: none; cursor: pointer; }
+.pp-site-calm-faq__question::-webkit-details-marker { display: none; }
+.pp-site-calm-faq__question::after { content: "+"; color: var(--color-text-subtle); font: var(--font-heading-medium); }
+.pp-site-calm-faq__item[open] > .pp-site-calm-faq__question::after { content: "\2212"; }
+.pp-site-calm .pp-site-calm-faq__answer { max-width: 60ch; padding-bottom: var(--space-250); color: var(--color-text-subtle); }
+.pp-site-calm-faq { display: block; }

@@ -1,0 +1,11 @@
+/* Calm site list lines: a name, a few words, one thing on the right. Spec: site-calm-lines.md. */
+.pp-site-calm-lines__line { display: grid; grid-template-columns: 1fr auto; gap: var(--space-050) var(--space-150); align-items: baseline; padding: var(--space-150) 0; border-top: var(--border-width) solid var(--color-border); }
+.pp-site-calm-lines__name { display: block; font-weight: var(--font-weight-semibold); }
+.pp-site-calm-lines__detail { display: block; max-width: 52ch; color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm-lines__side { color: var(--color-text-subtle); font: var(--font-body); text-align: right; white-space: nowrap; }
+.pp-site-calm-lines__side > .pp-site-calm-link { color: var(--color-text); }
+.pp-site-calm-lines__side--late { color: var(--color-text-danger); font-weight: var(--font-weight-semibold); }
+.pp-site-calm-lines__side--soon { color: var(--color-text-warning); font-weight: var(--font-weight-semibold); }
+.pp-site-calm-lines--plain > .pp-site-calm-lines__line { grid-template-columns: minmax(0, 1fr); }
+.pp-site-calm-lines--plain > .pp-site-calm-lines__line:first-child { border-top-color: var(--color-border-bold); }
+.pp-site-calm-lines__main { display: block; }

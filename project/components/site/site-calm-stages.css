@@ -1,0 +1,18 @@
+/* Calm site stages: side by side on a computer, one under the other on a phone. Spec: site-calm-stages.md. */
+.pp-site-calm-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: calc(var(--border-width-selected) + var(--border-width)) solid var(--color-text); }
+.pp-site-calm-stages__stage { padding: var(--space-150) var(--space-150) var(--space-050); border-left: var(--border-width) solid var(--color-border); }
+.pp-site-calm-stages__stage:first-child { padding-left: 0; border-left: 0; }
+.pp-site-calm-stages__stage:last-child { padding-right: 0; }
+.pp-site-calm .pp-site-calm-stages__name { font: var(--font-metric-small); font-weight: var(--font-weight-heavy); }
+.pp-site-calm-stages__count { margin-left: var(--space-050); color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm .pp-site-calm-stages__card { padding: var(--space-100) 0; border-bottom: var(--border-width) solid var(--color-border); font: var(--font-body); }
+.pp-site-calm .pp-site-calm-stages__card:last-child { border-bottom: 0; }
+.pp-site-calm-stages__detail { display: block; color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm-stages__detail--late { color: var(--color-text-danger); font-weight: var(--font-weight-semibold); }
+@container (max-width: 1023px) {
+  .pp-site-calm-stages { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+  .pp-site-calm-stages__stage { display: grid; grid-template-columns: calc(var(--space-1000) + var(--space-400)) 1fr; align-content: start; padding: var(--space-150) 0; border-top: var(--border-width) solid var(--color-border); border-left: 0; }
+  .pp-site-calm-stages__stage:first-child { border-top: 0; }
+  .pp-site-calm .pp-site-calm-stages__name { grid-row: 1 / span 9; }
+  .pp-site-calm .pp-site-calm-stages__card { grid-column: 2; padding: 0 0 var(--space-100); border-bottom: 0; }
+}

@@ -1,0 +1,19 @@
+/* Calm site form: a label and a line. Day and time are radio buttons, so they work without script.
+   Spec: site-calm-form.md. */
+.pp-site-calm .pp-site-calm-form { margin: 0; }
+.pp-site-calm .pp-site-calm-form__label, .pp-site-calm .pp-site-calm-form__legend { display: block; margin-top: var(--space-300); font-weight: var(--font-weight-semibold); }
+.pp-site-calm-form__input { display: block; width: 100%; min-height: var(--size-control-large); margin: 0; padding: var(--space-100) 0; border: 0; border-bottom: var(--border-width) solid var(--color-text); border-radius: 0; background: none; color: var(--color-text); font: var(--font-body-large); }
+.pp-site-calm .pp-site-calm-form__help { margin-top: var(--space-050); color: var(--color-text-subtle); font: var(--font-body); }
+.pp-site-calm-form__checks { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-400); margin-top: var(--space-075); }
+.pp-site-calm-form__check { display: flex; align-items: center; gap: var(--space-150); min-height: var(--size-control-large); border-bottom: var(--border-width) solid var(--color-border); }
+.pp-site-calm-form__box { flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); margin: 0; accent-color: var(--color-background-neutral-bold); }
+.pp-site-calm-form__slots { display: flex; flex-wrap: wrap; column-gap: var(--space-300); margin-top: var(--space-050); }
+.pp-site-calm-form__slot { position: relative; display: inline-flex; cursor: pointer; }
+.pp-site-calm-form__radio { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.pp-site-calm-form__time { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-touch-target); min-height: var(--size-control-large); border-bottom: var(--border-width-selected) solid transparent; color: var(--color-text-subtle); }
+.pp-site-calm-form__radio:checked + .pp-site-calm-form__time { border-bottom-color: var(--color-border-brand); color: var(--color-text); font-weight: var(--font-weight-bold); }
+.pp-site-calm-form__radio:focus-visible + .pp-site-calm-form__time { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: var(--focus-ring-offset); }
+.pp-site-calm-form__consent { display: flex; align-items: flex-start; gap: var(--space-150); margin: var(--space-400) 0 var(--space-300); }
+@container (max-width: 1023px) {
+  .pp-site-calm-form__checks { grid-template-columns: minmax(0, 1fr); }
+}

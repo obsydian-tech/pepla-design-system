@@ -1,0 +1,9 @@
+/* Calm site links within a page: a row that scrolls sideways on a phone. Spec: site-calm-subnav.md. */
+.pp-site-calm-subnav { margin-bottom: var(--space-800); border-block: var(--border-width) solid var(--color-border); }
+.pp-site-calm-subnav__list { display: flex; gap: var(--space-300); overflow-x: auto; scrollbar-width: none; }
+.pp-site-calm .pp-site-calm-subnav__link { display: flex; flex: none; align-items: center; min-height: var(--size-control-large); border-bottom: var(--border-width-selected) solid transparent; color: var(--color-text-subtle); font: var(--font-body-large); }
+.pp-site-calm .pp-site-calm-subnav__link:focus-visible { outline-offset: calc(var(--border-width-focused) * -1); }
+.pp-site-calm .pp-site-calm-subnav__link[aria-current="true"] { border-bottom-color: var(--color-border-brand); color: var(--color-text); font-weight: var(--font-weight-bold); }
+@container (max-width: 1023px) {
+  .pp-site-calm-subnav { margin-bottom: var(--space-500); }
+}
