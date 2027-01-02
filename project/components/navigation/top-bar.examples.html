@@ -2,7 +2,7 @@
   <header class="pp-top-bar pp-top-bar--inline">
     <a class="pp-top-bar__skip" href="#nb1-main">Skip to main content</a>
     <div class="pp-top-bar__row">
-      <div class="pp-top-bar__brand"><a class="pp-company-logo" href="#" data-theme="light" aria-label="Mokoena Logistics home"><span class="pp-company-logo__mark" role="img" aria-label="Mokoena Logistics logo"><i data-lucide="building-2"></i></span></a></div>
+      <div class="pp-top-bar__brand"><a class="pp-company-logo" href="#" data-theme="light" aria-label="Mokoena Logistics home"><span class="pp-company-logo__mark" role="img" aria-label="Mokoena Logistics logo"><i data-lucide="building-2"></i></span></a><span class="pp-top-bar__name" title="Mokoena Logistics">Mokoena Logistics</span></div>
       <nav class="pp-top-bar__nav" aria-label="Main">
         <ul class="pp-top-bar__list">
           <li><a class="pp-top-bar__item" href="#" aria-current="page"><span class="pp-top-bar__word" data-word="Today">Today</span></a></li>
@@ -93,7 +93,7 @@
           <li><a class="pp-top-bar__item" href="#" aria-label="Documents to check 12 waiting"><span class="pp-top-bar__word" data-word="Documents">Documents</span><span class="pp-top-bar__count">12</span></a></li>
           <li><a class="pp-top-bar__item" href="#" aria-label="People 3 waiting"><span class="pp-top-bar__word" data-word="People">People</span><span class="pp-top-bar__count">3</span></a></li>
           <li><a class="pp-top-bar__item" href="#" aria-label="Hire 69 waiting"><span class="pp-top-bar__word" data-word="Hire">Hire</span><span class="pp-top-bar__count">69</span></a></li>
-          <li class="pp-popup-anchor"><button class="pp-top-bar__item pp-top-bar__more" type="button" aria-expanded="true" aria-controls="nb4-more" aria-current="true"><span class="pp-top-bar__word" data-word="More">More</span><i data-lucide="chevron-down"></i></button></li>
+          <li class="pp-popup-anchor"><button class="pp-top-bar__item pp-top-bar__more" type="button" aria-expanded="true" aria-controls="nb4-more" aria-current="true" aria-label="More 5 waiting"><span class="pp-top-bar__word" data-word="More">More</span><span class="pp-top-bar__count">5</span><i data-lucide="chevron-down"></i></button></li>
         </ul>
         <label class="pp-top-bar__search"><input class="pp-top-bar__search-input" type="search" placeholder="Search or ask Batsi" aria-label="Search or ask Batsi"><kbd aria-hidden="true">/</kbd></label>
         <a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Settings">Settings</span></a>
@@ -110,7 +110,7 @@
     </div>
   </header>
     <div class="pp-inline">
-      <div class="pp-dropdown-menu pp-dropdown-menu--inline" id="nb4-more"><ul class="pp-dropdown-menu__section"><li><a class="pp-dropdown-menu__item" href="#" aria-current="page">Help desk</a></li><li><a class="pp-dropdown-menu__item" href="#">Help desk topics</a></li></ul></div>
+      <div class="pp-dropdown-menu pp-dropdown-menu--inline" id="nb4-more"><ul class="pp-dropdown-menu__section"><li><a class="pp-dropdown-menu__item" href="#" aria-current="true" aria-label="Help desk 5 waiting">Help desk<span class="pp-dropdown-menu__end pp-dropdown-menu__end--count">5</span></a></li><li><a class="pp-dropdown-menu__item" href="#">Help desk topics</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -137,6 +137,92 @@
     </div>
     <div class="pp-top-bar__band">
       <span class="pp-top-bar__page">Today</span>
+    </div>
+  </header>
+</section>
+<section data-example="Phone: inside a group, both rows scroll sideways">
+  <header class="pp-top-bar pp-top-bar--inline pp-top-bar--phone">
+    <a class="pp-top-bar__skip" href="#nb6-main">Skip to main content</a>
+    <div class="pp-top-bar__row">
+      <div class="pp-top-bar__brand"><a class="pp-company-logo pp-company-logo--text" href="#" data-theme="light" aria-label="Mthunzi Agricultural Holdings home" title="Mthunzi Agricultural Holdings"><span class="pp-company-logo__name">Mthunzi Agricultural Holdings</span></a></div>
+      <div class="pp-top-bar__end">
+        <button class="pp-top-bar__search" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ask Batsi, 2 waiting"><span class="pp-top-bar__search-label">Ask Batsi</span><span class="pp-top-bar__count">2</span><kbd aria-hidden="true">/</kbd></button>
+        <button class="pp-top-bar__account" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Your account, Thandi Mokoena"><span>Thandi</span><i data-lucide="chevron-down"></i></button>
+      </div>
+      <nav class="pp-top-bar__nav" aria-label="Main">
+        <ul class="pp-top-bar__list">
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Today">Today</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Documents 12 waiting"><span class="pp-top-bar__word" data-word="Documents">Documents</span><span class="pp-top-bar__count">12</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="People 3 waiting"><span class="pp-top-bar__word" data-word="People">People</span><span class="pp-top-bar__count">3</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-current="true" aria-label="Hire 69 waiting"><span class="pp-top-bar__word" data-word="Hire">Hire</span><span class="pp-top-bar__count">69</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Help desk 5 waiting"><span class="pp-top-bar__word" data-word="Help desk">Help desk</span><span class="pp-top-bar__count">5</span></a></li>
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Settings">Settings</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-top-bar__band">
+      <nav class="pp-top-bar__places" aria-label="Hire">
+        <a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Roles">Roles</span></a>
+        <a class="pp-top-bar__item" href="#" aria-current="page"><span class="pp-top-bar__word" data-word="Pipeline">Pipeline</span></a>
+        <a class="pp-top-bar__item" href="#" aria-label="Candidates 67 waiting"><span class="pp-top-bar__word" data-word="Candidates">Candidates</span><span class="pp-top-bar__count">67</span></a>
+        <a class="pp-top-bar__item" href="#" aria-label="Offers 2 waiting"><span class="pp-top-bar__word" data-word="Offers">Offers</span><span class="pp-top-bar__count">2</span></a>
+      </nav>
+    </div>
+  </header>
+</section>
+<section data-example="Phone: scrolled down, the top row is away">
+  <header class="pp-top-bar pp-top-bar--inline pp-top-bar--phone" data-row-hidden="true">
+    <a class="pp-top-bar__skip" href="#nb7-main">Skip to main content</a>
+    <div class="pp-top-bar__row">
+      <div class="pp-top-bar__brand"><a class="pp-company-logo pp-company-logo--text" href="#" data-theme="light" aria-label="Mthunzi Agricultural Holdings home" title="Mthunzi Agricultural Holdings"><span class="pp-company-logo__name">Mthunzi Agricultural Holdings</span></a></div>
+      <div class="pp-top-bar__end">
+        <button class="pp-top-bar__search" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ask Batsi, 2 waiting"><span class="pp-top-bar__search-label">Ask Batsi</span><span class="pp-top-bar__count">2</span><kbd aria-hidden="true">/</kbd></button>
+        <button class="pp-top-bar__account" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Your account, Thandi Mokoena"><span>Thandi</span><i data-lucide="chevron-down"></i></button>
+      </div>
+      <nav class="pp-top-bar__nav" aria-label="Main">
+        <ul class="pp-top-bar__list">
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Today">Today</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Documents 12 waiting"><span class="pp-top-bar__word" data-word="Documents">Documents</span><span class="pp-top-bar__count">12</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="People 3 waiting"><span class="pp-top-bar__word" data-word="People">People</span><span class="pp-top-bar__count">3</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-current="true" aria-label="Hire 69 waiting"><span class="pp-top-bar__word" data-word="Hire">Hire</span><span class="pp-top-bar__count">69</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Help desk 5 waiting"><span class="pp-top-bar__word" data-word="Help desk">Help desk</span><span class="pp-top-bar__count">5</span></a></li>
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Settings">Settings</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-top-bar__band">
+      <nav class="pp-top-bar__places" aria-label="Hire">
+        <a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Roles">Roles</span></a>
+        <a class="pp-top-bar__item" href="#" aria-current="page"><span class="pp-top-bar__word" data-word="Pipeline">Pipeline</span></a>
+        <a class="pp-top-bar__item" href="#" aria-label="Candidates 67 waiting"><span class="pp-top-bar__word" data-word="Candidates">Candidates</span><span class="pp-top-bar__count">67</span></a>
+        <a class="pp-top-bar__item" href="#" aria-label="Offers 2 waiting"><span class="pp-top-bar__word" data-word="Offers">Offers</span><span class="pp-top-bar__count">2</span></a>
+      </nav>
+    </div>
+  </header>
+</section>
+<section data-example="Phone: the Ask Batsi page, with the Chats button">
+  <header class="pp-top-bar pp-top-bar--inline pp-top-bar--phone">
+    <a class="pp-top-bar__skip" href="#nb8-main">Skip to main content</a>
+    <div class="pp-top-bar__row">
+      <div class="pp-top-bar__brand"><a class="pp-company-logo pp-company-logo--text" href="#" data-theme="light" aria-label="Mthunzi Agricultural Holdings home" title="Mthunzi Agricultural Holdings"><span class="pp-company-logo__name">Mthunzi Agricultural Holdings</span></a></div>
+      <div class="pp-top-bar__end">
+        <button class="pp-top-bar__search" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ask Batsi, 2 waiting"><span class="pp-top-bar__search-label">Ask Batsi</span><span class="pp-top-bar__count">2</span><kbd aria-hidden="true">/</kbd></button>
+        <button class="pp-top-bar__account" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Your account, Thandi Mokoena"><span>Thandi</span><i data-lucide="chevron-down"></i></button>
+      </div>
+      <nav class="pp-top-bar__nav" aria-label="Main">
+        <ul class="pp-top-bar__list">
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Today">Today</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Documents 12 waiting"><span class="pp-top-bar__word" data-word="Documents">Documents</span><span class="pp-top-bar__count">12</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="People 3 waiting"><span class="pp-top-bar__word" data-word="People">People</span><span class="pp-top-bar__count">3</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Hire 69 waiting"><span class="pp-top-bar__word" data-word="Hire">Hire</span><span class="pp-top-bar__count">69</span></a></li>
+          <li><a class="pp-top-bar__item" href="#" aria-label="Help desk 5 waiting"><span class="pp-top-bar__word" data-word="Help desk">Help desk</span><span class="pp-top-bar__count">5</span></a></li>
+          <li><a class="pp-top-bar__item" href="#"><span class="pp-top-bar__word" data-word="Settings">Settings</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-top-bar__band">
+      <span class="pp-top-bar__page">Ask Batsi</span>
+      <button class="pp-top-bar__item pp-top-bar__chats" type="button" aria-expanded="false" aria-controls="pp-side-navigation"><span class="pp-top-bar__word" data-word="Chats">Chats</span></button>
     </div>
   </header>
 </section>
