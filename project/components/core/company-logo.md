@@ -16,7 +16,7 @@ A company's own logo in a small white box. It leads the header of a company's fr
 1. **Box** (`pp-company-logo`): a white box with a 1px border (`--color-border`) and `--radius-medium` corners. It is white in both themes: it carries `data-theme="light"` so a logo drawn for a white page stays readable in dark theme.
 2. **Image** (`pp-company-logo__image`): the company's one logo, scaled to fit inside the box without stretching and never cropped (`object-fit: contain`). Its text alternative is "{company name} logo".
 3. **Name** (`pp-company-logo__name`, with `pp-company-logo--text`): in the header, shown only when there is no logo (on the plain Sign-in page the name always shows, as text beside the box, and wraps). One line in the heading font, weight 800; a long name ends in an ellipsis, and the full name is in a `title`.
-4. **Sample mark** (`pp-company-logo__mark`): only in these docs and the kits, where a Lucide icon stands in for a company's picture, because the design system draws no raw images. `--_mark` gives a sample its own colour.
+4. **Sample mark** (`pp-company-logo__mark`): only in these docs and the kits, where a Lucide icon stands in for a company's picture, because the design system draws no raw images. The one exception is the Sign-in and invite kit, which has two drawn sample pictures, one wide and one tall, to show the fit. `--_mark` gives a sample its own colour.
 
 ## Sizes
 

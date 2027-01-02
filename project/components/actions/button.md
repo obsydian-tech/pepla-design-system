@@ -67,7 +67,7 @@ No class gives the neutral filled button, for rare tertiary actions in dense UI.
 
 - Verb plus object, sentence case: "Send contract", "Approve 3 documents", "Add new employee".
 - Never "OK", "Submit", "Yes", "Click here". In a confirm dialog, repeat the verb: "Withdraw offer" / "Keep offer".
-- At most 3 words where possible; never wrap to two lines. The one exception is a link button on the plain Sign-in page that holds a company's name.
+- At most 3 words where possible; never wrap to two lines. The one exception is a link button on the plain Sign-in page that holds a company's name. At a very large text size the ink button may wrap too, so that nothing runs off the page.
 
 ## Accessibility
 

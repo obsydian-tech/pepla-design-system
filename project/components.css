@@ -909,6 +909,9 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 .pp-password-rules__item--met { color: var(--color-text-success); font-weight: var(--font-weight-semibold); }
 .pp-password-rules__item--met::before { display: none; }
 
+/* A word that does not fit breaks instead of running off the page (very large text) */
+.pp-password-rules__item { overflow-wrap: anywhere; }
+
 /* ---- forms/qr-code ---- */
 /* QR code. Spec: qr-code.md */
 .pp-qr-code {
@@ -3044,6 +3047,13 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
 /* Help under a field is 14px; a ticked box that is disabled looks disabled */
 .pp-sign-in--plain .pp-field__help { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
 .pp-sign-in--plain .pp-checkbox__input:checked:disabled { --_bg: var(--color-background-disabled); --_border: var(--color-border-disabled); }
+
+/* Progress in one column may wrap at a very large text size, so nothing runs off the page */
+.pp-sign-in--plain .pp-sign-in__steps { flex-wrap: wrap; column-gap: var(--space-250); }
+
+/* At a very large text size the ink button and a field error may wrap, so nothing runs off the page */
+.pp-sign-in--plain .pp-button--ink { padding-block: var(--space-100); white-space: normal; }
+.pp-sign-in--plain .pp-field__error > span { min-width: 0; overflow-wrap: anywhere; }
 
 /* ---- navigation/tabs ---- */
 /* Tabs. Spec: tabs.md */
