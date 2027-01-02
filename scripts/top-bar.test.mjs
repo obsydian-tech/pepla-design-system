@@ -95,9 +95,11 @@ test('More open: one thing is the open page, the group in More is marked and sho
   assert.match(menu, /\.pp-dropdown-menu__item\[aria-current="page"\], \.pp-dropdown-menu__item\[aria-current="true"\] \{/);
 });
 
-test('the company colour is on the line only; numbers stay violet', () => {
+test('the company colour is a top line, a soft band tint and the word line, never a fill; numbers stay violet', () => {
   assert.match(rule('.pp-top-bar__item[aria-current]:not([aria-current="false"])'), /border-bottom-color: var\(--_line, var\(--color-text-brand\)\)/);
-  assert.doesNotMatch(css, /--_company-header/);
+  assert.match(rule('.pp-top-bar::before'), /height: var\(--space-050\); background: var\(--_company-header, transparent\)/);
+  assert.match(rule('.pp-top-bar__band'), /background: color-mix\(in srgb, var\(--_company-header, transparent\) 10%, transparent\)/);
+  assert.equal(css.match(/--_company-header/g).length, 2);
   assert.match(rule('.pp-top-bar__count'), /color: var\(--color-text-accent-violet\)/);
 });
 

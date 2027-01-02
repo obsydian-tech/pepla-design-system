@@ -2607,7 +2607,8 @@ a.pp-tag:hover { text-decoration: underline; }
 .pp-breadcrumbs__more > svg { width: var(--size-icon-small); height: var(--size-icon-small); }
 
 @media (pointer: coarse) {
-  .pp-breadcrumbs__item > a, .pp-breadcrumbs__more { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+  .pp-breadcrumbs__item > a, .pp-breadcrumbs__more { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-breadcrumbs__more { justify-content: center; }
 }
 /* Phone: only the parent shows, as a way back */
 @media (max-width: 767px) {
@@ -2972,6 +2973,9 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
   border-bottom: var(--border-width) solid var(--color-border);
 }
 .pp-top-bar--inline { position: relative; z-index: auto; }
+/* A company's colour: a line along the top and a soft tint on the band. The app already sets --_company-header in a company's
+   frame (core/company-colour.ts); without it nothing is drawn. Words never sit on the full colour. */
+.pp-top-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--space-050); background: var(--_company-header, transparent); pointer-events: none; }
 
 /* Skip link: the first thing Tab reaches */
 .pp-top-bar__skip {
@@ -3024,6 +3028,8 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
 }
 .pp-top-bar__item:hover { color: var(--color-text); }
 .pp-top-bar__item:focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
+/* In the top row the ring sits under the company line, not behind it */
+.pp-top-bar__row .pp-top-bar__item:focus-visible { outline-offset: calc(-1 * var(--space-075)); }
 .pp-top-bar__item[aria-current]:not([aria-current="false"]) { border-bottom-color: var(--_line, var(--color-text-brand)); color: var(--color-text); font-weight: var(--font-weight-bold); }
 
 /* The bold width is always held, so the words do not move when the current one changes */
@@ -3050,7 +3056,7 @@ button.pp-top-bar__search > kbd { margin-left: auto; }
 button.pp-top-bar__search { min-width: max-content; }
 
 /* The band under the row is always there: the places of the open group, or the page's name, so the page never jumps */
-.pp-top-bar__band { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-height: calc(var(--space-500) + var(--space-050)); padding: 0 var(--layout-gutter-desktop); }
+.pp-top-bar__band { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-height: calc(var(--space-500) + var(--space-050)); padding: 0 var(--layout-gutter-desktop); background: color-mix(in srgb, var(--_company-header, transparent) 10%, transparent); }
 .pp-top-bar__places { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-width: 0; }
 .pp-top-bar__band .pp-top-bar__item { box-sizing: border-box; min-height: calc(var(--space-500) + var(--space-050)); margin-bottom: 0; }
 .pp-top-bar__page { display: inline-flex; align-items: center; color: var(--color-text-subtle); font: var(--font-label); letter-spacing: var(--font-label-tracking); }
@@ -3381,7 +3387,7 @@ button.pp-top-bar__search { min-width: max-content; }
 /* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
 .pp-line__facts { color: var(--color-text-subtle); }
 .pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7  "; }
-.pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
+.pp-line__end { box-sizing: border-box; flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
 
 /* The link that opens the item covers the whole line */
 .pp-line__open, .pp-line__also { padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; letter-spacing: inherit; text-align: start; text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-025); cursor: pointer; }
@@ -4366,7 +4372,7 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 @media (prefers-reduced-motion: reduce) { .pp-pipeline__board > .pp-pipeline__column { transition: none; } }
 
 /* Lines look (pp-pipeline--lines): the same board, made of thin lines and space. No boxes. */
-.pp-pipeline--lines .pp-pipeline__board { grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-pipeline--lines .pp-pipeline__board { position: relative; grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column { gap: var(--space-050); padding: var(--space-150) var(--space-150) 0; border: 0; border-left: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:first-child { padding-left: 0; border-left: 0; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:last-child { padding-right: 0; }

@@ -24,7 +24,8 @@
 .pp-breadcrumbs__more > svg { width: var(--size-icon-small); height: var(--size-icon-small); }
 
 @media (pointer: coarse) {
-  .pp-breadcrumbs__item > a, .pp-breadcrumbs__more { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+  .pp-breadcrumbs__item > a, .pp-breadcrumbs__more { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-breadcrumbs__more { justify-content: center; }
 }
 /* Phone: only the parent shows, as a way back */
 @media (max-width: 767px) {
