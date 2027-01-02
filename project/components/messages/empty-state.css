@@ -50,3 +50,5 @@
 .pp-empty-state--line .pp-empty-state__actions { justify-content: flex-start; margin-top: var(--space-050); }
 .pp-empty-state--failed .pp-empty-state__title { display: flex; align-items: flex-start; gap: var(--space-075); color: var(--color-text-danger); }
 .pp-empty-state--failed .pp-empty-state__title > svg { flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); }
+/* Tablets by touch; a phone already has larger buttons */
+@media (pointer: coarse) and (min-width: 768px) { .pp-empty-state--line .pp-button { min-height: var(--size-touch-target); } }

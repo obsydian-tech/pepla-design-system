@@ -1097,6 +1097,7 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 /* Plain: words and a chevron, for a choice over a list made of lines */
 .pp-select.pp-select--plain { display: inline-flex; width: auto; max-width: 100%; border: 0; border-radius: var(--radius-xsmall); background: transparent; box-shadow: none; color: var(--color-text-subtle); }
 .pp-select.pp-select--plain:hover { color: var(--color-text); }
+.pp-select.pp-select--plain:has(> :disabled), .pp-select.pp-select--plain:has(> [aria-disabled="true"]) { color: var(--color-text-disabled); }
 .pp-select.pp-select--plain:has(> :focus-visible) { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: var(--focus-ring-offset); }
 .pp-select--plain > .pp-select__input, .pp-select--plain > .pp-select__value { padding: 0 calc(var(--size-icon-small) + var(--space-050)) 0 0; }
 .pp-select--plain > .pp-select__input { field-sizing: content; }
@@ -1864,6 +1865,8 @@ a.pp-tag:hover { text-decoration: underline; }
 .pp-empty-state--line .pp-empty-state__actions { justify-content: flex-start; margin-top: var(--space-050); }
 .pp-empty-state--failed .pp-empty-state__title { display: flex; align-items: flex-start; gap: var(--space-075); color: var(--color-text-danger); }
 .pp-empty-state--failed .pp-empty-state__title > svg { flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); }
+/* Tablets by touch; a phone already has larger buttons */
+@media (pointer: coarse) and (min-width: 768px) { .pp-empty-state--line .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- messages/flag ---- */
 /* Flag. Spec: flag.md */
@@ -2565,6 +2568,8 @@ a.pp-tag:hover { text-decoration: underline; }
 @media (max-width: 767px) {
   .pp-page-header--lines .pp-page-header__actions > .pp-button--primary { flex: none; }
 }
+/* Tablets by touch; a phone already has larger buttons */
+@media (pointer: coarse) and (min-width: 768px) { .pp-page-header--lines .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- navigation/pagination ---- */
 /* Pagination. Spec: pagination.md */
@@ -3281,7 +3286,7 @@ button.pp-top-bar__search { min-width: max-content; }
 .pp-line__name > .pp-mark { margin-inline-start: var(--space-100); vertical-align: bottom; }
 /* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
 .pp-line__facts { color: var(--color-text-subtle); }
-.pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7 "; }
+.pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7  "; }
 .pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
 
 /* The link that opens the item covers the whole line */

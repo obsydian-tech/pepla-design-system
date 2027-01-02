@@ -23,3 +23,5 @@
 @media (max-width: 767px) {
   .pp-page-header--lines .pp-page-header__actions > .pp-button--primary { flex: none; }
 }
+/* Tablets by touch; a phone already has larger buttons */
+@media (pointer: coarse) and (min-width: 768px) { .pp-page-header--lines .pp-button { min-height: var(--size-touch-target); } }

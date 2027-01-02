@@ -73,3 +73,8 @@ test('marks and quiet text read on the page ground, light and dark', () => {
     for (const fg of ['color-text', 'color-text-subtle', 'color-text-warning', 'color-text-danger', 'color-link']) assert.ok(wcagContrast(v(fg), v('elevation-surface')) >= 4.5, fg);
   }
 });
+
+test('the dot between facts has a space on both sides', () => {
+  // CSS drops the one space straight after the code, so the second space is the one people see
+  assert.ok(built.includes(String.raw`content: " \0000b7  "`));
+});
