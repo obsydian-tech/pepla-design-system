@@ -84,6 +84,11 @@
   .pp-app-shell:has(> .pp-app-shell__actions) > .pp-flag-group { bottom: calc(var(--size-control-large) + 2 * var(--space-150) + var(--space-200) + env(safe-area-inset-bottom)); }
 }
 
+/* Under the top bar on a phone nothing that is scrolled into view lands behind it: two 44px lines, the 44px band and two borders */
+@media (max-width: 767px) {
+  html:has(.pp-app-shell:not(.pp-app-shell--inline) > .pp-top-bar:not(.pp-top-bar--inline)) { --_top-bar-height: calc(3 * var(--size-touch-target) + 2 * var(--border-width)); scroll-padding-top: var(--_top-bar-height); }
+}
+
 /* Forced phone layout in a narrow frame (docs, previews) */
 .pp-app-shell--phone {
   --_sidebar: 0px;
