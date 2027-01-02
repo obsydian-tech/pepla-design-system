@@ -81,3 +81,14 @@
   .pp-file-upload--compact { flex-wrap: wrap; }
   .pp-file__progress { grid-column: 1 / -1; }
 }
+
+/* Line: the upload as one row, no box. A dashed box shows only while a file is over it */
+.pp-file-upload.pp-file-upload--line { flex-flow: row wrap; justify-content: flex-start; gap: var(--space-100) var(--space-200); padding: var(--space-150) 0; border: var(--border-width-selected) dashed transparent; border-radius: 0; background: transparent; text-align: start; }
+.pp-file-upload.pp-file-upload--line .pp-file-upload__icon { display: none; }
+.pp-file-upload--line .pp-file-upload__text { flex: 1 1 200px; min-width: 0; }
+.pp-file-upload--line .pp-file-upload__browse { margin-top: 0; }
+.pp-file-upload.pp-file-upload--line.pp-file-upload--dragover { border-color: var(--color-border-selected); background: var(--color-background-selected); }
+.pp-file-upload.pp-file-upload--line.pp-file-upload--invalid { border-bottom-color: var(--color-border-danger); }
+.pp-file.pp-file--line { padding: var(--space-150) 0; border: 0; border-bottom: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+.pp-file.pp-file--line .pp-file__name { white-space: normal; overflow-wrap: anywhere; }
+@media (pointer: coarse), (max-width: 767px) { .pp-file-upload--line .pp-button, .pp-file--line .pp-button { min-height: var(--size-touch-target); } }

@@ -13,3 +13,26 @@
   .pp-section-card__actions { flex-direction: column; align-items: stretch; }
   .pp-section-card__actions > .pp-button { width: 100%; justify-content: center; min-height: 44px; }
 }
+
+/* Line: a section of a page about one person. No box. The heading, with Edit under it, on the left;
+   facts or fields on the right. Put the sections straight after each other. At 599px or less the heading sits above. */
+.pp-card.pp-section-card.pp-section-card--line { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-auto-rows: min-content; align-items: start; column-gap: var(--space-200); row-gap: 0; padding: var(--space-150) 0 var(--space-200); background: transparent; border: 0; border-top: var(--border-width) solid var(--color-border-bold); border-radius: 0; }
+.pp-card.pp-section-card.pp-section-card--line:first-child, :not(.pp-section-card--line) + .pp-card.pp-section-card.pp-section-card--line { border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-section-card--line > .pp-card__header { grid-column: 1; grid-row: 1 / span 6; flex-direction: column; align-items: flex-start; gap: var(--space-025); min-width: 0; overflow-wrap: anywhere; }
+.pp-section-card--line > .pp-card__header > .pp-card__titles { flex: none; max-width: 100%; }
+.pp-section-card--line > .pp-card__header > .pp-card__aside { margin-left: 0; }
+.pp-section-card--line .pp-card__title { font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-section-card--line .pp-card__subtitle { font: var(--font-body); }
+.pp-section-card--line > :not(.pp-card__header) { grid-column: 2; min-width: 0; margin-block: 0; }
+.pp-section-card--line > :not(.pp-card__header) + :not(.pp-card__header) { margin-top: var(--space-100); }
+.pp-section-card--line .pp-section-card__actions { border-top: 0; padding-top: var(--space-100); }
+@container (max-width: 599px) {
+  .pp-card.pp-section-card.pp-section-card--line { grid-template-columns: minmax(0, 1fr); }
+  .pp-section-card--line > .pp-card__header { grid-row: auto; }
+  .pp-section-card--line > .pp-card__header, .pp-section-card--line > :not(.pp-card__header) { grid-column: 1 / -1; }
+  .pp-section-card--line > .pp-card__header + * { margin-top: var(--space-100); }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-section-card--line :is(.pp-button, .pp-text-field) { min-height: var(--size-touch-target); } }
+/* A list inside a section takes the section's line, not a second one of its own */
+.pp-section-card--line .pp-lines > .pp-lines__items { border-top: 0; }
+.pp-section-card--line .pp-lines > .pp-lines__items > .pp-line:first-child { padding-top: 0; }

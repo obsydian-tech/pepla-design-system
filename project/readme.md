@@ -30,7 +30,7 @@ Using only Naleko People components is not enough: a screen made of correct part
 3. **Say it once.** A fact in the header is not repeated in a summary card below it, and a count in the header is not repeated in a bar under it.
 4. **One stepper per screen.** Progress inside a step is a list or a progress bar, not a second stepper.
 5. **One Batsi notice per screen.** If Batsi has several things to say, they go in one proposal list. The agent panel is its own surface.
-6. **Headers stay short.** A title, one line of facts, at most one lozenge, and at most two buttons; the rest go in a "More actions" menu.
+6. **Headers stay short.** A title, one line of facts, at most one lozenge, and at most two buttons; the rest go in a "More actions" menu. The one exception is the top of a record page (`pp-page-header--record`): one filled button and two plain link buttons.
 7. **Stats are a label and a number.** At most two stat cards in a row carry a meta line, and only when it asks for attention.
 8. **One row of filters.** Search and the one filter people use most stay visible; the rest go behind a "Filters" button.
 9. **No box in a box.** A card does not hold raised cards or stat cards. Inside a card, group with a sunken card, a list or a divider.

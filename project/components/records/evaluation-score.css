@@ -31,3 +31,11 @@
   .pp-scorecard__criteria > .pp-scorecard__criterion { grid-template-columns: minmax(0, 1fr) auto; }
   .pp-scorecard__bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Lines: thin score bars with the number beside each, on the page ground */
+.pp-scorecard--lines { gap: var(--space-150); }
+.pp-scorecard--lines .pp-scorecard__value { font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-scorecard--lines .pp-scorecard__criteria { gap: var(--space-075); }
+.pp-scorecard--lines .pp-scorecard__bar { height: var(--space-050); border-radius: 0; }
+.pp-scorecard--lines .pp-scorecard__fill { background: var(--color-text); }
+.pp-scorecard--lines .pp-scorecard__note { padding: 0; border-radius: 0; background: transparent; }

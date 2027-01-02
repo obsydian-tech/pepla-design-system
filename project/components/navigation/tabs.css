@@ -71,3 +71,7 @@
   .pp-tabs__list:not(:has(> .pp-tabs__tab:nth-child(5))) > .pp-tabs__tab { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: var(--space-025); white-space: normal; text-align: center; padding-block: var(--space-025); }
 }
 @media (prefers-reduced-motion: reduce) { .pp-tabs__tab, .pp-tabs__tab::after { transition: none; } }
+/* Lines: on a page made of lines every tab keeps its words on one line; on a narrow screen the row scrolls */
+@media (max-width: 767px) {
+  .pp-tabs--lines .pp-tabs__list:not(:has(> .pp-tabs__tab:nth-child(5))) > .pp-tabs__tab { flex: 1 0 auto; flex-direction: row; white-space: nowrap; }
+}

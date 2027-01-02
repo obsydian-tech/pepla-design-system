@@ -97,3 +97,21 @@ a.pp-progress-tracker__link:hover .pp-progress-tracker__label { text-decoration:
 .pp-progress-tracker--vertical .pp-progress-tracker__step:last-child { padding-bottom: 0; }
 .pp-progress-tracker--vertical .pp-progress-tracker__step:not(:last-child)::after { top: calc(var(--_marker) + var(--space-050)); bottom: var(--space-050); left: calc(var(--_marker) / 2 - var(--_line) / 2); right: auto; width: var(--_line); height: auto; }
 .pp-progress-tracker--vertical .pp-progress-tracker__body { padding-top: var(--space-025); }
+
+/* Line: stages as one line with words under it. No markers; the line over each word says where it is.
+   With no done and no current step, nothing is marked (a candidate who was not hired). */
+.pp-progress-tracker-line { container-type: inline-size; min-width: 0; }
+.pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-075); }
+.pp-progress-tracker--line > .pp-progress-tracker__step { align-items: flex-start; gap: 0; padding: var(--space-100) 0 0; border-top: var(--border-width-selected) solid var(--color-border); text-align: start; }
+.pp-progress-tracker--line > .pp-progress-tracker__step::after { content: none; }
+.pp-progress-tracker--line .pp-progress-tracker__marker { display: none; }
+.pp-progress-tracker--line > .pp-progress-tracker__step--done, .pp-progress-tracker--line > .pp-progress-tracker__step--agent { border-top-color: var(--color-text); }
+.pp-progress-tracker--line > .pp-progress-tracker__step--current { border-top: var(--space-050) solid var(--color-border-selected); }
+.pp-progress-tracker--line > .pp-progress-tracker__step--blocked { border-top: var(--space-050) solid var(--color-border-danger); }
+@container (max-width: 479px) {
+  .pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: row; grid-auto-columns: auto; row-gap: var(--space-050); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step, .pp-progress-tracker--line > .pp-progress-tracker__step--current, .pp-progress-tracker--line > .pp-progress-tracker__step--blocked { padding: var(--space-050) 0 var(--space-050) var(--space-150); border-top: 0; border-left: var(--space-050) solid var(--color-border); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--done, .pp-progress-tracker--line > .pp-progress-tracker__step--agent { border-left-color: var(--color-text); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--current { border-left-color: var(--color-border-selected); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--blocked { border-left-color: var(--color-border-danger); }
+}

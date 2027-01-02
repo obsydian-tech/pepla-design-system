@@ -79,7 +79,9 @@ export function audit() {
         // A view switch (a button group of pressed buttons) counts as one control.
         const acts = [...h.querySelectorAll('.pp-button')].filter((b) => !b.matches('.pp-button--icon, [aria-pressed]') && !nearest(b, '.pp-breadcrumbs'))
           .concat([...h.querySelectorAll('.pp-button-group')].filter((g) => g.querySelector('[aria-pressed]')));
-        if (acts.length > LIMITS.headerActions) report('header', `${acts.length} buttons in a header: ${acts.map((b) => `"${text(b)}"`).join(', ')}`);
+        // The top of a record page (drawn 2 Jan 2027) may hold a third action when two of them are plain link buttons
+        const record = h.matches('.pp-page-header--record') && acts.length === 3 && acts.filter((b) => b.matches('.pp-button--link')).length >= 2;
+        if (acts.length > LIMITS.headerActions && !record) report('header', `${acts.length} buttons in a header: ${acts.map((b) => `"${text(b)}"`).join(', ')}`);
         const next = h.nextElementSibling;
         if (next?.matches('.pp-card, .pp-description-list') || next?.querySelector?.(':scope > .pp-description-list')) {
           const terms = [...next.querySelectorAll('.pp-description-list__value, dd')].map(text).filter((t) => t.length > 2);

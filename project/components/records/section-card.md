@@ -2,7 +2,7 @@
 name: Section card
 group: records
 status: ready
-classes: pp-section-card, pp-section-card__form, pp-section-card__fields, pp-section-card__message, pp-section-card__actions, pp-section-card__note
+classes: pp-section-card, pp-section-card__form, pp-section-card__fields, pp-section-card__message, pp-section-card__actions, pp-section-card__note, pp-section-card--line
 primeng: none (plain Angular template); fields are Text field, Select and Date picker
 replaces: nothing yet; the employee record screens are new
 ---
@@ -48,6 +48,10 @@ One section of a person's record (Contact, Current job) that shows its values an
 - Only one section of a page is in edit at a time. That is the screen's rule, not the part's.
 - A section the person may not edit has no Edit button at all.
 - Below 600px Save and Cancel stack, each the full width of the card, Save above Cancel.
+
+## Line
+
+`pp-card pp-section-card pp-section-card--line`: a section of a page about one person, without a box. The heading, then Edit (a link button) under it, on the left; facts or fields on the right; at 599px or less the heading sits above. Put sections straight after each other inside one plain wrapper, so the first takes the strong line. Save is the filled button, Cancel a link button, an error sits under its field, and `pp-section-card__note` says why editing is not allowed. A section with nothing to edit (CV, Documents, Risk check) uses the same part.
 
 ## Content
 
