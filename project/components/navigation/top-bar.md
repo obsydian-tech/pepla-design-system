@@ -51,7 +51,7 @@ Under 768px the bar changes by itself; `pp-top-bar--phone` forces the same rules
 | Top row hidden (phone) | `data-row-hidden="true"` on the bar |
 | Nothing waiting | No number and no hidden text. Never "0" |
 | Hover | The word takes the normal text colour |
-| Company colour | The line takes `--color-text-brand`, which the app sets to the company's colour only when that colour is safe on the page; otherwise violet. Numbers stay violet |
+| Company colour | The line takes `--color-text-brand`, which the app sets to the company's colour only when that colour is safe on the page; otherwise violet. Numbers stay violet. Any company colour, pale ones too, also draws a 4px line along the top of the bar and a 10% tint on the band, from `--_company-header` |
 
 ## Behaviour
 
@@ -101,5 +101,5 @@ The app has a Side navigation and a Top navigation. The places and who sees them
 
 - **Do** keep the link words and the landmark name the same as the Side navigation. **Don't** rename a place for the bar.
 - **Do** say the number in the word's name. **Don't** use a pill or a coloured dot.
-- **Do** keep the company colour to the line and the logo in this bar. **Don't** colour the whole bar or the numbers with it.
+- **Do** keep the company colour to the top line, the band's tint, the line under the word and the logo. **Don't** fill the whole bar with it or colour the numbers.
 - **Don't** add page actions to the bar. The page header holds the main button.
