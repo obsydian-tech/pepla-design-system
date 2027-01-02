@@ -3386,7 +3386,7 @@ button.pp-top-bar__search { min-width: max-content; }
 /* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
 .pp-line__facts { color: var(--color-text-subtle); }
 .pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7  "; }
-.pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
+.pp-line__end { box-sizing: border-box; flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
 
 /* The link that opens the item covers the whole line */
 .pp-line__open, .pp-line__also { padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; letter-spacing: inherit; text-align: start; text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-025); cursor: pointer; }
@@ -4371,7 +4371,7 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
 @media (prefers-reduced-motion: reduce) { .pp-pipeline__board > .pp-pipeline__column { transition: none; } }
 
 /* Lines look (pp-pipeline--lines): the same board, made of thin lines and space. No boxes. */
-.pp-pipeline--lines .pp-pipeline__board { grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-pipeline--lines .pp-pipeline__board { position: relative; grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column { gap: var(--space-050); padding: var(--space-150) var(--space-150) 0; border: 0; border-left: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:first-child { padding-left: 0; border-left: 0; }
 .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:last-child { padding-right: 0; }
