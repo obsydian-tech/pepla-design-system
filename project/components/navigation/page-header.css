@@ -16,3 +16,10 @@
   .pp-page-header__actions { width: 100%; }
   .pp-page-header__actions > .pp-button--primary { flex: 1 1 auto; min-width: max-content; min-height: var(--size-control-large); }
 }
+
+/* Lines: the title of a list made of lines. One line of totals in body text, one filled button at its own width */
+.pp-page-header--lines { margin-bottom: var(--space-200); }
+.pp-page-header--lines .pp-page-header__description { font: var(--font-body); }
+@media (max-width: 767px) {
+  .pp-page-header--lines .pp-page-header__actions > .pp-button--primary { flex: none; }
+}

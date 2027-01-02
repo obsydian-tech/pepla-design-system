@@ -115,3 +115,12 @@
   .pp-select, .pp-select--small { min-height: var(--size-control-large); font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); }
   .pp-select-option { min-height: var(--size-control-large); }
 }
+
+/* Plain: words and a chevron, for a choice over a list made of lines */
+.pp-select.pp-select--plain { display: inline-flex; width: auto; max-width: 100%; border: 0; border-radius: var(--radius-xsmall); background: transparent; box-shadow: none; color: var(--color-text-subtle); }
+.pp-select.pp-select--plain:hover { color: var(--color-text); }
+.pp-select.pp-select--plain:has(> :focus-visible) { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: var(--focus-ring-offset); }
+.pp-select--plain > .pp-select__input, .pp-select--plain > .pp-select__value { padding: 0 calc(var(--size-icon-small) + var(--space-050)) 0 0; }
+.pp-select--plain > .pp-select__input { field-sizing: content; }
+.pp-select.pp-select--plain > svg { right: 0; width: var(--size-icon-small); height: var(--size-icon-small); }
+@media (pointer: coarse) { .pp-select.pp-select--plain { min-height: var(--size-touch-target); } }

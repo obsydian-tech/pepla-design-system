@@ -967,6 +967,14 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 
 .pp-search-results { margin: var(--space-075) 0 0; font: var(--font-body-small); color: var(--color-text-subtle); }
 
+/* Lines: a line to type on instead of a box */
+.pp-text-field.pp-search--line { border: 0; border-bottom: var(--border-width) solid var(--_border); border-radius: 0; background: transparent; box-shadow: 0 var(--border-width) 0 var(--_ring); }
+.pp-search--line > .pp-text-field__prefix { padding-left: 0; }
+@media (pointer: coarse) {
+  .pp-text-field.pp-search--line { min-height: var(--size-touch-target); }
+  .pp-search--line > .pp-search__clear { min-width: var(--size-touch-target); min-height: var(--size-touch-target); margin-right: 0; }
+}
+
 /* ---- forms/select ---- */
 /* Select. Spec: select.md
    .pp-select is the box: a native <select class="pp-select__input"> or, for PrimeNG Select,
@@ -1085,6 +1093,15 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
   .pp-select, .pp-select--small { min-height: var(--size-control-large); font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); }
   .pp-select-option { min-height: var(--size-control-large); }
 }
+
+/* Plain: words and a chevron, for a choice over a list made of lines */
+.pp-select.pp-select--plain { display: inline-flex; width: auto; max-width: 100%; border: 0; border-radius: var(--radius-xsmall); background: transparent; box-shadow: none; color: var(--color-text-subtle); }
+.pp-select.pp-select--plain:hover { color: var(--color-text); }
+.pp-select.pp-select--plain:has(> :focus-visible) { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: var(--focus-ring-offset); }
+.pp-select--plain > .pp-select__input, .pp-select--plain > .pp-select__value { padding: 0 calc(var(--size-icon-small) + var(--space-050)) 0 0; }
+.pp-select--plain > .pp-select__input { field-sizing: content; }
+.pp-select.pp-select--plain > svg { right: 0; width: var(--size-icon-small); height: var(--size-icon-small); }
+@media (pointer: coarse) { .pp-select.pp-select--plain { min-height: var(--size-touch-target); } }
 
 /* ---- forms/slider ---- */
 /* Slider. Spec: slider.md
@@ -1469,6 +1486,15 @@ input.pp-text-field--numeric { font-variant-numeric: tabular-nums; }
 
 .pp-lozenge--large { min-height: var(--size-control-small); padding: 0 var(--space-150) 0 var(--space-100); font: var(--font-label); letter-spacing: var(--font-label-tracking); }
 
+/* ---- status/mark ---- */
+/* Mark. Spec: mark.md
+   An icon and a word in plain text, without a pill. */
+.pp-mark { display: inline-flex; align-items: flex-start; gap: var(--space-050); color: var(--color-text-subtle); font: var(--font-body); font-variant-numeric: tabular-nums; text-align: start; }
+.pp-mark > svg { flex: none; width: var(--size-icon-small); height: var(--size-icon-small); margin-top: var(--space-025); }
+.pp-mark--late, .pp-mark--notice { color: var(--color-text-warning); font-weight: var(--font-weight-semibold); }
+.pp-mark--soon { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.pp-mark--wrong { color: var(--color-text-danger); font-weight: var(--font-weight-semibold); }
+
 /* ---- status/progress-bar ---- */
 /* Progress bar. Spec: progress-bar.md
    The track is a native <progress class="pp-progress-bar__track">, or a div track with a
@@ -1831,6 +1857,13 @@ a.pp-tag:hover { text-decoration: underline; }
   .pp-empty-state { padding: var(--space-500) var(--layout-gutter-phone); }
   .pp-empty-state__actions .pp-button { min-height: var(--size-control-large); }
 }
+
+/* Line: nothing found, nothing yet or could not load, in a list made of lines. No circle, no centring */
+.pp-empty-state.pp-empty-state--line { align-items: flex-start; max-width: var(--layout-reading-max); margin: 0; padding: var(--space-200) 0; text-align: start; }
+.pp-empty-state--line .pp-empty-state__title { font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-empty-state--line .pp-empty-state__actions { justify-content: flex-start; margin-top: var(--space-050); }
+.pp-empty-state--failed .pp-empty-state__title { display: flex; align-items: flex-start; gap: var(--space-075); color: var(--color-text-danger); }
+.pp-empty-state--failed .pp-empty-state__title > svg { flex: none; width: var(--size-icon-medium); height: var(--size-icon-medium); }
 
 /* ---- messages/flag ---- */
 /* Flag. Spec: flag.md */
@@ -2526,6 +2559,13 @@ a.pp-tag:hover { text-decoration: underline; }
   .pp-page-header__actions > .pp-button--primary { flex: 1 1 auto; min-width: max-content; min-height: var(--size-control-large); }
 }
 
+/* Lines: the title of a list made of lines. One line of totals in body text, one filled button at its own width */
+.pp-page-header--lines { margin-bottom: var(--space-200); }
+.pp-page-header--lines .pp-page-header__description { font: var(--font-body); }
+@media (max-width: 767px) {
+  .pp-page-header--lines .pp-page-header__actions > .pp-button--primary { flex: none; }
+}
+
 /* ---- navigation/pagination ---- */
 /* Pagination. Spec: pagination.md */
 .pp-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-150) var(--space-300); font: var(--font-body); letter-spacing: var(--font-body-tracking); }
@@ -2570,6 +2610,16 @@ a.pp-tag:hover { text-decoration: underline; }
   .pp-pagination__pages > li:not(:first-child):not(:last-child):not(:has(.pp-pagination__position)) { display: none; }
   .pp-pagination__position { display: inline; }
   .pp-pagination__page { height: var(--size-control-large); min-width: var(--size-control-large); }
+}
+
+/* Lines: plain words under a list made of lines, no pills */
+.pp-pagination--line { padding-top: var(--space-100); border-top: var(--border-width) solid var(--color-border); }
+.pp-pagination--line .pp-pagination__page { box-sizing: border-box; background: transparent; }
+.pp-pagination--line .pp-pagination__page:not([aria-current="page"]):hover { text-decoration: underline; }
+.pp-pagination--line .pp-pagination__page[aria-current="page"] { background: transparent; box-shadow: none; color: var(--color-text); font-weight: var(--font-weight-bold); text-decoration: underline; text-decoration-thickness: var(--border-width-selected); text-underline-offset: var(--space-050); }
+@media (pointer: coarse) {
+  .pp-pagination--line .pp-pagination__page { min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-pagination--line .pp-pagination__page::after { content: none; }
 }
 
 /* ---- navigation/side-navigation ---- */
@@ -3091,6 +3141,41 @@ button.pp-top-bar__search { min-width: max-content; }
 .pp-top-navigation--company .pp-button--subtle { color: var(--_bar-text); }
 .pp-top-navigation--company .pp-top-navigation__badge { border-color: var(--_bar); }
 
+/* ---- navigation/words ---- */
+/* Filter words. Spec: words.md
+   Words with numbers over a list. One is open at a time; the row scrolls sideways when it does not fit. */
+.pp-words { display: flex; flex-wrap: nowrap; gap: var(--space-250); min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-border); }
+.pp-words::-webkit-scrollbar { display: none; }
+.pp-words__word {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-075);
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
+  padding: var(--border-width-selected) 0 0;
+  border: 0;
+  border-bottom: var(--border-width-selected) solid transparent;
+  background: transparent;
+  color: var(--color-text-subtle);
+  font: var(--font-label);
+  letter-spacing: var(--font-label-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.pp-words__word:hover { color: var(--color-text); }
+.pp-words__word:focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
+.pp-words__word:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) { border-bottom-color: var(--color-text-brand); color: var(--color-text); }
+.pp-words__word:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"])) > .pp-words__text { font-weight: var(--font-weight-bold); }
+/* The bold width is always held, so the words do not move when another one opens */
+.pp-words__text { display: inline-flex; flex-direction: column; align-items: center; }
+.pp-words__text::after { content: attr(data-word); height: 0; overflow: hidden; visibility: hidden; font-weight: var(--font-weight-bold); }
+.pp-words__count { color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+
 /* ---- data/accordion ---- */
 /* Accordion. Spec: accordion.md. Built on <details>/<summary>. */
 .pp-accordion { display: flex; flex-direction: column; background: var(--elevation-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-large); overflow: hidden; }
@@ -3154,6 +3239,96 @@ button.pp-top-bar__search { min-width: max-content; }
 /* Strip: the terms of a record side by side, each term over its value (a candidate's details row) */
 .pp-dl--strip { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-025) var(--space-300); }
 @media (max-width: 767px) { .pp-dl--strip { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } }
+
+/* Lines: each pair is a <div> with a thin line under it, for a list made of lines */
+.pp-dl.pp-dl--lines { display: block; }
+.pp-dl--lines > div { box-sizing: border-box; display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: center; gap: var(--space-025) var(--space-200); min-height: var(--size-touch-target); padding: var(--space-100) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.pp-dl--lines > div:last-child { border-bottom: 0; }
+.pp-dl.pp-dl--lines dd { margin-bottom: 0; }
+/* A value with a link at the right */
+.pp-dl__split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-200); }
+.pp-dl__split > .pp-link { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); margin-block: calc(-1 * var(--space-100)); }
+@container (max-width: 599px) { .pp-dl--lines > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .pp-dl--lines > div { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 767px) { .pp-dl--lines .pp-button { min-height: var(--size-touch-target); } }
+
+/* ---- data/lines ---- */
+/* Lines. Spec: lines.md
+   A list made of lines and space. The root is a size container: below 600px it takes the phone look. */
+.pp-lines { container-type: inline-size; min-width: 0; color: var(--color-text); font: var(--font-body); }
+.pp-lines__items { margin: 0; padding: 0; list-style: none; }
+/* One strong line on top of the list, thin darker lines between groups */
+.pp-lines > .pp-lines__items, .pp-lines > .pp-lines__group:first-child { border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-lines__group { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: var(--space-200); padding-bottom: var(--space-150); border-top: var(--border-width) solid var(--color-border-bold); }
+.pp-lines.pp-lines--second > .pp-lines__items, .pp-lines.pp-lines--second > .pp-lines__group:first-child { border-top: var(--border-width) solid var(--color-border-bold); }
+.pp-lines__side { padding-top: var(--space-150); min-width: 0; overflow-wrap: anywhere; }
+.pp-lines__heading { margin: 0; font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-lines__note { margin: var(--space-025) 0 0; color: var(--color-text-subtle); }
+.pp-lines__body { min-width: 0; }
+/* Words and buttons in the body of a group */
+.pp-lines__text { display: grid; gap: var(--space-150); justify-items: start; padding: var(--space-150) 0; }
+.pp-lines__text > p { margin: 0; }
+/* Show all: under the lines of its group */
+.pp-lines__more { display: flex; flex-wrap: wrap; column-gap: var(--space-250); }
+.pp-lines__more > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); }
+
+/* One line: a time in front (optional), the words, one thing at the end */
+.pp-line { box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-200); min-height: var(--size-touch-target); padding: var(--space-150) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.pp-line:last-child { border-bottom: 0; }
+.pp-line__time { flex: 0 0 var(--space-600); color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+.pp-line__main { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.pp-line__name { margin: 0; font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-line__name > .pp-mark { margin-inline-start: var(--space-100); vertical-align: bottom; }
+/* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
+.pp-line__facts { color: var(--color-text-subtle); }
+.pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7 "; }
+.pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
+
+/* The link that opens the item covers the whole line */
+.pp-line__open, .pp-line__also { padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; letter-spacing: inherit; text-align: start; text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-025); cursor: pointer; }
+.pp-line__open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-small); }
+.pp-line__name .pp-line__open, .pp-line__name .pp-line__also { color: inherit; text-decoration-line: none; }
+.pp-line__open:hover, .pp-line__also:hover { text-decoration-line: underline; text-decoration-thickness: var(--border-width-selected); }
+.pp-line__open:focus-visible { outline: none; }
+.pp-line__open:focus-visible::after { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: 0; }
+/* A second link inside the line lies above it */
+.pp-line__also { position: relative; z-index: 1; border-radius: var(--radius-xsmall); }
+
+/* Something that waits: the button acts, the line opens nothing */
+.pp-line__under { flex: 1 0 100%; min-width: 0; }
+.pp-line__under .pp-line { border-bottom: 0; border-top: var(--border-width) solid var(--color-border); }
+.pp-line__under .pp-line__name { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
+.pp-line:has(> .pp-line__under) { padding-bottom: 0; }
+.pp-line:has(> .pp-line__under) > .pp-line__main { padding-bottom: var(--space-150); }
+
+/* The row over a list: search, plain choices, then links on the right */
+.pp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-050) var(--space-300); min-width: 0; }
+.pp-tools__search { flex: 0 1 var(--size-field-medium); min-width: 0; }
+.pp-tools__links { display: flex; flex-wrap: wrap; column-gap: var(--space-250); margin-left: auto; }
+.pp-tools__links > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; font: var(--font-label); }
+
+@container (max-width: 599px) {
+  .pp-lines__group { grid-template-columns: minmax(0, 1fr); }
+  .pp-line__facts { display: block; }
+  .pp-line__facts:not(:last-child)::after { content: none; }
+  .pp-line--task > .pp-line__end { flex: 1 0 100%; max-width: none; margin-top: var(--space-100); text-align: start; }
+  .pp-line--task:has(> .pp-line__time) > .pp-line__end { padding-left: calc(var(--space-600) + var(--space-200)); }
+  .pp-line--task:has(> .pp-line__under) > .pp-line__end { padding-bottom: var(--space-150); }
+  .pp-line--task:has(> .pp-line__under):has(> .pp-line__end) > .pp-line__main { padding-bottom: 0; }
+  .pp-tools__search { flex: 1 0 100%; }
+  .pp-tools__links { margin-left: 0; }
+}
+@media (max-width: 767px) {
+  .pp-tools__search { flex: 1 0 100%; }
+  .pp-tools__links { margin-left: 0; }
+}
+/* By touch a second link is 44px high. It takes the height from the line's padding, never from the link that opens the line */
+@media (pointer: coarse), (max-width: 767px) {
+  .pp-line__also { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-line__name:has(> .pp-line__also) { margin-top: calc(-1 * var(--space-150)); }
+  .pp-line__facts:last-child:has(.pp-line__also) { display: block; margin-bottom: calc(-1 * var(--space-150)); }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-lines__text .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- data/stat-card ---- */
 /* Stat card. Spec: stat-card.md */

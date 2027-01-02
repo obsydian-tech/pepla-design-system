@@ -25,6 +25,8 @@ An empty state fills a page, card or table that has nothing to show yet. It says
 | --- | --- | --- |
 | (default) | A page or list with nothing in it yet; no permission; a first-run screen | With more than one primary action |
 | `pp-empty-state--done` | "Nothing needs you today": the approvals inbox or home page when every task is done. Success circle and a larger heading | When something is still waiting, even one item |
+| `pp-empty-state--line` | In place of a list made of Lines: a heading, a sentence if there is one, a plain button. No circle, not centred | With a primary button |
+| `pp-empty-state--failed` (with `--line`) | The list could not load: `octagon-alert`, a danger heading, "Try again", `role="alert"` | For an empty list |
 
 ## Sizes
 

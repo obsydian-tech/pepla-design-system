@@ -11,3 +11,11 @@
 
 
 .pp-search-results { margin: var(--space-075) 0 0; font: var(--font-body-small); color: var(--color-text-subtle); }
+
+/* Lines: a line to type on instead of a box */
+.pp-text-field.pp-search--line { border: 0; border-bottom: var(--border-width) solid var(--_border); border-radius: 0; background: transparent; box-shadow: 0 var(--border-width) 0 var(--_ring); }
+.pp-search--line > .pp-text-field__prefix { padding-left: 0; }
+@media (pointer: coarse) {
+  .pp-text-field.pp-search--line { min-height: var(--size-touch-target); }
+  .pp-search--line > .pp-search__clear { min-width: var(--size-touch-target); min-height: var(--size-touch-target); margin-right: 0; }
+}

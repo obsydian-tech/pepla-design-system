@@ -83,7 +83,7 @@
     },
     {
       "name": "door-open",
-      "meaning": "Move and exit",
+      "meaning": "Move and exit, on notice",
       "group": "Places and modules"
     },
     {
@@ -233,7 +233,7 @@
     },
     {
       "name": "clock-alert",
-      "meaning": "Overdue",
+      "meaning": "Overdue, over time",
       "group": "Status"
     },
     {

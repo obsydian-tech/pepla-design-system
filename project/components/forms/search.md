@@ -28,6 +28,13 @@ Search finds people, candidates, documents or verifications by typing. It filter
 | (default) | 40px | Page-level search, list pages |
 | (phone, automatic) | 48px | Every search below 768px |
 
+## Appearances
+
+| Class | Use |
+| --- | --- |
+| (default) | A box |
+| `pp-search--line` | Over a list made of Lines: a line to type on instead of a box. Same parts and states |
+
 ## States
 
 | State | How |

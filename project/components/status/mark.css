@@ -1,0 +1,7 @@
+/* Mark. Spec: mark.md
+   An icon and a word in plain text, without a pill. */
+.pp-mark { display: inline-flex; align-items: flex-start; gap: var(--space-050); color: var(--color-text-subtle); font: var(--font-body); font-variant-numeric: tabular-nums; text-align: start; }
+.pp-mark > svg { flex: none; width: var(--size-icon-small); height: var(--size-icon-small); margin-top: var(--space-025); }
+.pp-mark--late, .pp-mark--notice { color: var(--color-text-warning); font-weight: var(--font-weight-semibold); }
+.pp-mark--soon { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.pp-mark--wrong { color: var(--color-text-danger); font-weight: var(--font-weight-semibold); }
