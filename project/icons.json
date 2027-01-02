@@ -122,6 +122,16 @@
       "group": "Places and modules"
     },
     {
+      "name": "truck",
+      "meaning": "Sample company logo, a haulage firm (kits only)",
+      "group": "Places and modules"
+    },
+    {
+      "name": "croissant",
+      "meaning": "Sample company logo, a bakery (kits only)",
+      "group": "Places and modules"
+    },
+    {
       "name": "briefcase",
       "meaning": "Roles (open roles to hire for)",
       "group": "Places and modules"
