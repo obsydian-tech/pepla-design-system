@@ -2,7 +2,7 @@
 name: Progress tracker
 group: status
 status: ready
-classes: pp-progress-tracker, pp-progress-tracker--vertical
+classes: pp-progress-tracker, pp-progress-tracker--vertical, pp-progress-tracker--line, pp-progress-tracker-line
 primeng: reference only (built without PrimeNG) — Stepper (p-stepper, read-only steps), Steps (p-steps, deprecated)
 replaces: p-steps with default theme, the onboarding stepper's numbered circles, the candidate stage bar
 ---
@@ -48,6 +48,10 @@ Done uses violet, not green, so success green stays free for results like "Match
 - Meta lines update with time: "Due in 2 days", "Due today", "Overdue by 1 day" (rule 5).
 - When a step is blocked, every later step stays upcoming, and the meta line says the one thing to do next.
 - Labels wrap to two lines on desktop; keep them short so the columns stay even.
+
+## Line
+
+`pp-progress-tracker--line`, inside `pp-progress-tracker-line`: stages as one line with words under it and no markers. Done is dark, current is violet and thicker, not started is pale. The current step takes `__meta` for the days in the stage; a finished tracker marks every step done and puts the date in the last `__meta`. For a candidate who was not hired, mark no step done or current and leave out the state words. At 479px or less the stages go down the page, so every word stays whole. Keep the marker in the markup; it is hidden.
 
 ## Content
 

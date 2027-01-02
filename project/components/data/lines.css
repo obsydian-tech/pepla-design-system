@@ -76,3 +76,6 @@
   .pp-line__facts:last-child:has(.pp-line__also) { display: block; margin-bottom: calc(-1 * var(--space-150)); }
 }
 @media (pointer: coarse), (max-width: 767px) { .pp-lines__text .pp-button { min-height: var(--size-touch-target); } }
+
+/* Days: history by day. The date is a small heading beside what happened that day */
+.pp-lines--days .pp-lines__heading { font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); }

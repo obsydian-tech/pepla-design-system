@@ -2,7 +2,7 @@
 name: Repeat group
 group: forms
 status: ready
-classes: pp-repeat-group, pp-repeat-group__item, pp-repeat-group__legend, pp-repeat-group__remove, pp-repeat-group__footer, pp-repeat-group__limit
+classes: pp-repeat-group, pp-repeat-group__item, pp-repeat-group__legend, pp-repeat-group__remove, pp-repeat-group__footer, pp-repeat-group__limit, pp-repeat-group--lines
 primeng: none (plain Angular template with an item template)
 replaces: nothing yet; the employee record screens are new
 ---
@@ -41,6 +41,10 @@ The same small set of fields, once or several times: emergency contacts are the 
 - Remove's accessible name is "Remove {item} {n}": "Remove emergency contact 2".
 - An optional limit (`max`) takes the Add button away when reached and says why.
 - Below 600px the Add button is the full width of the group. Remove stays on the heading row.
+
+## Lines
+
+`pp-repeat-group--lines`: no boxes, a thin line between one item and the next; Remove is a link button under the fields.
 
 ## Content
 

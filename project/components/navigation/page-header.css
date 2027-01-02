@@ -26,3 +26,18 @@
 /* Tablets by touch; a phone already has larger buttons */
 @media (pointer: coarse) and (min-width: 768px) { .pp-page-header--lines .pp-button { min-height: var(--size-touch-target); } }
 @media (pointer: coarse) and (max-width: 767px) { .pp-page-header--lines .pp-button--default { min-height: var(--size-touch-target); } }
+
+/* Record: the top of a page about one person. Back link, name, job line with the status in words, facts, actions at the right */
+.pp-page-header--record { margin-bottom: var(--space-200); }
+.pp-page-header--record .pp-page-header__description { font: var(--font-body-large); color: var(--color-text); }
+.pp-page-header--record .pp-page-header__description > .pp-mark { font: inherit; font-weight: var(--font-weight-semibold); }
+.pp-page-header--record .pp-page-header__description > .pp-mark > svg { margin-top: var(--space-050); }
+.pp-page-header__status { font-weight: var(--font-weight-semibold); }
+.pp-page-header--record .pp-page-header__meta { display: block; overflow-wrap: anywhere; }
+.pp-page-header--record .pp-page-header__meta + .pp-page-header__meta { margin-top: 0; }
+.pp-page-header--record .pp-page-header__actions { justify-content: flex-end; column-gap: var(--space-200); }
+@media (max-width: 767px) {
+  .pp-page-header--record .pp-page-header__actions { justify-content: flex-start; }
+  .pp-page-header--record .pp-page-header__actions > .pp-button--primary { flex: none; min-width: 0; }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-page-header--record .pp-button, .pp-page-header--record .pp-breadcrumbs a { min-height: var(--size-touch-target); } .pp-page-header--record .pp-breadcrumbs a { display: inline-flex; align-items: center; } }

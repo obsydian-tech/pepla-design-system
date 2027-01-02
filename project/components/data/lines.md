@@ -2,7 +2,7 @@
 name: Lines
 group: data
 status: ready
-classes: pp-lines, pp-lines--second, pp-line, pp-line--task, pp-tools
+classes: pp-lines, pp-lines--second, pp-line, pp-line--task, pp-tools, pp-lines--days
 primeng: none (plain Angular template)
 replaces: tables, cards and number tiles on the list pages
 ---
@@ -47,6 +47,10 @@ A list made of lines and space: no boxes, no column headings. Each line is a nam
 - By touch the second link is 44px high and never covers the link that opens the line.
 - On a narrow list the button of a waiting line goes under its words.
 - A `pp-line--task` opens nothing itself: its button or the links under it do.
+
+## Days
+
+`pp-lines--days`: history by day. Each date is a small heading beside what happened that day.
 
 ## Content
 

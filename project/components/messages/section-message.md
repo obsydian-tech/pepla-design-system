@@ -2,7 +2,7 @@
 name: Section message
 group: messages
 status: ready
-classes: pp-section-message
+classes: pp-section-message, pp-section-message--line
 primeng: reference only (built without PrimeNG) — Message (p-message)
 replaces: p-message (11 uses), hand-built alert boxes in forms and drawers
 ---
@@ -44,6 +44,10 @@ A section message explains something about the part of the page it sits in: a re
 - At most one per section. If several things need attention, list them in one message.
 - Danger and warning messages are not dismissible while the problem stands.
 - On phone the action buttons stretch to share the row.
+
+## Line
+
+`pp-section-message--line`: a warning or a done message between two thin lines, without a box or wash, on a page made of lines. Could not load uses Empty state `--line --failed`; loading uses Skeleton in the shape of the lines.
 
 ## Content
 

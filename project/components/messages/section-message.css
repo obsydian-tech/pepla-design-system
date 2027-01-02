@@ -29,3 +29,7 @@
 @media (max-width: 767px) {
   .pp-section-message__actions .pp-button:not(.pp-button--link) { flex: 1 1 auto; }
 }
+
+/* Line: a warning or a done message without a box, for a page made of lines */
+.pp-section-message.pp-section-message--line { padding: var(--space-150) 0; border-block: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none; }
+@media (pointer: coarse), (max-width: 767px) { .pp-section-message--line .pp-button { min-height: var(--size-touch-target); } }
