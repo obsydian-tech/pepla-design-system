@@ -19,7 +19,7 @@
 
 /* Lines: the title of a list made of lines. One line of totals in body text, one filled button at its own width */
 .pp-page-header--lines { margin-bottom: var(--space-200); }
-.pp-page-header--lines .pp-page-header__description { font: var(--font-body); }
+.pp-page-header--lines .pp-page-header__description { font: var(--font-body); overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   .pp-page-header--lines .pp-page-header__actions > .pp-button--primary { flex: none; }
 }
