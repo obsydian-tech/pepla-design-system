@@ -435,3 +435,56 @@ test('row 12: the step B lines are written, and the kit page keeps its approval 
   assert.match(kitMd, /The new visible words were seen by Iggie on 2 Jan 2027\./);
   for (const n of [...THIRTEEN.map((t) => t[0]), ...SAMPLES]) assert.ok(kitMd.includes(`**${n}**`) || kitMd.includes(`"${n}"`), `the kit page lists ${n}`);
 });
+
+// ---- words nobody else guards: the sentences of the redrawn states, and the five tick names
+const STATE_WORDS = {
+  'Reset your password, too many attempts': ['Too many attempts. Try again in a few minutes.'],
+  'Enter the code, wrong code': ['That code is not right. Check the email and try again.'],
+  'Enter the code, code expired': ['That code has expired. Send a new code.'],
+  'Enter the code, new code sent': ['A new code is on its way.'],
+  'Enter the code, password rule not met': ['Use at least 12 characters.'],
+  'Create your company account, with errors': ['Enter the company name.', 'Enter a full name.', 'Enter an email address, such as name@example.com.', 'Agree to continue.'],
+  'Create your company account, company name not allowed': ["This company name can't be used to sign up. If it is your registered name, please contact Naleko."],
+  'Create your company account, sign-up full for today': ['Sign-up is full for today. Please try again tomorrow.'],
+  'Create your company account, too many attempts': ['Too many attempts. Please wait an hour, then try again.'],
+  'Create your company account, person check failed': ["We couldn't confirm you're a person. Please try the check again."],
+  'Create your company account, something went wrong': ['Something went wrong. Please try again.'],
+  'Sign-up code, wrong code': ['That code is not right. 4 tries left.'],
+  'Sign-up code, one try left': ['That code is not right. 1 try left.'],
+  'Sign-up code, locked': ['Too many tries. Please wait, then send a new code.'],
+  'Sign-up code, code expired': ['This code has expired.'],
+  'Sign-up code, already in use': ['You already have an account. Sign in, or reset your password.'],
+  'Sign-up code, something went wrong': ['Something went wrong. Please try again.'],
+};
+test('row 13: the sentence on every redrawn state is the one approved', () => {
+  for (const [name, said] of Object.entries(STATE_WORDS)) for (const size of ['desktop', 'phone']) {
+    const s = shown(`${name} (${size})`);
+    const got = [...s.querySelectorAll('.pp-field__error, .pp-section-message--plain .pp-section-message__title')].map(words);
+    assert.deepEqual(got, said, `${name} (${size})`);
+  }
+});
+
+test('row 7: the five ticks say these words, in this order, on every screen that has them', () => {
+  let n = 0;
+  for (const s of KIT.querySelectorAll('section[data-screen]')) for (const ul of s.querySelectorAll('.pp-password-rules')) {
+    n++;
+    assert.deepEqual([...ul.children].map((li) => words(li).replace(/^(Done|Not yet): /, '')), ['12 characters', 'Upper case letter', 'Lower case letter', 'Number', 'Symbol'], s.getAttribute('data-screen'));
+  }
+  assert.ok(n >= 10);
+});
+
+test('row 14: "Naleko People" is not written a second time as plain text on a redrawn screen', () => {
+  for (const n of redrawnNames()) {
+    const s = shown(n);
+    const mine = words(s.querySelector('.pp-sign-in__naleko'));
+    const all = words(s).split('Naleko People').length - 1;
+    const allowed = all - 1; // the lines that use the product's name in a sentence, the same on every page
+    const inSentences = [...s.querySelectorAll('.pp-sign-in__lead, .pp-section-message__title, .pp-field__error, .pp-sign-in__footer > span:not(.pp-sign-in__naleko)')].map(words).join(' ').split('Naleko People').length - 1;
+    assert.equal(mine, 'Naleko People');
+    assert.equal(allowed, inSentences, `${n}: an extra "Naleko People" outside a sentence`);
+  }
+});
+
+test('row 13: on "Sign in, no connection" the password stays filled, as drawn', () => {
+  for (const size of ['desktop', 'phone']) assert.ok(shown(`Sign in, no connection (${size})`).querySelector('input[type="password"]').getAttribute('value'));
+});
