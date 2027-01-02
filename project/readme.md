@@ -69,14 +69,14 @@ The Angular app runs the same rules on its templates and stylesheets, plus a ban
 
 1. **Mint means the agent did it.** Mint is only for work Batsi did or proposed. Never success, never a link, never decoration.
 2. **The agent proposes, a person approves.** Every agent action that changes a record shows what it will do, why now, what it read, and where the data goes. Approve, edit or decline; every decision is audited with who and when.
-3. **Violet is for actions, coral is for warmth.** Coral is celebration and highlight, never an error or a warning. Danger is a crimson that differs from coral in lightness and hue (checked in CI).
+3. **Violet is for actions, coral is for warmth.** The one exception is the ink button before sign-in: those pages are not yet anyone's. Coral is celebration and highlight, never an error or a warning. Danger is a crimson that differs from coral in lightness and hue (checked in CI).
 4. **Status is an icon and a word.** Never colour alone: a lozenge, a deadline or a check result always carries both.
 5. **Deadlines are said in words.** "Due in 2 days", "Overdue by 1 day", "Done 3 Nov". Never a bare date or a coloured dot.
 6. **Personal data is hidden until needed (POPIA).** ID and passport numbers, bank details, tax numbers, health, salary and disciplinary records show masked. Revealing is a deliberate action, and it is logged.
 7. **Nothing changes silently.** Edits keep who, when and why. Nothing is deleted without a trail; a correction sits beside the original.
 8. **Every working button shows it is working.** The label fades while a spinner takes its place over 500ms. The button keeps its size and stays busy until the action lands.
 9. **Phone first for employees.** New employees and staff can do everything on a phone. Anything tappable is at least 44px.
-10. **One brand colour per customer, and buttons only get it if it passes.** A customer may set one brand colour, and it always shows on their logo area, header, and the pages opened from that company's email links. On the Top bar the header part is a line along the top and a soft tint on the band, never a full fill. The shared sign-in page shows Naleko People and no company colour. It replaces violet on buttons and links only if it has 4.5:1 on white and is clearly different from mint and the error red. Batsi's mint and the status colours are never themeable.
+10. **One brand colour per customer, and buttons only get it if it passes.** A customer may set one brand colour, and it always shows on their logo area, header, and the pages opened from that company's email links, except the pages before sign-in. On the Top bar the header part is a line along the top and a soft tint on the band, never a full fill. Before sign-in (sign in, forgotten password, invite, registration) a company's colour never shows. Its name and logo may, from an invite link or from this device, and its name also as it is typed when registering. Naleko People always shows once. The colour replaces violet on buttons and links only if it has 4.5:1 on white and is clearly different from mint and the error red. Batsi's mint and the status colours are never themeable.
 
 ## Content fundamentals
 

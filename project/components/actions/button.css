@@ -73,3 +73,12 @@
 .pp-button-group { display: flex; flex-wrap: wrap; gap: var(--space-100); align-items: center; }
 .pp-button-group--end { justify-content: flex-end; }
 @media (max-width: 479px) { .pp-button-group--stack-phone { flex-direction: column-reverse; align-items: stretch; } }
+
+/* Ink (NH-609): the one dark button before sign-in. Only on the plain Sign-in page, always together with --primary.
+   It reads the neutral-bold tokens and no brand token, so a company colour cannot reach it. Busy and disabled stay as they are. */
+.pp-button--primary.pp-button--ink:not(:disabled):not([aria-disabled="true"]) {
+  --_bg: var(--color-background-neutral-bold);
+  --_bg-hover: var(--color-background-neutral-bold-hovered);
+  --_bg-press: var(--color-background-neutral-bold-pressed);
+  --_fg: var(--color-text-inverse);
+}

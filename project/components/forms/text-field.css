@@ -122,3 +122,44 @@ input.pp-text-field--numeric { font-variant-numeric: tabular-nums; }
   .pp-text-field, .pp-text-field--small { min-height: var(--size-control-large); font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); }
   .pp-text-field__action { width: var(--size-touch-target); height: var(--size-touch-target); margin-right: 0; }
 }
+
+/* Line (NH-609): one line under the field and no box, for the plain Sign-in page. 16px text at every width, 48px high.
+   Doubled class names, as in .pp-text-field.pp-search--line, so they beat the old single-class rules. The focus and error line is 2px. */
+.pp-text-field.pp-text-field--line {
+  min-height: var(--size-control-large);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--_border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 var(--border-width) 0 var(--_ring);
+  font: var(--font-body-large);
+  letter-spacing: var(--font-body-large-tracking);
+}
+input.pp-text-field.pp-text-field--line { padding: 0; }
+.pp-text-field--line > .pp-text-field__input { padding-inline: 0; }
+/* The fixed email: quiet words, a light line, no grey box. It stays readonly, not disabled. */
+.pp-text-field.pp-text-field--line[readonly],
+.pp-text-field.pp-text-field--line:has(> .pp-text-field__input[readonly]) { color: var(--color-text-subtle); }
+/* A field filled in by the browser keeps the page colour in dark */
+.pp-text-field.pp-text-field--line:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: 0 var(--border-width) 0 var(--_ring), inset 0 0 0 100px var(--elevation-surface); }
+.pp-text-field--line > .pp-text-field__input:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: inset 0 0 0 100px var(--elevation-surface); }
+
+/* The word Show or Hide as the button inside the field (see Password). 44px by 44px or more. */
+.pp-text-field__action.pp-text-field__action--word {
+  width: auto;
+  min-width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  margin-right: 0;
+  padding: 0 var(--space-100);
+  border-radius: var(--radius-medium);
+  color: var(--color-text);
+  font: var(--font-body-strong);
+  letter-spacing: var(--font-body-strong-tracking);
+}
+
+/* Code: the six digits of a sign-in code, one input, large figures with wide spacing. Used with --line. */
+.pp-text-field.pp-text-field--code {
+  font: var(--font-heading-xlarge);
+  letter-spacing: var(--size-tracking-code);
+  font-variant-numeric: tabular-nums;
+}

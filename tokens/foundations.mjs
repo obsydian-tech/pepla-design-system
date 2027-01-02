@@ -110,6 +110,7 @@ export const layout = {
   'size.wordmark.maker': '0.34em',       // "by Naleko" under the name, as a share of the wordmark size
   'size.wordmark.maker-tracking': '0.28em',
   'size.tracking.masked': '0.08em', // dots and digits of a masked value, a password, an ID
+  'size.tracking.code': '0.3em',    // the space between the six digits of a sign-in code
   'layout.sidebar.width': '256px',
   'layout.sidebar.width.collapsed': '64px',
   'layout.topbar.height': '56px',

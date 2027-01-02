@@ -125,3 +125,17 @@
 .pp-select--plain > .pp-select__input { field-sizing: content; }
 .pp-select.pp-select--plain > svg { right: 0; width: var(--size-icon-small); height: var(--size-icon-small); }
 @media (pointer: coarse) { .pp-select.pp-select--plain { min-height: var(--size-touch-target); } }
+
+/* Line (NH-609): a country list with one line under it and no box, for the plain Sign-in page */
+.pp-select.pp-select--line {
+  min-height: var(--size-control-large);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--_border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 var(--border-width) 0 var(--_ring);
+  font: var(--font-body-large);
+  letter-spacing: var(--font-body-large-tracking);
+}
+.pp-select--line > .pp-select__input, .pp-select--line > .pp-select__value { padding-left: 0; }
+.pp-select.pp-select--line > svg { right: 0; }

@@ -35,7 +35,7 @@ Never draw the mark by hand. In this repo a page writes `<i data-pepla-mark></i>
 | --- | --- | --- |
 | `pp-logo--small` | 18px | Collapsed sidebar, footers |
 | (default) | 24px | App sidebar and top bar |
-| `pp-logo--large` | 40px | Sign-in page, marketing hero |
+| `pp-logo--large` | 40px | Sign-in page in the card look, marketing hero |
 
 The mark is never smaller than 20px wide.
 

@@ -33,3 +33,21 @@
 /* Line: a warning or a done message without a box, for a page made of lines */
 .pp-section-message.pp-section-message--line { padding: var(--space-150) 0; border-block: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none; }
 @media (pointer: coarse), (max-width: 767px) { .pp-section-message--line .pp-button { min-height: var(--size-touch-target); } }
+
+/* Plain (NH-609): a message without a box, for the plain Sign-in page. One 2px line on top in the tone's colour.
+   Not the same as --line, which has a thin line above and below and is for pages inside the app. */
+.pp-section-message.pp-section-message--plain {
+  --_line: var(--color-text);
+  --_icon: var(--color-icon);
+  padding: var(--space-150) 0 var(--space-050);
+  border-top: var(--border-width-selected) solid var(--_line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pp-section-message--plain.pp-section-message--danger { --_line: var(--color-border-danger); --_icon: var(--color-icon-danger); }
+.pp-section-message--plain.pp-section-message--success { --_line: var(--color-border-success); --_icon: var(--color-icon-success); }
+.pp-section-message--plain .pp-section-message__title { font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-section-message--plain.pp-section-message--danger .pp-section-message__title { color: var(--color-text-danger); }
+.pp-section-message--plain.pp-section-message--success .pp-section-message__title { color: var(--color-text-success); }
+.pp-section-message--plain .pp-section-message__body { font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); color: var(--color-text-subtle); }
