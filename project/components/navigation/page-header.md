@@ -2,7 +2,7 @@
 name: Page header
 group: navigation
 status: ready
-classes: pp-page-header
+classes: pp-page-header, pp-page-header--record, pp-page-header__status
 primeng: none (plain Angular template)
 replaces: per-page title blocks, the candidate workspace header
 ---
@@ -39,6 +39,10 @@ The page header opens every page: where you are, what this page is, and the main
 - One page header per page, at the top of the content area, below the top navigation.
 - Actions wrap below the title when there is no room. On phone they take the full width with the primary stretched at 48px, and secondary actions move into the more menu.
 - The header scrolls away with the page; tabs do not stick.
+
+## Record
+
+`pp-page-header--record` is the top of a page about one person: a back link (Breadcrumbs), the name, the job line with the status in words (`pp-page-header__status`, or a Mark when it is late), one or more facts lines (`pp-page-header__meta`), and at the right at most one filled button and two plain (link) buttons. On a phone the buttons sit under the facts.
 
 ## Content
 

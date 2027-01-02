@@ -16,3 +16,4 @@ Hiring stages side by side without boxes, and a page with a side part.
 | Pipeline board in lines | desktop, phone | Filter words, search, List and Board, five stages, marks, a decision that waits, Show all. A phone shows one stage |
 | Pipeline with four stages | desktop | A company with Screening switched off |
 | One question with a side part | desktop, phone | The reply on the left, short sections on the right; on a phone they go below |
+| Loading the pipeline | desktop, phone | Skeleton in the shape of the stages and their lines |

@@ -20,7 +20,7 @@ for (const [page, classes] of Object.entries(PARTS)) for (const cls of classes) 
 
 test('the screens hold no boxes and at most one filled button', () => {
   const screens = [...kit.querySelectorAll('section[data-screen]')];
-  assert.equal(screens.length, 5);
+  assert.equal(screens.length, 7); // five screens and the two loading screens (NH-591)
   for (const s of screens) {
     const name = s.getAttribute('data-screen');
     for (const box of ['table', '.pp-card', '.pp-stat', '.pp-lozenge', '.pp-tag', '.pp-avatar', '.pp-section-card', '.pp-pipeline__handle']) assert.equal(s.querySelectorAll(box).length, 0, `${name}: ${box}`);
@@ -39,6 +39,7 @@ test('over time and due soon differ in icon and say it in words; Move names the 
 test('one board has five stages and one has four, each with one current', () => {
   const counts = new Set();
   for (const b of kit.querySelectorAll('.pp-pipeline__board')) {
+    if (b.closest('[aria-busy="true"]')) continue; // loading: no stage is known yet
     counts.add(b.querySelectorAll('.pp-pipeline__column').length);
     assert.equal(b.querySelectorAll('.pp-pipeline__column--current').length, 1);
   }

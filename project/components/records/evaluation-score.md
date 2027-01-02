@@ -2,7 +2,7 @@
 name: Evaluation score
 group: records
 status: ready
-classes: pp-scorecard, pp-scorecard__overall, __total, __value, __out-of, __word, __criteria, __criterion, __label, __name, __weight, __bar, __fill, __score, __note, __footer, __when
+classes: pp-scorecard, pp-scorecard__overall, __total, __value, __out-of, __word, __criteria, __criterion, __label, __name, __weight, __bar, __fill, __score, __note, __footer, __when, pp-scorecard--lines
 primeng: none (plain Angular template)
 replaces: tf-evaluation-scoring-panel and tf-evaluation-summary (read-only parts)
 ---
@@ -45,6 +45,10 @@ Score words, used everywhere a score appears:
 - Bars are neutral, not green or red: a score is a judgement, not a status. Only the recommendation uses status colours, with an icon and a word.
 - Hide other panel members' scores from an interviewer until they have submitted their own (to be checked with the hiring team's rules).
 - The panel version averages submitted interview feedback only and says how many: "average of 3".
+
+## Lines
+
+`pp-scorecard--lines`: thin dark bars with the number beside each, on the page ground.
 
 ## Content
 

@@ -788,6 +788,17 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
   .pp-file__progress { grid-column: 1 / -1; }
 }
 
+/* Line: the upload as one row, no box. A dashed box shows only while a file is over it */
+.pp-file-upload.pp-file-upload--line { flex-flow: row wrap; justify-content: flex-start; gap: var(--space-100) var(--space-200); padding: var(--space-150) 0; border: var(--border-width-selected) dashed transparent; border-radius: 0; background: transparent; text-align: start; }
+.pp-file-upload.pp-file-upload--line .pp-file-upload__icon { display: none; }
+.pp-file-upload--line .pp-file-upload__text { flex: 1 1 200px; min-width: 0; }
+.pp-file-upload--line .pp-file-upload__browse { margin-top: 0; }
+.pp-file-upload.pp-file-upload--line.pp-file-upload--dragover { border-color: var(--color-border-selected); background: var(--color-background-selected); }
+.pp-file-upload.pp-file-upload--line.pp-file-upload--invalid { border-bottom-color: var(--color-border-danger); }
+.pp-file.pp-file--line { padding: var(--space-150) 0; border: 0; border-bottom: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+.pp-file.pp-file--line .pp-file__name { white-space: normal; overflow-wrap: anywhere; }
+@media (pointer: coarse), (max-width: 767px) { .pp-file-upload--line .pp-button, .pp-file--line .pp-button { min-height: var(--size-touch-target); } }
+
 /* ---- forms/form-layout ---- */
 /* Form layout. Spec: form-layout.md
    The form around the fields: sections, rows, the error summary and the footer. Fields themselves: field.css */
@@ -973,6 +984,13 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
   .pp-repeat-group__footer > .pp-button, .pp-repeat-group__remove { min-height: 44px; }
   .pp-repeat-group__footer > .pp-button { width: 100%; justify-content: center; }
 }
+
+/* Lines: repeated fields without boxes, a thin line between one and the next */
+.pp-repeat-group--lines .pp-repeat-group__item { padding: var(--space-150) 0 var(--space-200); border: 0; border-top: var(--border-width) solid var(--color-border); border-radius: 0; }
+.pp-repeat-group--lines .pp-repeat-group__legend { float: left; width: 100%; padding: 0; }
+.pp-repeat-group--lines .pp-repeat-group__legend + * { clear: both; }
+.pp-repeat-group--lines .pp-repeat-group__item > .pp-repeat-group__remove { position: static; align-self: flex-start; background: transparent; }
+@media (pointer: coarse), (max-width: 767px) { .pp-repeat-group--lines .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- forms/search ---- */
 /* Search. Spec: search.md
@@ -1665,6 +1683,24 @@ a.pp-progress-tracker__link:hover .pp-progress-tracker__label { text-decoration:
 .pp-progress-tracker--vertical .pp-progress-tracker__step:not(:last-child)::after { top: calc(var(--_marker) + var(--space-050)); bottom: var(--space-050); left: calc(var(--_marker) / 2 - var(--_line) / 2); right: auto; width: var(--_line); height: auto; }
 .pp-progress-tracker--vertical .pp-progress-tracker__body { padding-top: var(--space-025); }
 
+/* Line: stages as one line with words under it. No markers; the line over each word says where it is.
+   With no done and no current step, nothing is marked (a candidate who was not hired). */
+.pp-progress-tracker-line { container-type: inline-size; min-width: 0; }
+.pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-075); }
+.pp-progress-tracker--line > .pp-progress-tracker__step { align-items: flex-start; gap: 0; padding: var(--space-100) 0 0; border-top: var(--border-width-selected) solid var(--color-border); text-align: start; }
+.pp-progress-tracker--line > .pp-progress-tracker__step::after { content: none; }
+.pp-progress-tracker--line .pp-progress-tracker__marker { display: none; }
+.pp-progress-tracker--line > .pp-progress-tracker__step--done, .pp-progress-tracker--line > .pp-progress-tracker__step--agent { border-top-color: var(--color-text); }
+.pp-progress-tracker--line > .pp-progress-tracker__step--current { border-top: var(--space-050) solid var(--color-border-selected); }
+.pp-progress-tracker--line > .pp-progress-tracker__step--blocked { border-top: var(--space-050) solid var(--color-border-danger); }
+@container (max-width: 479px) {
+  .pp-progress-tracker.pp-progress-tracker--line { grid-auto-flow: row; grid-auto-columns: auto; row-gap: var(--space-050); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step, .pp-progress-tracker--line > .pp-progress-tracker__step--current, .pp-progress-tracker--line > .pp-progress-tracker__step--blocked { padding: var(--space-050) 0 var(--space-050) var(--space-150); border-top: 0; border-left: var(--space-050) solid var(--color-border); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--done, .pp-progress-tracker--line > .pp-progress-tracker__step--agent { border-left-color: var(--color-text); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--current { border-left-color: var(--color-border-selected); }
+  .pp-progress-tracker--line > .pp-progress-tracker__step--blocked { border-left-color: var(--color-border-danger); }
+}
+
 /* ---- status/skeleton ---- */
 /* Skeleton. Spec: skeleton.md */
 .pp-skeleton {
@@ -2004,6 +2040,10 @@ a.pp-tag:hover { text-decoration: underline; }
 @media (max-width: 767px) {
   .pp-section-message__actions .pp-button:not(.pp-button--link) { flex: 1 1 auto; }
 }
+
+/* Line: a warning or a done message without a box, for a page made of lines */
+.pp-section-message.pp-section-message--line { padding: var(--space-150) 0; border-block: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none; }
+@media (pointer: coarse), (max-width: 767px) { .pp-section-message--line .pp-button { min-height: var(--size-touch-target); } }
 
 /* ---- messages/tooltip ---- */
 /* Tooltip. Spec: tooltip.md */
@@ -2605,6 +2645,22 @@ a.pp-tag:hover { text-decoration: underline; }
 @media (pointer: coarse) and (min-width: 768px) { .pp-page-header--lines .pp-button { min-height: var(--size-touch-target); } }
 @media (pointer: coarse) and (max-width: 767px) { .pp-page-header--lines .pp-button--default { min-height: var(--size-touch-target); } }
 
+/* Record: the top of a page about one person. Back link, name, job line with the status in words, facts, actions at the right */
+.pp-page-header--record { margin-bottom: var(--space-200); }
+.pp-page-header--record .pp-page-header__description { font: var(--font-body-large); color: var(--color-text); }
+.pp-page-header--record .pp-page-header__description > .pp-mark { font: inherit; font-weight: var(--font-weight-semibold); }
+.pp-page-header--record .pp-page-header__description > .pp-mark > svg { margin-top: var(--space-050); }
+.pp-page-header__status { font-weight: var(--font-weight-semibold); }
+.pp-page-header--record .pp-page-header__meta { display: block; overflow-wrap: anywhere; }
+.pp-page-header--record .pp-page-header__meta:has(> span) { display: flex; } /* the app gives each fact its own span */
+.pp-page-header--record .pp-page-header__meta + .pp-page-header__meta { margin-top: 0; }
+.pp-page-header--record .pp-page-header__actions { justify-content: flex-end; column-gap: var(--space-200); }
+@media (max-width: 767px) {
+  .pp-page-header--record .pp-page-header__actions { justify-content: flex-start; }
+  .pp-page-header--record .pp-page-header__actions > .pp-button--primary { flex: none; min-width: 0; }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-page-header--record .pp-button, .pp-page-header--record .pp-breadcrumbs a { min-height: var(--size-touch-target); } .pp-page-header--record .pp-breadcrumbs a { display: inline-flex; align-items: center; } }
+
 /* ---- navigation/pagination ---- */
 /* Pagination. Spec: pagination.md */
 .pp-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-150) var(--space-300); font: var(--font-body); letter-spacing: var(--font-body-tracking); }
@@ -2887,6 +2943,10 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
   .pp-tabs__list:not(:has(> .pp-tabs__tab:nth-child(5))) > .pp-tabs__tab { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: var(--space-025); white-space: normal; text-align: center; padding-block: var(--space-025); }
 }
 @media (prefers-reduced-motion: reduce) { .pp-tabs__tab, .pp-tabs__tab::after { transition: none; } }
+/* Lines: on a page made of lines every tab keeps its words on one line; on a narrow screen the row scrolls */
+@media (max-width: 767px) {
+  .pp-tabs--lines .pp-tabs__list:not(:has(> .pp-tabs__tab:nth-child(5))) > .pp-tabs__tab { flex: 1 0 auto; flex-direction: row; white-space: nowrap; }
+}
 
 /* ---- navigation/top-bar ---- */
 /* Top bar. Spec: top-bar.md */
@@ -3370,6 +3430,9 @@ button.pp-top-bar__search { min-width: max-content; }
   .pp-line__facts:last-child:has(.pp-line__also) { display: block; margin-bottom: calc(-1 * var(--space-150)); }
 }
 @media (pointer: coarse), (max-width: 767px) { .pp-lines__text .pp-button { min-height: var(--size-touch-target); } }
+
+/* Days: history by day. The date is a small heading beside what happened that day */
+.pp-lines--days .pp-lines__heading { font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); }
 
 /* ---- data/stat-card ---- */
 /* Stat card. Spec: stat-card.md */
@@ -3994,6 +4057,11 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
   .pp-dated-line__range { grid-column: 1 / -1; }
 }
 
+/* Lines: job history on a page made of lines. Current and Upcoming are words, not pills */
+.pp-dated-history--lines .pp-dated-line__status.pp-lozenge { padding: 0; border: 0; background: transparent; }
+.pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 3; }
+@container (max-width: 599px) { .pp-dated-history--lines .pp-dated-line__value, .pp-dated-history--lines .pp-dated-line__value + .pp-dated-line__status { grid-column: 2; } }
+
 /* ---- records/deadline-chip ---- */
 /* Deadline chip. Spec: deadline-chip.md
    A deadline said in words with a clock (rules 4 and 5). Built on pp-lozenge: add pp-deadline. */
@@ -4081,6 +4149,14 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
   .pp-scorecard__criteria > .pp-scorecard__criterion { grid-template-columns: minmax(0, 1fr) auto; }
   .pp-scorecard__bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Lines: thin score bars with the number beside each, on the page ground */
+.pp-scorecard--lines { gap: var(--space-150); }
+.pp-scorecard--lines .pp-scorecard__value { font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-scorecard--lines .pp-scorecard__criteria { gap: var(--space-075); }
+.pp-scorecard--lines .pp-scorecard__bar { height: var(--space-050); border-radius: 0; }
+.pp-scorecard--lines .pp-scorecard__fill { background: var(--color-text); }
+.pp-scorecard--lines .pp-scorecard__note { padding: 0; border-radius: 0; background: transparent; }
 
 /* ---- records/masked-field ---- */
 /* Masked field. Spec: masked-field.md. Personal data stays hidden until needed (rule 6).
@@ -4465,6 +4541,29 @@ body:has(.pp-app-shell:not(.pp-app-shell--inline) .pp-agent-panel--page) { overf
   .pp-section-card__actions { flex-direction: column; align-items: stretch; }
   .pp-section-card__actions > .pp-button { width: 100%; justify-content: center; min-height: 44px; }
 }
+
+/* Line: a section of a page about one person. No box. The heading, with Edit under it, on the left;
+   facts or fields on the right. Put the sections straight after each other. At 599px or less the heading sits above. */
+.pp-card.pp-section-card.pp-section-card--line { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-auto-rows: min-content; align-items: start; column-gap: var(--space-200); row-gap: 0; padding: var(--space-150) 0 var(--space-200); background: transparent; border: 0; border-top: var(--border-width) solid var(--color-border-bold); border-radius: 0; }
+.pp-card.pp-section-card.pp-section-card--line:first-child, :not(.pp-section-card--line) + .pp-card.pp-section-card.pp-section-card--line { border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-section-card--line > .pp-card__header { grid-column: 1; grid-row: 1 / span 6; flex-direction: column; align-items: flex-start; gap: var(--space-025); min-width: 0; overflow-wrap: anywhere; }
+.pp-section-card--line > .pp-card__header > .pp-card__titles { flex: none; max-width: 100%; }
+.pp-section-card--line > .pp-card__header > .pp-card__aside { margin-left: 0; }
+.pp-section-card--line .pp-card__title { font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-section-card--line .pp-card__subtitle { font: var(--font-body); }
+.pp-section-card--line > :not(.pp-card__header) { grid-column: 2; min-width: 0; margin-block: 0; }
+.pp-section-card--line > :not(.pp-card__header) + :not(.pp-card__header) { margin-top: var(--space-100); }
+.pp-section-card--line .pp-section-card__actions { border-top: 0; padding-top: var(--space-100); }
+@container (max-width: 599px) {
+  .pp-card.pp-section-card.pp-section-card--line { grid-template-columns: minmax(0, 1fr); }
+  .pp-section-card--line > .pp-card__header { grid-row: auto; }
+  .pp-section-card--line > .pp-card__header, .pp-section-card--line > :not(.pp-card__header) { grid-column: 1 / -1; }
+  .pp-section-card--line > .pp-card__header + * { margin-top: var(--space-100); }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-section-card--line :is(.pp-button, .pp-text-field) { min-height: var(--size-touch-target); } }
+/* A list inside a section takes the section's line, not a second one of its own */
+.pp-section-card--line .pp-lines > .pp-lines__items { border-top: 0; }
+.pp-section-card--line .pp-lines > .pp-lines__items > .pp-line:first-child { padding-top: 0; }
 
 /* ---- records/tenant-branding-preview ---- */
 /* Tenant branding preview. Spec: tenant-branding-preview.md. One accent per customer, and it must pass (rule 10).

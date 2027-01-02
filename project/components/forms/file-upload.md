@@ -2,7 +2,7 @@
 name: File upload
 group: forms
 status: ready
-classes: pp-file-upload, pp-file-list, pp-file
+classes: pp-file-upload, pp-file-list, pp-file, pp-file-upload--line, pp-file--line
 primeng: reference only (built without PrimeNG) — FileUpload (p-fileupload)
 replaces: p-fileupload with default theme, bare input type="file", the document checklist's upload links
 ---
@@ -50,6 +50,10 @@ File upload takes documents and photos: IDs, bank letters, payslips, certificate
 - ID and bank documents are personal data (rule 6): the file name shows, the preview needs a deliberate open that is logged.
 - Removing an uploaded document that someone already approved keeps it in the audit trail (rule 7) and asks for a reason.
 - After upload, Batsi may check the document. Its result is a separate step that shows as an agent Lozenge, never as the upload status.
+
+## Line
+
+`pp-file-upload--compact pp-file-upload--line` is the upload as one row without a box; a dashed edge shows only while a file is over it. `pp-file--line` is a chosen file as a line, its name in full.
 
 ## Content
 

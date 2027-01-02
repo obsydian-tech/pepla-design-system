@@ -2,7 +2,7 @@
 name: Tabs
 group: navigation
 status: ready
-classes: pp-tabs
+classes: pp-tabs, pp-tabs--lines
 primeng: reference only (built without PrimeNG) — Tabs (p-tabs, p-tablist, p-tab, p-tabpanels, p-tabpanel)
 replaces: p-tabView in the candidate workspace, hand-built tab bars on the profile pages
 ---
@@ -35,6 +35,10 @@ Tabs split one record into views of the same level: a candidate's profile, CV, i
 - When tabs overflow on phone (five or more tabs), the list scrolls sideways and the selected tab scrolls into view.
 - Counts show only what needs attention or a short total (documents, notes); they hide at 0.
 - Use 2 to 7 tabs. If one view is used far more than others, it goes first.
+
+## Lines
+
+`pp-tabs--lines`: on a page made of lines every tab keeps its words on one line, also on a phone; if the row does not fit it scrolls sideways. The app scrolls the chosen tab into view.
 
 ## Content
 

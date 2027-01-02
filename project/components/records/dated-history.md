@@ -2,7 +2,7 @@
 name: Dated history
 group: records
 status: ready
-classes: pp-dated-history, pp-dated-line, pp-dated-line__range, pp-dated-line__body, pp-dated-line__title, pp-dated-line__meta, pp-dated-line__value, pp-dated-line__status
+classes: pp-dated-history, pp-dated-line, pp-dated-line__range, pp-dated-line__body, pp-dated-line__title, pp-dated-line__meta, pp-dated-line__value, pp-dated-line__status, pp-dated-history--lines
 primeng: none (plain Angular template with a line template)
 replaces: nothing yet; the employee record screens are new
 ---
@@ -45,6 +45,10 @@ It is not the Timeline. The Timeline says who did what and when. This says what 
 - At most one line is Current and at most one is Upcoming. The part shows what it is given and does not enforce the data rules.
 - A Hidden value keeps the Masked field's Show behaviour, including the note that showing it is recorded.
 - Below 600px the range sits above the title.
+
+## Lines
+
+`pp-dated-history--lines`: Current and Upcoming are an icon and a word without a pill.
 
 ## Content
 
