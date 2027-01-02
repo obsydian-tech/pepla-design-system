@@ -62,3 +62,9 @@ test('components.css holds no site rule and site.css holds only site rules', () 
   assert.ok(site.length > 0, 'the site group has no CSS');
   assert.doesNotMatch(bundleSiteCss(list), /^\/\* ---- (?!site\/)/m, 'site.css holds a block from another group');
 });
+
+test('by touch the links above a page title are 44px both ways, also a short word such as "Home"', () => {
+  const css = readFileSync(new URL('../project/components/navigation/breadcrumbs.css', import.meta.url), 'utf8');
+  const touch = css.split('@media (pointer: coarse) {')[1].split('\n}')[0];
+  assert.match(touch, /\.pp-breadcrumbs__item > a, \.pp-breadcrumbs__more \{[^}]*min-width: var\(--size-touch-target\); min-height: var\(--size-touch-target\);/);
+});
