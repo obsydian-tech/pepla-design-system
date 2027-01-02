@@ -13,6 +13,7 @@
 .pp-site-calm .pp-site-calm-footer__copy { margin-top: calc(var(--space-400) + var(--space-050)); padding-top: var(--space-200); border-top: var(--border-width) solid var(--color-border); color: var(--color-text-subtle); font: var(--font-body); }
 @container (max-width: 1023px) {
   .pp-site-calm-ending { padding: calc(var(--space-600) + var(--space-050)) 0; }
+  .pp-site-calm .pp-site-calm-ending__title { font: var(--font-heading-xlarge); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-xlarge-tracking); }
   .pp-site-calm-footer__grid { grid-template-columns: 1fr 1fr; }
   .pp-site-calm-footer__about { grid-column: 1 / -1; }
 }

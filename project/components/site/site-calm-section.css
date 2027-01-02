@@ -27,6 +27,7 @@
   .pp-site-calm-wrap { padding-inline: var(--space-250); }
   .pp-site-calm-section { padding-bottom: calc(var(--space-600) + var(--space-100)); }
   .pp-site-calm-section__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-250); }
+  .pp-site-calm .pp-site-calm-section__title { font: var(--font-heading-xlarge); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-xlarge-tracking); }
   .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head { grid-template-columns: minmax(0, 1fr); }
   .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__title { grid-row: auto; }
   .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__text { margin-top: var(--space-150); }

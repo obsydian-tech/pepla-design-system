@@ -7,5 +7,6 @@
 .pp-site-calm-lines__side--late { color: var(--color-text-danger); font-weight: var(--font-weight-semibold); }
 .pp-site-calm-lines__side--soon { color: var(--color-text-warning); font-weight: var(--font-weight-semibold); }
 .pp-site-calm-lines--plain > .pp-site-calm-lines__line { grid-template-columns: minmax(0, 1fr); }
+.pp-site-calm-lines--plain .pp-site-calm-lines__detail { font: var(--font-body-large); }
 .pp-site-calm-lines--plain > .pp-site-calm-lines__line:first-child { border-top-color: var(--color-border-bold); }
 .pp-site-calm-lines__main { display: block; }

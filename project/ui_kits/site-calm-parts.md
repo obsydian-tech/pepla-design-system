@@ -24,13 +24,12 @@ No new token was added. Where the approved drawing used a value the design syste
 | Late red #a3282f | `--color-text-danger` |
 | Soon brown #8a4b08 | `--color-text-warning` |
 | Page heading 38 to 62px | `--font-display` on a phone, `--font-display-large` on a computer |
-| Section heading 27 to 36px | `--font-heading-xxlarge` |
-| Ending heading 28 to 44px | `--font-display` |
+| Menu name column 210px | `--size-field-small` (220px) |
+| Section heading 27 to 36px | `--font-heading-xlarge` on a phone, `--font-heading-xxlarge` on a computer |
+| Ending heading 28 to 44px | `--font-heading-xlarge` on a phone, `--font-display` on a computer |
 | Small headings 15.5 to 18px | `--font-heading-medium` or `--font-metric-small` |
 | Text 17px and lead 18px | `--font-body-large` (16px) and `--font-site-lead` |
 | Notes 13.5 to 15.5px | `--font-body` (14px) |
 | Code 14.5px | `--font-site-code` |
-| Bottom links 34px high on a phone | `--size-touch-target` (44px), which wins over the drawing |
-
-Section headings stay one size (32px) on a phone, where the drawing has 27px.
+| Bottom links 34px high | `--size-touch-target` (44px) on both, which wins over the drawing |
 

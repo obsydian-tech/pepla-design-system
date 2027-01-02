@@ -17,27 +17,40 @@ const parts = readdirSync(dir).filter((f) => f.startsWith('site-calm-') && f.end
 export const ALLOWED_MOVEMENT = { file: 'site-calm-record.css', names: ['pp-site-calm-record-write', 'pp-site-calm-record-rule'] };
 
 export function faults(file, raw) {
-  let css = raw.replace(/\/\*[\s\S]*?\*\//g, '');
+  // CSS property names and functions are not case sensitive, and a vendor prefix does the same thing.
+  let css = raw.replace(/\/\*[\s\S]*?\*\//g, '').toLowerCase().replace(/(?<=^|[\s;{@])-(?:webkit|moz|ms|o)-/g, '');
   const out = [];
   if (file === ALLOWED_MOVEMENT.file) {
     for (const n of ALLOWED_MOVEMENT.names) {
-      css = css.replace(new RegExp(`@keyframes\\s+${n}\\s*\\{(?:[^{}]|\\{[^{}]*\\})*\\}`, 'g'), '');
-      css = css.replace(new RegExp(`animation(?:-name)?\\s*:\\s*${n}(?![\\w-])[^;,}]*(?=[;}])`, 'g'), '');
+      // The record writes itself once: its keyframes may only move and fade in, and it may not repeat.
+      css = css.replace(new RegExp(`@keyframes\\s+${n}\\s*\\{(?:[^{}]|\\{[^{}]*\\})*\\}`, 'g'), (k) => (/(?:shadow|gradient|filter|border|background)/.test(k) ? k : ''));
+      css = css.replace(new RegExp(`animation(?:-name)?\\s*:\\s*${n}(?![\\w-])[^;,}]*(?=[;}])`, 'g'), (d) => (/infinite|alternate/.test(d) ? d : ''));
     }
+    if (/iteration-count\s*:/.test(css)) out.push('movement');
   }
   const rules = [
-    ['movement', /@keyframes|(?<![\w-])(?:animation|transition)(?:-[a-z]+)?\s*:|scroll-behavior\s*:\s*smooth|view-timeline|scroll-timeline/],
+    ['movement', /@keyframes|(?<![\w-])(?:animation|transition)(?:-[a-z]+)*\s*:|scroll-behavior\s*:\s*smooth|view-timeline|scroll-timeline/],
     ['shadow', /(?:box|text)-shadow\s*:|drop-shadow\(/],
-    ['colour fade or glow', /gradient\(|background-image\s*:/],
+    ['colour fade or glow', /gradient\(|background-image\s*:|url\(/],
     ['blur or filter', /(?<![\w-])(?:backdrop-)?filter\s*:/],
-    ['box', /(?<![\w-])(?:border|outline-style)\s*:(?!\s*(?:0[;\s}]|none))/],
+    ['box', /(?<![\w-])(?:border|outline-style|border-image)\s*:(?!\s*(?:0[;\s}]|none))/],
   ];
   for (const [what, re] of rules) if (re.test(css)) out.push(what);
   // A border on all four sides draws a box, however it is written.
   for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
-    if (/border-(?:width|style)\s*:/.test(body) || ['top', 'right', 'bottom', 'left'].every((s) => new RegExp(`border-${s}\\s*:(?!\\s*0)`).test(body))) out.push('box');
+    const has = (side) => new RegExp(`(?<![\\w-])border-${side}(?:-width|-style|-color)?\\s*:(?!\\s*(?:0[;\\s]|0$|none))`).test(body);
+    const down = has('block') || ((has('top') || has('block-start')) && (has('bottom') || has('block-end')));
+    const across = has('inline') || ((has('left') || has('inline-start')) && (has('right') || has('inline-end')));
+    if (/(?<![\w-])border-(?:width|style)\s*:(?!\s*(?:0[;\s]|0$|none))/.test(body) || (down && across)) out.push('box');
   }
   return [...new Set(out)];
+}
+
+// A selector stays inside the calm parts when it starts at one, and anything beside it (+ or ~) is a calm part too.
+export function reachesOutside(selector) {
+  const s = selector.trim();
+  if (!/^(?::where\()?\.pp-site-calm(?![a-z0-9])/.test(s)) return true;
+  return s.split(/\s*[+~](?![^()]*\))\s*/).slice(1).some((next) => !/^[a-z]*\.pp-site-calm(?![a-z0-9])/.test(next));
 }
 
 test('there are sixteen calm parts', () => assert.equal(parts.length, 16));
@@ -48,18 +61,18 @@ for (const p of parts) {
     const css = p.css.replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [, sel] of css.matchAll(/(?:^|[{}])\s*([^{}@]+?)\s*\{/g)) {
       // Commas inside :where() or :not() do not separate selectors.
-      for (const s of sel.split(/,(?![^()]*\))/)) assert.match(s.trim(), /^(?::where\()?\.pp-site-calm(?![a-z0-9])/, `"${s.trim()}" reaches outside the calm parts`);
+      for (const s of sel.split(/,(?![^()]*\))/)) assert.ok(!reachesOutside(s), `"${s.trim()}" reaches outside the calm parts`);
     }
   });
 }
 
 test('the check catches movement, shadows, fades, blurs and boxes', () => {
   const bad = {
-    movement: ['.a { transition: opacity 1s; }', '.a { animation-name: x; }', '@keyframes x { to { opacity: 0; } }', '.a { scroll-behavior: smooth; }'],
-    shadow: ['.a { box-shadow: var(--x); }', '.a { text-shadow: 0 0 1px; }'],
-    'colour fade or glow': ['.a { background: linear-gradient(red, blue); }', '.a { background-image: url(x); }'],
+    movement: ['.a { -webkit-transition: opacity 1s; }', '.a { -webkit-animation: x 1s; }', '.a { TRANSITION: opacity 1s; }', '.a { transition: opacity 1s; }', '.a { animation-name: x; }', '@keyframes x { to { opacity: 0; } }', '.a { scroll-behavior: smooth; }'],
+    shadow: ['.a { Box-Shadow: var(--x); }', '.a { box-shadow: var(--x); }', '.a { text-shadow: 0 0 1px; }'],
+    'colour fade or glow': ['.a { background: LINEAR-GRADIENT(red, blue); }', '.a { background: url(glow.svg); }', '.a { background: linear-gradient(red, blue); }', '.a { background-image: url(x); }'],
     'blur or filter': ['.a { backdrop-filter: blur(2px); }'],
-    box: ['.a { border: var(--border-width) solid var(--color-border); }', '.a { border-width: 1px; }', '.a { border-top: 1px solid; border-right: 1px solid; border-bottom: 1px solid; border-left: 1px solid; }'],
+    box: ['.a { border: var(--border-width) solid var(--color-border); }', '.a { border-width: 1px; }', '.a { border-inline: 1px solid; border-block: 1px solid; }', '.a { border-top: 1px solid; border-right: 1px solid; border-bottom: 1px solid; border-left: 1px solid; }'],
   };
   for (const [what, list] of Object.entries(bad)) for (const css of list) assert.ok(faults('x.css', css).includes(what), `${css} was not caught as ${what}`);
 });
@@ -72,11 +85,20 @@ test('only the record\'s one movement gets through, by name and only in its file
   assert.deepEqual(faults(ALLOWED_MOVEMENT.file, '.a { animation: pp-site-calm-record-write-more 1s; }'), ['movement']);
 });
 
+test('a selector that reaches a part that exists today is caught', () => {
+  for (const s of ['.pp-site-hero', '.pp-site-calm ~ .pp-site-hero', '.pp-site-calm-bar + div', 'body .pp-site-calm']) assert.ok(reachesOutside(s), s);
+  for (const s of ['.pp-site-calm h1', ':where(.pp-site-calm *)::before', '.pp-site-calm-footer__links + .pp-site-calm-footer__heading']) assert.ok(!reachesOutside(s), s);
+});
+
+test('the preview script of the calm kit pages animates nothing', () => {
+  assert.doesNotMatch(readFileSync(new URL('./preview/site-calm.js', import.meta.url), 'utf8'), /\.animate\(|\.style\b|requestAnimationFrame|setInterval|setTimeout/);
+});
+
 test('the calm kit pages are made only of calm parts', () => {
   const kits = new URL('../project/ui_kits/', import.meta.url);
   const pages = readdirSync(kits).filter((f) => f.startsWith('site-calm-') && f.endsWith('.html'));
   assert.equal(pages.length, 4);
-  for (const f of pages) for (const [, list] of readFileSync(new URL(f, kits), 'utf8').matchAll(/class="([^"]*)"/g)) {
+  for (const f of pages) for (const [, , list] of readFileSync(new URL(f, kits), 'utf8').matchAll(/class=(["'])(.*?)\1/g)) {
     for (const c of list.split(/\s+/).filter(Boolean)) assert.ok(/^pp-site-calm($|[-_])/.test(c) || c === 'pp-visually-hidden', `${f} uses ${c}`);
   }
 });
