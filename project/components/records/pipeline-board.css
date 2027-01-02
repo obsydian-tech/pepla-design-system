@@ -83,3 +83,60 @@
   .pp-pipeline__handle { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-pipeline__board > .pp-pipeline__column { transition: none; } }
+
+/* Lines look (pp-pipeline--lines): the same board, made of thin lines and space. No boxes. */
+.pp-pipeline--lines .pp-pipeline__board { grid-auto-columns: minmax(180px, 1fr); gap: 0; border-top: var(--border-width-selected) solid var(--color-text); }
+.pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column { gap: var(--space-050); padding: var(--space-150) var(--space-150) 0; border: 0; border-left: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+.pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:first-child { padding-left: 0; border-left: 0; }
+.pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column:last-child { padding-right: 0; }
+.pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column--drop-target { background: var(--color-background-selected); }
+.pp-pipeline--lines .pp-pipeline__column-header { padding: 0; }
+.pp-pipeline--lines .pp-pipeline__column-name { font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+/* The number is a plain number beside the name */
+.pp-pipeline--lines .pp-pipeline__column-header > .pp-badge { min-width: 0; height: auto; padding: 0; background: transparent; color: var(--color-text-subtle); font: var(--font-body); font-variant-numeric: tabular-nums; }
+.pp-pipeline--lines .pp-pipeline__column-alert { color: var(--color-text-warning); font-weight: var(--font-weight-semibold); }
+.pp-pipeline--lines .pp-pipeline__column-alert > svg { color: var(--color-icon-warning); }
+.pp-pipeline__alert-narrow { display: none; }
+
+.pp-pipeline--lines .pp-pipeline__cards { gap: 0; }
+.pp-pipeline--lines .pp-pipeline__cards > .pp-pipeline__card { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-150) 0 var(--space-100); border: 0; border-bottom: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+/* The card under the pointer is solid, so its words do not lie over the ones below */
+.pp-pipeline--lines .pp-pipeline__cards > .pp-pipeline__card--dragging { padding: var(--space-150); border: var(--border-width) solid var(--color-border-selected); background: var(--elevation-surface-raised); }
+/* The board scrolls, so the focus ring is drawn inside: the first stage has no padding to hold it */
+.pp-pipeline--lines .pp-pipeline__board :is(a, button):focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
+.pp-pipeline--lines .pp-pipeline__handle { display: none; }
+/* Facts run on after the name and wrap when they do not fit */
+.pp-pipeline--lines .pp-pipeline__card-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-100); min-width: 0; overflow-wrap: anywhere; }
+.pp-pipeline--lines .pp-pipeline__card-body > .pp-person, .pp-pipeline--lines .pp-pipeline__card-body .pp-person__text { display: contents; }
+.pp-pipeline--lines .pp-pipeline__card-body .pp-avatar { display: none; }
+.pp-pipeline--lines .pp-pipeline__card-body .pp-person__name { flex: 0 0 100%; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-pipeline--lines .pp-pipeline__card-body .pp-person__meta { min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; color: var(--color-text-subtle); }
+.pp-pipeline--lines .pp-pipeline__card-body > .pp-mark { font: var(--font-body-small); font-weight: var(--font-weight-semibold); }
+/* A decision that waits for someone to confirm it: its own row */
+.pp-pipeline__card-note { flex: 0 0 100%; margin: 0; font: var(--font-body-small); color: var(--color-text-warning); }
+
+/* Move is a word; the other actions sit behind the button beside it */
+.pp-pipeline--lines .pp-pipeline__card-actions { grid-column: 1; grid-row: auto; display: flex; align-items: center; gap: var(--space-100); justify-self: start; margin: 0; }
+.pp-pipeline__move { display: inline-flex; align-items: center; padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); text-decoration: underline; text-underline-offset: var(--space-025); cursor: pointer; }
+.pp-pipeline--lines .pp-pipeline__empty { padding: var(--space-150) 0; border: 0; text-align: start; color: var(--color-text-subtle); }
+.pp-pipeline__more { display: inline-flex; align-items: center; align-self: flex-start; min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; color: var(--color-link); font: var(--font-label); text-decoration: underline; text-underline-offset: var(--space-025); cursor: pointer; }
+
+@media (pointer: coarse), (max-width: 767px) {
+  .pp-pipeline--lines .pp-pipeline__card-body a.pp-person__name { display: flex; align-items: center; min-height: var(--size-touch-target); }
+  .pp-pipeline--lines .pp-pipeline__move { min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+  .pp-pipeline--lines .pp-pipeline__card-actions > .pp-button--icon { width: var(--size-touch-target); height: var(--size-touch-target); }
+}
+
+/* Phone: one stage, chosen with filter words */
+@container (max-width: 599px) {
+  .pp-pipeline--lines .pp-pipeline__picker { display: block; }
+  .pp-pipeline--lines .pp-pipeline__board { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; border-top: 0; }
+  .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column { display: none; padding: 0; border: 0; }
+  .pp-pipeline--lines .pp-pipeline__board > .pp-pipeline__column--current { display: flex; }
+  .pp-pipeline--lines .pp-pipeline__column-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pp-pipeline--lines .pp-pipeline__column-header > .pp-badge { display: none; }
+  .pp-pipeline--lines .pp-pipeline__alert-wide { display: none; }
+  .pp-pipeline--lines .pp-pipeline__alert-narrow { display: inline; }
+  .pp-pipeline--lines .pp-pipeline__cards > .pp-pipeline__card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-150); padding: var(--space-150) 0; cursor: default; }
+  .pp-pipeline--lines .pp-pipeline__card-actions { grid-column: 2; grid-row: 1; margin: 0; }
+}

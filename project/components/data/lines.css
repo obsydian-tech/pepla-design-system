@@ -51,6 +51,8 @@
 .pp-tools__search { flex: 0 1 var(--size-field-medium); min-width: 0; }
 .pp-tools__links { display: flex; flex-wrap: wrap; column-gap: var(--space-250); margin-left: auto; }
 .pp-tools__links > * { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); padding: 0; border: 0; background: transparent; font: var(--font-label); }
+/* A choice among the links, such as List or Board: the current one is bold, not underlined */
+.pp-tools__links > [aria-current]:not([aria-current="false"]), .pp-tools__links > [aria-pressed="true"] { color: var(--color-text); font-weight: var(--font-weight-bold); text-decoration: none; }
 
 @container (max-width: 599px) {
   .pp-lines__group { grid-template-columns: minmax(0, 1fr); }

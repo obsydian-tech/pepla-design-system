@@ -1,0 +1,20 @@
+/* Side part. Spec: side-part.md
+   The main part on the left, a thin line, short sections on the right. The root is a size container:
+   at 759px or narrower the side part goes below. */
+.pp-side { container-type: inline-size; min-width: 0; color: var(--color-text); font: var(--font-body); }
+.pp-side__grid { display: grid; grid-template-columns: minmax(0, 1fr) 272px; column-gap: var(--space-400); align-items: start; }
+.pp-side__main { min-width: 0; overflow-wrap: anywhere; border-top: var(--border-width-selected) solid var(--color-text); padding-top: var(--space-200); }
+.pp-side__aside { min-width: 0; overflow-wrap: anywhere; align-self: stretch; padding-left: var(--space-300); border-left: var(--border-width) solid var(--color-border); }
+.pp-side__section { display: grid; gap: var(--space-050); justify-items: start; padding: var(--space-200) 0; border-top: var(--border-width) solid var(--color-border); }
+.pp-side__section:first-child { padding-top: 0; border-top: 0; }
+.pp-side__heading { margin: 0; font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-side__section > p { margin: 0; color: var(--color-text-subtle); }
+
+@media (pointer: coarse), (max-width: 767px) {
+  .pp-side__section > a, .pp-side__section > button { display: inline-flex; align-items: center; min-width: var(--size-touch-target); min-height: var(--size-touch-target); }
+}
+@container (max-width: 759px) {
+  .pp-side__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-300); }
+  .pp-side__aside { padding-left: 0; padding-top: var(--space-200); border-left: 0; border-top: var(--border-width-selected) solid var(--color-text); }
+}
+@media (pointer: coarse), (max-width: 767px) { .pp-side__main .pp-button { min-height: var(--size-touch-target); } }
