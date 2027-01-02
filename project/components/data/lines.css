@@ -11,7 +11,7 @@
 .pp-lines__note { margin: var(--space-025) 0 0; color: var(--color-text-subtle); }
 .pp-lines__body { min-width: 0; }
 /* Words and buttons in the body of a group */
-.pp-lines__text { display: grid; gap: var(--space-150); justify-items: start; padding: var(--space-150) 0; }
+.pp-lines__text { display: grid; gap: var(--space-150); justify-items: start; padding: var(--space-150) 0; overflow-wrap: anywhere; }
 .pp-lines__text > p { margin: 0; }
 /* Show all: under the lines of its group */
 .pp-lines__more { display: flex; flex-wrap: wrap; column-gap: var(--space-250); }
@@ -79,3 +79,5 @@
 
 /* Days: history by day. The date is a small heading beside what happened that day */
 .pp-lines--days .pp-lines__heading { font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); }
+/* The buttons stand in the order Tab takes them */
+@media (max-width: 479px) { .pp-lines__text .pp-button-group--stack-phone { flex-direction: column; } }

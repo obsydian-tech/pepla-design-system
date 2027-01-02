@@ -82,3 +82,9 @@ test('the dot between facts has a space on both sides', () => {
 test('the end of a line keeps its padding inside its width, so a time in front does not push a phone page wider', () => {
   assert.match(built, /\.pp-line__end \{ box-sizing: border-box;/);
 });
+
+test('a long name in the words of a group or under the title does not push a phone page wider, and stacked buttons keep the Tab order', () => {
+  assert.match(built, /\.pp-lines__text \{[^}]*overflow-wrap: anywhere;/);
+  assert.match(built, /\.pp-page-header--lines \.pp-page-header__description \{[^}]*overflow-wrap: anywhere;/);
+  assert.ok(built.includes('.pp-lines__text .pp-button-group--stack-phone { flex-direction: column; }'));
+});
