@@ -27,7 +27,7 @@
 /* Facts run on as one text on a computer; on a phone each row of facts starts a new line */
 .pp-line__facts { color: var(--color-text-subtle); }
 .pp-line__fact:not(:last-child)::after, .pp-line__facts:not(:last-child)::after { content: " \0000b7  "; }
-.pp-line__end { flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
+.pp-line__end { box-sizing: border-box; flex: 0 1 auto; max-width: 45%; color: var(--color-text-subtle); text-align: end; overflow-wrap: anywhere; }
 
 /* The link that opens the item covers the whole line */
 .pp-line__open, .pp-line__also { padding: 0; border: 0; background: transparent; color: var(--color-link); font: inherit; letter-spacing: inherit; text-align: start; text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-025); cursor: pointer; }

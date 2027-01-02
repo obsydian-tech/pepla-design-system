@@ -78,3 +78,7 @@ test('the dot between facts has a space on both sides', () => {
   // CSS drops the one space straight after the code, so the second space is the one people see
   assert.ok(built.includes(String.raw`content: " \0000b7  "`));
 });
+
+test('the end of a line keeps its padding inside its width, so a time in front does not push a phone page wider', () => {
+  assert.match(built, /\.pp-line__end \{ box-sizing: border-box;/);
+});
