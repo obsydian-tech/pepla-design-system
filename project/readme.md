@@ -42,6 +42,8 @@ Using only Naleko People components is not enough: a screen made of correct part
 
 List pages are made of lines and space: no boxes, cards, tables or number tiles. A title with one line of totals and at most one filled button (`pp-page-header--lines`), Filter words, then Lines in groups with what needs doing first. Every fact a computer shows, a phone shows too. See Lines, Filter words and Mark, and the List pages screens. Pages not yet moved keep their tables and cards.
 
+The hiring board has the same look with `pp-pipeline--lines`, and a page with short sections beside it uses Side part (`pp-side`). See the Stage pages screens.
+
 ### Enforced in CI
 
 `npm run verify:design` (`scripts/verify-design.mjs`) runs first in `npm run build`, and `npm test` runs it with the other checks, so a violation fails the build. There is no ignore comment and no allowlist in screens. Never weaken a check to get green.

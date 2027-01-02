@@ -2,7 +2,7 @@
 name: Pipeline board
 group: records
 status: ready
-classes: pp-pipeline, pp-pipeline__card-actions, pp-pipeline__picker, __board, __column, __column--current, __column--drop-target, __column-header, __column-name, __column-alert, __column-alert--warning, __cards, __card, __card--dragging, __handle, __card-body, __placeholder, __empty
+classes: pp-pipeline, pp-pipeline--lines, pp-pipeline__move, __more, __card-note, __alert-wide, __alert-narrow, pp-pipeline__card-actions, pp-pipeline__picker, __board, __column, __column--current, __column--drop-target, __column-header, __column-name, __column-alert, __column-alert--warning, __cards, __card, __card--dragging, __handle, __card-body, __placeholder, __empty
 primeng: none for the board; Angular CDK drag and drop (cdkDropList, cdkDrag); Menu (p-menu) for the move menu
 replaces: the pipeline page's kanban view
 ---
@@ -74,6 +74,23 @@ PrimeNG has no board. Build it with Angular CDK drag and drop:
 ```
 
 The Move dialog is a Modal dialog with a Select and a Textarea. The phone picker is a native select, or `p-select` with the Select pass-through.
+
+## Lines look (`pp-pipeline--lines`)
+
+The same board made of thin lines and space, for the new Pipeline page. Drag, the Move dialog, More actions and the spoken message after a move are unchanged.
+
+| Part | Rule |
+| --- | --- |
+| Stages | Side by side, a thin line between them, one strong line on top. Each is at least 180px; when they do not fit, the board scrolls sideways. Works with five stages and with four |
+| Header | Name and plain number. When people are over time, a line in words (`__column-alert--warning`). `__alert-wide` is the computer's words, `__alert-narrow` the phone's; give both or neither |
+| Person | Name, facts, then a Mark: `pp-mark--late` or `pp-mark--soon`, icon and words. No avatar, grip or lozenge |
+| Waiting decision | `__card-note`, one sentence on its own row |
+| Actions | `__move`, the word "Move", named "Move {first name}". The other actions stay behind the ellipsis button beside it |
+| Show all | `__more`. The page shows three people, longest wait first, then "Show all {n}". After that the column lists everyone and grows downward, and the line says "Show first 3" |
+| Above | Filter words, then `pp-tools`: search, and List and Board as links with the current one marked `aria-current="page"` (or buttons with `aria-pressed`) |
+| Phone (the board 599px or less) | One stage at a time. The stages are `pp-words` in `__picker`, not a drop-down. The open stage has `aria-current="true"`, not `aria-pressed`: it chooses a view and is not a second row of filters |
+
+In Angular, set `cdkDragPreviewContainer="parent"` on each card in this look, or the dragged preview leaves the board and shows the boxed card.
 
 ## In Naleko People today
 
