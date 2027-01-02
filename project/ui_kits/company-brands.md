@@ -7,7 +7,7 @@ source: the top bar and list pages (NH-571 to NH-575), with the app's company co
 
 # Company brands
 
-The same page as three sample companies see it, in light and in dark. Each company has its own logo and colour. The bar itself stays plain: the colour shows under the current word, on the main button and on links, and in the logo.
+The same page as three sample companies see it, in light and in dark. Each company has its own logo and colour. The bar itself stays plain: the colour shows under the current word and filter, on the main button and on links, and in a picture logo.
 
 The colours here are accent tokens standing in for a company's own colour, and each logo is a Lucide icon standing in for a picture.
 
