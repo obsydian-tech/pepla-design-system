@@ -21,6 +21,9 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 .pp-top-bar--inline { position: relative; z-index: auto; }
+/* A company's colour: a line along the top and a soft tint on the band. The app already sets --_company-header in a company's
+   frame (core/company-colour.ts); without it nothing is drawn. Words never sit on the full colour. */
+.pp-top-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--space-050); background: var(--_company-header, transparent); pointer-events: none; }
 
 /* Skip link: the first thing Tab reaches */
 .pp-top-bar__skip {
@@ -99,7 +102,7 @@ button.pp-top-bar__search > kbd { margin-left: auto; }
 button.pp-top-bar__search { min-width: max-content; }
 
 /* The band under the row is always there: the places of the open group, or the page's name, so the page never jumps */
-.pp-top-bar__band { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-height: calc(var(--space-500) + var(--space-050)); padding: 0 var(--layout-gutter-desktop); }
+.pp-top-bar__band { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-height: calc(var(--space-500) + var(--space-050)); padding: 0 var(--layout-gutter-desktop); background: color-mix(in srgb, var(--_company-header, transparent) 10%, transparent); }
 .pp-top-bar__places { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--space-250); min-width: 0; }
 .pp-top-bar__band .pp-top-bar__item { box-sizing: border-box; min-height: calc(var(--space-500) + var(--space-050)); margin-bottom: 0; }
 .pp-top-bar__page { display: inline-flex; align-items: center; color: var(--color-text-subtle); font: var(--font-label); letter-spacing: var(--font-label-tracking); }
