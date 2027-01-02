@@ -116,3 +116,7 @@
 
 /* Progress in one column may wrap at a very large text size, so nothing runs off the page */
 .pp-sign-in--plain .pp-sign-in__steps { flex-wrap: wrap; column-gap: var(--space-250); }
+
+/* At a very large text size the ink button and a field error may wrap, so nothing runs off the page */
+.pp-sign-in--plain .pp-button--ink { padding-block: var(--space-100); white-space: normal; }
+.pp-sign-in--plain .pp-field__error > span { min-width: 0; overflow-wrap: anywhere; }
