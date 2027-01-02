@@ -76,6 +76,8 @@
 }
 .pp-top-bar__item:hover { color: var(--color-text); }
 .pp-top-bar__item:focus-visible { outline-offset: calc(-1 * var(--border-width-focused)); }
+/* In the top row the ring sits under the company line, not behind it */
+.pp-top-bar__row .pp-top-bar__item:focus-visible { outline-offset: calc(-1 * var(--space-075)); }
 .pp-top-bar__item[aria-current]:not([aria-current="false"]) { border-bottom-color: var(--_line, var(--color-text-brand)); color: var(--color-text); font-weight: var(--font-weight-bold); }
 
 /* The bold width is always held, so the words do not move when the current one changes */
