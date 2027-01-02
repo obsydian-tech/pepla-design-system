@@ -228,6 +228,18 @@ test('row 10: the code is one input with the three attributes, and a line', () =
   assert.ok(n >= 1);
 });
 
+// ---- the look itself: what the reviewer planted
+test('the plain page: two columns from 1024px, a met tick without its dash, the bottom line kept down, help at 14px', () => {
+  const css = stripComments(tailOf('navigation/sign-in-page.css'));
+  assert.match(css, /@container pp-sign-in \(min-width: 1024px\)/);
+  assert.doesNotMatch(css, /min-width: 76\dpx/);
+  assert.match(css, /\.pp-sign-in\.pp-sign-in--plain\s*\{[^}]*display: flex;[^}]*flex-direction: column/);
+  assert.match(css, /\.pp-sign-in__sheet\s*\{[^}]*flex: 1 0 auto/);
+  assert.match(css, /\.pp-sign-in--plain \.pp-field__help\s*\{[^}]*font: var\(--font-body\);/);
+  assert.match(css, /\.pp-sign-in--plain \.pp-checkbox__input:checked:disabled/);
+  assert.match(stripComments(tailOf('forms/password.css')), /\.pp-password-rules__item--met::before\s*\{[^}]*display: none/);
+});
+
 // ---- row 12: the written rules
 // COPY-START
 const COPY = [
