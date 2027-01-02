@@ -2969,11 +2969,12 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
 .pp-sign-in.pp-sign-in--plain {
   container-type: inline-size;
   container-name: pp-sign-in;
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   background: var(--elevation-surface);
 }
-.pp-sign-in--plain .pp-sign-in__sheet { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 1120px; min-height: 100%; margin: 0 auto; padding: 0 var(--space-250); }
+.pp-sign-in--plain .pp-sign-in__sheet { box-sizing: border-box; display: flex; flex-direction: column; flex: 1 0 auto; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-250); }
 
 /* Top: whose page it is. The company's logo in its white box, then the name as text, which wraps. */
 .pp-sign-in--plain .pp-sign-in__who { display: flex; align-items: center; gap: var(--space-150); min-height: var(--space-800); padding-block: var(--space-100); }
@@ -3038,6 +3039,10 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
   .pp-sign-in--plain .pp-sign-in__step-long { display: block; }
   .pp-sign-in--plain .pp-sign-in__step-short { display: none; }
 }
+
+/* Help under a field is 14px; a ticked box that is disabled looks disabled */
+.pp-sign-in--plain .pp-field__help { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
+.pp-sign-in--plain .pp-checkbox__input:checked:disabled { --_bg: var(--color-background-disabled); --_border: var(--color-border-disabled); }
 
 /* ---- navigation/tabs ---- */
 /* Tabs. Spec: tabs.md */
