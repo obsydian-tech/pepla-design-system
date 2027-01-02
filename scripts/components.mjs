@@ -165,7 +165,7 @@ ${marked.parse(parts.map((p) => '## ' + p).join(''))}
     return `<section class="grp"><h2>${esc(t)}</h2>${items.length ? `<ul>${items.map((c) => `<li><a href="#${c.slug}">${esc(c.meta.name)}</a></li>`).join('')}</ul>` : '<span class="soon">Coming in a later phase</span>'}</section>`;
   }).join('');
   const allBody = `<article class="doc" id="top"><h1>Naleko People components</h1><p>All ${list.length} components on one page, each with live examples in light and dark, then its full spec. Pick one below to jump to it. The foundations (colour, type, space and the rules) are on the <a href="index.html">foundations page</a>.</p></article><div class="groups">${toc}</div>` + all.join('');
-  writeFileSync(new URL('components.html', DIST), page('All components', inlineIcons(allBody).replace(/<article class="doc">/g, '<article class="doc">'), ''));
+  writeFileSync(new URL('components.html', DIST), page('All components', inlineIcons(allBody).replace(/((?:src|srcset)=")\.\.\/assets\//g, '$1assets/').replace(/<article class="doc">/g, '<article class="doc">'), ''));
   const idx = `<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Naleko People design system</a><span>/</span><span>Components</span></nav>
 <article class="doc"><h1>Components</h1><p>${list.length} components so far. Each has a spec, live examples in light and dark, its CSS and its PrimeNG mapping. Use them as they are; if something is missing, propose it for the system instead of building a one-off.</p></article>
 <div class="groups">${GROUPS.map(([g, t, d]) => {

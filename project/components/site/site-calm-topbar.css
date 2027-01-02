@@ -1,0 +1,24 @@
+/* Calm site top bar: logo, menu words, Log in and the one button. A plain white bar with a line under it; it scrolls away
+   with the page. Spec: site-calm-topbar.md. */
+.pp-site-calm-bar { position: relative; z-index: var(--layer-navigation); background: var(--elevation-surface-raised); border-bottom: var(--border-width) solid var(--color-border); }
+.pp-site-calm-bar__row { display: flex; align-items: center; gap: calc(var(--space-300) + var(--space-075)); min-height: var(--layout-site-header-height); }
+.pp-site-calm-bar__logo { display: inline-flex; align-items: center; gap: var(--space-100); min-height: var(--size-touch-target); margin-right: var(--space-100); font: var(--font-heading-medium); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-medium-tracking); white-space: nowrap; }
+.pp-site-calm-bar__logo .pp-logo__mark { flex: none; width: var(--space-400); height: calc(var(--space-300) + var(--space-050)); }
+.pp-site-calm-bar__logo .pp-logo__coral { fill: var(--color-brand-coral); }
+.pp-site-calm-bar__logo .pp-logo__violet { fill: var(--color-brand-violet); }
+.pp-site-calm-bar__logo .pp-logo__mint { fill: var(--color-brand-mint); }
+.pp-site-calm-bar__nav { display: flex; flex: 1; gap: calc(var(--space-300) + var(--space-050)); }
+.pp-site-calm .pp-site-calm-bar__item, .pp-site-calm .pp-site-calm-bar__login { display: inline-flex; align-items: center; min-height: var(--size-touch-target); border-bottom: var(--border-width-selected) solid transparent; font: var(--font-body-large); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.pp-site-calm .pp-site-calm-bar__item[aria-expanded="true"] { border-bottom-color: var(--color-border-brand); font-weight: var(--font-weight-bold); }
+.pp-site-calm .pp-site-calm-bar__menu-button { display: none; }
+@container (max-width: 1023px) {
+  .pp-site-calm-bar__row { justify-content: space-between; gap: var(--space-150); min-height: var(--space-800); }
+  .pp-site-calm-bar__logo { margin-right: 0; font: var(--font-heading-small); font-weight: var(--font-weight-heavy); }
+  .pp-site-calm-bar__logo .pp-logo__mark { width: calc(var(--space-300) + var(--space-050)); height: var(--space-300); }
+  .pp-site-calm-bar__nav, .pp-site-calm .pp-site-calm-bar__login { display: none; }
+  .pp-site-calm .pp-site-calm-bar__go { margin-left: auto; }
+  .pp-site-calm .pp-site-calm-bar__menu-button { display: inline-flex; align-items: center; min-height: var(--size-touch-target); font-weight: var(--font-weight-semibold); }
+}
+@container (max-width: 359px) {
+  .pp-site-calm .pp-site-calm-bar__go { display: none; }
+}

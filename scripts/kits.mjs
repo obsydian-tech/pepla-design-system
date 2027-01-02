@@ -81,7 +81,9 @@ export function buildKits(kits, DIST) {
   }
   const toc = `<nav class="ktoc" aria-label="Kits">${kits.map((k) => `<a href="#${k.slug}">${esc(k.meta.name)}</a>`).join('')}</nav>`;
   const intro = `<section class="kdoc"><h1>Naleko People UI kits</h1><p>Today's Recruitment and Onboarding screens, redrawn only from Naleko People components and tokens: same content and flow, new look. ${kits.reduce((n, k) => n + k.screens.length, 0)} screens in ${kits.length} kits. Use the theme button to see them in dark. Components and foundations: <a href="components.html">all components</a>, <a href="index.html">foundations</a>.</p>${toc}</section>`;
-  writeFileSync(new URL('kits.html', DIST), page('UI kits', inlineIcons(`<div class="kbar"><span></span>${THEME}</div>` + intro + kits.map((k) => kitHtml(k, 'h2', ' class="kname"')).join('')) + previewScript(kits), ''));
+  // A screen's picture is written from ui-kits/; this page sits one folder higher.
+  const all = kits.map((k) => kitHtml(k, 'h2', ' class="kname"')).join('').replace(/((?:src|srcset)=")\.\.\/assets\//g, '$1assets/');
+  writeFileSync(new URL('kits.html', DIST), page('UI kits', inlineIcons(`<div class="kbar"><span></span>${THEME}</div>` + intro + all) + previewScript(kits), ''));
 }
 
 if (process.argv[1]?.endsWith('kits.mjs')) {

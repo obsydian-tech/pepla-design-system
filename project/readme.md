@@ -270,6 +270,10 @@ The public marketing site (components in `project/components/site/`, tokens in `
 - **Site wording.** No "AI Agent", "work email", "Midrand" or "Pepla", no em dash, and the only sample people are John Doe and Jane Smith.
 - **Visible at rest.** Content is never hidden by CSS alone. A page script opts in to hiding arrivals.
 
+### The calm look (approved 2 January 2027)
+
+The public site is moving to white pages of lines and space. Its parts are the sixteen `site-calm-*` components, and the kit pages are Calm site: the parts, home page, product page and Book a demo. The rules: no box, shadow, colour fade or glow; nothing moves by itself, and opening a menu or a question is the only change; one filled button on a screen, not counting the top bar; one colour in a heading. `scripts/site-calm.test.mjs` holds the first two. The one movement allowed later is the home page record writing itself once. The older site parts stay until the last page has moved.
+
 ## One Naleko People: how the platform fits together
 
 Naleko People is one product with modules inside it, not a set of apps. Every module feels the same because it is built from the same shell, components and patterns.

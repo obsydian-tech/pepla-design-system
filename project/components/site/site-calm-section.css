@@ -1,0 +1,39 @@
+/* Calm site: the ground every calm part sits on, the content width, and Section, a heading with its lines beside it.
+   Spec: site-calm-section.md. */
+.pp-site-calm { container-type: inline-size; background: var(--elevation-surface-raised); color: var(--color-text); font: var(--font-body-large); }
+:where(.pp-site-calm, .pp-site-calm *), :where(.pp-site-calm *)::before, :where(.pp-site-calm *)::after { box-sizing: border-box; min-width: 0; }
+.pp-site-calm h1, .pp-site-calm h2, .pp-site-calm h3, .pp-site-calm p, .pp-site-calm ul, .pp-site-calm ol { margin: 0; padding: 0; }
+.pp-site-calm h1, .pp-site-calm h2, .pp-site-calm h3 { text-wrap: balance; }
+.pp-site-calm ul, .pp-site-calm ol { list-style: none; }
+.pp-site-calm a { color: inherit; text-decoration: none; }
+.pp-site-calm button { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pp-site-calm [hidden] { display: none; }
+.pp-site-calm :focus-visible { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: var(--focus-ring-offset); }
+.pp-site-calm-wrap { max-width: var(--layout-site-max); margin: 0 auto; padding-inline: var(--layout-site-gutter-desktop); }
+.pp-site-calm-section { padding-bottom: calc(var(--space-1000) + var(--space-150)); scroll-margin-top: var(--space-300); }
+.pp-site-calm-section__grid { display: grid; grid-template-columns: 5fr 7fr; gap: calc(var(--space-800) + var(--space-100)); }
+.pp-site-calm-section__grid--stacked { grid-template-columns: minmax(0, 1fr); gap: calc(var(--space-300) + var(--space-075)); }
+.pp-site-calm-section__grid--stacked > .pp-site-calm-section__head { display: grid; grid-template-columns: 5fr 7fr; align-content: start; column-gap: calc(var(--space-800) + var(--space-100)); }
+.pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__title { grid-row: 1 / 3; }
+.pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__text { margin-top: var(--space-050); max-width: 60ch; }
+.pp-site-calm .pp-site-calm-section__title { font: var(--font-heading-xxlarge); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-xxlarge-tracking); }
+.pp-site-calm .pp-site-calm-section__text { max-width: 44ch; margin-top: var(--space-150); color: var(--color-text-subtle); }
+.pp-site-calm-section__head > .pp-site-calm-link { margin-top: var(--space-200); justify-self: start; }
+.pp-site-calm-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-500); margin-top: calc(var(--space-300) + var(--space-075)); }
+.pp-site-calm-facts__fact { padding: var(--space-150) 0 var(--space-200); border-top: var(--border-width) solid var(--color-border); }
+.pp-site-calm .pp-site-calm-facts__name { font: var(--font-heading-medium); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-medium-tracking); }
+.pp-site-calm .pp-site-calm-facts__text { margin-top: var(--space-050); color: var(--color-text-subtle); font: var(--font-body); }
+@container (max-width: 1023px) {
+  .pp-site-calm-wrap { padding-inline: var(--space-250); }
+  .pp-site-calm-section { padding-bottom: calc(var(--space-600) + var(--space-100)); }
+  .pp-site-calm-section__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-250); }
+  .pp-site-calm .pp-site-calm-section__title { font: var(--font-heading-xlarge); font-weight: var(--font-weight-heavy); letter-spacing: var(--font-heading-xlarge-tracking); }
+  .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head { grid-template-columns: minmax(0, 1fr); }
+  .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__title { grid-row: auto; }
+  .pp-site-calm-section__grid--stacked > .pp-site-calm-section__head > .pp-site-calm-section__text { margin-top: var(--space-150); }
+  .pp-site-calm-facts { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-250); }
+}
+.pp-site-calm-section__body { display: block; }
+/* "Coming soon" beside a module's name: words, not a box. */
+.pp-site-calm-soon { color: var(--color-text-subtle); font: var(--font-body); white-space: nowrap; }
+.pp-site-calm .pp-site-calm-section__more { margin-top: var(--space-200); }

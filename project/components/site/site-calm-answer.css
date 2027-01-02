@@ -1,0 +1,14 @@
+/* Calm site question and answer: pick a question to Batsi, read the answer as a record, then the step that waits for a
+   person. Spec: site-calm-answer.md. The answer changes at once, only on a press. */
+.pp-site-calm-ask__questions { margin-top: var(--space-250); }
+.pp-site-calm .pp-site-calm-ask__question { display: block; width: 100%; min-height: var(--size-control-large); padding: var(--space-150) 0; border-top: var(--border-width) solid var(--color-border); font-weight: var(--font-weight-medium); }
+.pp-site-calm .pp-site-calm-ask__question[aria-pressed="true"] { border-top-color: var(--color-text); font-weight: var(--font-weight-bold); }
+.pp-site-calm .pp-site-calm-ask__question[aria-pressed="false"] { color: var(--color-text-subtle); text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: var(--space-075); }
+.pp-site-calm-ask__answers { min-height: calc(var(--space-1000) * 5); }
+.pp-site-calm-ask__confirm { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-250); margin-top: var(--space-050); padding-top: var(--space-200); border-top: var(--border-width) solid var(--color-text); }
+.pp-site-calm .pp-site-calm-ask__prompt { flex: 1 1 calc(var(--space-1000) * 3); font-weight: var(--font-weight-semibold); }
+@container (max-width: 1023px) {
+  .pp-site-calm-ask__answers { min-height: 0; }
+}
+.pp-site-calm-ask__answer { display: block; }
+.pp-site-calm-ask { display: block; }

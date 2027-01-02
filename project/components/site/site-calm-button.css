@@ -1,0 +1,6 @@
+/* Calm site button: the one filled button on a screen, and the underlined link used for everything else.
+   Spec: site-calm-button.md. */
+.pp-site-calm .pp-site-calm-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--size-control-large); padding: 0 var(--space-300); border-radius: var(--radius-full); background: var(--color-background-neutral-bold); color: var(--color-text-inverse); font: var(--font-body-large); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.pp-site-calm .pp-site-calm-button--small { min-height: var(--size-touch-target); padding: 0 var(--space-250); }
+.pp-site-calm .pp-site-calm-button--inverse { background: var(--elevation-surface-raised); color: var(--color-text); }
+.pp-site-calm .pp-site-calm-link { display: inline-flex; align-items: center; min-height: var(--size-touch-target); font-weight: var(--font-weight-semibold); text-decoration: underline; text-decoration-color: var(--color-border-brand); text-decoration-thickness: var(--border-width-selected); text-underline-offset: var(--space-075); }
