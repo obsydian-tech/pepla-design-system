@@ -137,6 +137,8 @@ The Angular app runs the same rules on its templates and stylesheets, plus a ban
 | Settings | `settings` |
 | Overview | `layout-dashboard` |
 | Company or department | `building-2` |
+| Sample company logo, a haulage firm (kits only) | `truck` |
+| Sample company logo, a bakery (kits only) | `croissant` |
 | Roles (open roles to hire for) | `briefcase` |
 | Modules switched on for a company | `layout-grid` |
 

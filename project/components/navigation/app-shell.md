@@ -33,6 +33,7 @@ The app shell is the frame of every Naleko People page. It places the side navig
 | --- | --- |
 | `pp-app-shell` | The frame. Applies the phone layout on its own under 768px |
 | `pp-app-shell--phone` | Forces the phone layout in a narrow frame, for docs and previews |
+| `pp-app-shell--brand` | A company's colour on buttons, links and the top bar underline, for docs and previews. Set `--_brand`, `--_brand-hovered` and `--_brand-text`, all three |
 | `pp-app-shell--inline` | A fixed-height frame instead of the full viewport, for docs. Set `--_height` to change it (default 520px) |
 
 ## States

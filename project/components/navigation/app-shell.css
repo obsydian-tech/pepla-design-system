@@ -11,6 +11,17 @@
   background: var(--elevation-surface);
   color: var(--color-text);
 }
+/* A company's colour on buttons and links, for docs and previews. The app writes the same tokens itself
+   (hr-portal core/company-colour.ts). Give all three inputs: --_brand, --_brand-hovered and --_brand-text. */
+.pp-app-shell--brand {
+  --color-background-brand-bold: var(--_brand);
+  --color-background-brand-bold-hovered: var(--_brand-hovered);
+  --color-background-brand-bold-pressed: var(--_brand-hovered);
+  --color-text-brand: var(--_brand-text);
+  --color-link: var(--_brand-text);
+  --color-link-pressed: var(--_brand-text);
+  --color-link-visited: var(--_brand-text);
+}
 .pp-app-shell:has(> .pp-side-navigation--collapsed) { --_sidebar: var(--layout-sidebar-width-collapsed); }
 
 /* Slots: the existing components, placed */
