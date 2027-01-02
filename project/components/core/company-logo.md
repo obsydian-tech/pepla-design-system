@@ -15,7 +15,7 @@ A company's own logo in a small white box. It leads the header of a company's fr
 
 1. **Box** (`pp-company-logo`): a white box with a 1px border (`--color-border`) and `--radius-medium` corners. It is white in both themes: it carries `data-theme="light"` so a logo drawn for a white page stays readable in dark theme.
 2. **Image** (`pp-company-logo__image`): the company's one logo, scaled to fit inside the box without stretching and never cropped (`object-fit: contain`). Its text alternative is "{company name} logo".
-3. **Name** (`pp-company-logo__name`, with `pp-company-logo--text`): shown only when there is no logo. One line in the heading font, weight 800; a long name ends in an ellipsis, and the full name is in a `title`.
+3. **Name** (`pp-company-logo__name`, with `pp-company-logo--text`): in the header, shown only when there is no logo (on the plain Sign-in page the name always shows, as text beside the box, and wraps). One line in the heading font, weight 800; a long name ends in an ellipsis, and the full name is in a `title`.
 4. **Sample mark** (`pp-company-logo__mark`): only in these docs and the kits, where a Lucide icon stands in for a company's picture, because the design system draws no raw images. `--_mark` gives a sample its own colour.
 
 ## Sizes
@@ -39,7 +39,7 @@ The sizes are the same on a phone and on a desktop.
 
 - It links to the person's home page, as the Naleko mark did before, when it sits in the top bar on a phone. In the side menu it is part of the company switcher.
 - It never grows: a long name or a wide picture stays inside the box.
-- It is not shown on the shared sign-in page or the public pages.
+- Before sign-in it shows only on the plain Sign-in page, when the company is known from an invite link or from this device. The name stands beside it as text, so the picture has an empty text alternative there. With no logo, the name stands alone, without the box. It is not shown on the public pages.
 
 ## Content
 
@@ -56,7 +56,7 @@ The app draws no company logo anywhere in its frame today: the side menu shows t
 - **Do** ask for PNG or JPG, up to 1 MB. **Don't** accept other file types.
 - **Do** keep the box white in both themes. **Don't** colour the box or stretch the picture to fill it.
 - **Do** show the company's name as text when there is no logo. **Don't** draw a placeholder picture.
-- **Don't** show it on the shared sign-in page: that page shows Naleko People and no company.
+- **Do** show it on the plain Sign-in page when the company is known. **Don't** guess a company, and **don't** show a company's colour there.
 
 ## Accessibility
 

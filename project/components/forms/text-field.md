@@ -2,7 +2,7 @@
 name: Text field
 group: forms
 status: ready
-classes: pp-text-field, pp-text-field-audit
+classes: pp-text-field, pp-text-field-audit, pp-text-field--line, pp-text-field--code, pp-text-field__action--word
 primeng: reference only (built without PrimeNG) — InputText (pInputText), InputNumber (p-inputnumber), InputGroup (p-inputgroup), Password (p-password)
 replaces: pInputText with inline styles, .form-control, p-inputgroup addons, plain-text ID and bank numbers
 ---
@@ -50,6 +50,14 @@ Put `pp-text-field` straight on the `<input>` when there is nothing else in the 
 | Read only | `--elevation-surface-sunken` and a light border; the value can be selected and copied |
 | Masked | Value shows as `•••••••••0876`; the eye button reveals it |
 | Revealed | Full value, `aria-pressed="true"` on the button, and a line that says who saw it and when |
+
+## Line, word button and code
+
+Only on the plain Sign-in page (see Sign-in page).
+
+- `pp-text-field--line`: one line under the field and no box. Text is 16px at every width and the field is at least 48px high. The line is `color.border.input`. Focus and error make it 2px; the focus line is violet like every focus ring. The fixed email has quiet text, a light line and no grey box, and stays `readonly`, not disabled. Use it together with `pp-text-field`, as in `pp-text-field pp-text-field--line`.
+- `pp-text-field__action--word`: the word Show or Hide as the button inside the field, 44 by 44px or more. See Password.
+- `pp-text-field--code`: the 6-digit code, used with `--line`. One `<input>` with `inputmode="numeric"`, `autocomplete="one-time-code"` and `maxlength="6"`. Large figures with wide spacing (`--size-tracking-code`). Never six boxes.
 
 ## Behaviour
 

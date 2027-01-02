@@ -384,6 +384,15 @@ dl.pp-stack, dl.pp-grid, dl.pp-inline { margin: 0; }
 .pp-button-group--end { justify-content: flex-end; }
 @media (max-width: 479px) { .pp-button-group--stack-phone { flex-direction: column-reverse; align-items: stretch; } }
 
+/* Ink (NH-609): the one dark button before sign-in. Only on the plain Sign-in page, always together with --primary.
+   It reads the neutral-bold tokens and no brand token, so a company colour cannot reach it. Busy and disabled stay as they are. */
+.pp-button--primary.pp-button--ink:not(:disabled):not([aria-disabled="true"]) {
+  --_bg: var(--color-background-neutral-bold);
+  --_bg-hover: var(--color-background-neutral-bold-hovered);
+  --_bg-press: var(--color-background-neutral-bold-pressed);
+  --_fg: var(--color-text-inverse);
+}
+
 /* ---- actions/link ---- */
 /* Link. Spec: link.md
    Links go somewhere; buttons do something. */
@@ -888,6 +897,18 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 .pp-password-caps > svg { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; color: var(--color-icon-warning); }
 .pp-password-caps[hidden] { display: none; }
 
+/* Words (NH-609): Show and Hide as words on the pages before sign-in. The spoken name does not change. */
+.pp-password.pp-password--words .pp-text-field__action > svg { display: none; }
+
+/* Ticks: the rule as five short items. Met: a check, success colour, bolder. Not met: a short dash, quiet text.
+   The state is also said in hidden words, and the list is not a live region. */
+.pp-password-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-050) var(--space-300); margin: var(--space-050) 0 0; padding: 0; list-style: none; font: var(--font-body); letter-spacing: var(--font-body-tracking); color: var(--color-text-subtle); }
+.pp-password-rules__item { display: flex; align-items: center; gap: var(--space-100); min-width: 0; }
+.pp-password-rules__item::before { content: ""; flex: none; width: var(--space-100); height: var(--border-width); margin-inline: var(--space-050); background: currentColor; }
+.pp-password-rules__item > svg { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; stroke-width: 3; color: var(--color-icon-success); }
+.pp-password-rules__item--met { color: var(--color-text-success); font-weight: var(--font-weight-semibold); }
+.pp-password-rules__item--met::before { display: none; }
+
 /* ---- forms/qr-code ---- */
 /* QR code. Spec: qr-code.md */
 .pp-qr-code {
@@ -1144,6 +1165,20 @@ legend.pp-field__label { margin-bottom: var(--space-075); }
 .pp-select.pp-select--plain > svg { right: 0; width: var(--size-icon-small); height: var(--size-icon-small); }
 @media (pointer: coarse) { .pp-select.pp-select--plain { min-height: var(--size-touch-target); } }
 
+/* Line (NH-609): a country list with one line under it and no box, for the plain Sign-in page */
+.pp-select.pp-select--line {
+  min-height: var(--size-control-large);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--_border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 var(--border-width) 0 var(--_ring);
+  font: var(--font-body-large);
+  letter-spacing: var(--font-body-large-tracking);
+}
+.pp-select--line > .pp-select__input, .pp-select--line > .pp-select__value { padding-left: 0; }
+.pp-select.pp-select--line > svg { right: 0; }
+
 /* ---- forms/slider ---- */
 /* Slider. Spec: slider.md
    A native <input type="range">, 44px tall to touch, with the value shown beside the label.
@@ -1346,6 +1381,47 @@ input.pp-text-field--numeric { font-variant-numeric: tabular-nums; }
 @media (max-width: 767px) {
   .pp-text-field, .pp-text-field--small { min-height: var(--size-control-large); font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); }
   .pp-text-field__action { width: var(--size-touch-target); height: var(--size-touch-target); margin-right: 0; }
+}
+
+/* Line (NH-609): one line under the field and no box, for the plain Sign-in page. 16px text at every width, 48px high.
+   Doubled class names, as in .pp-text-field.pp-search--line, so they beat the old single-class rules. The focus and error line is 2px. */
+.pp-text-field.pp-text-field--line {
+  min-height: var(--size-control-large);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--_border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 var(--border-width) 0 var(--_ring);
+  font: var(--font-body-large);
+  letter-spacing: var(--font-body-large-tracking);
+}
+input.pp-text-field.pp-text-field--line { padding: 0; }
+.pp-text-field--line > .pp-text-field__input { padding-inline: 0; }
+/* The fixed email: quiet words, a light line, no grey box. It stays readonly, not disabled. */
+.pp-text-field.pp-text-field--line[readonly],
+.pp-text-field.pp-text-field--line:has(> .pp-text-field__input[readonly]) { color: var(--color-text-subtle); }
+/* A field filled in by the browser keeps the page colour in dark */
+.pp-text-field.pp-text-field--line:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: 0 var(--border-width) 0 var(--_ring), inset 0 0 0 100px var(--elevation-surface); }
+.pp-text-field--line > .pp-text-field__input:-webkit-autofill { -webkit-text-fill-color: var(--color-text); box-shadow: inset 0 0 0 100px var(--elevation-surface); }
+
+/* The word Show or Hide as the button inside the field (see Password). 44px by 44px or more. */
+.pp-text-field__action.pp-text-field__action--word {
+  width: auto;
+  min-width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  margin-right: 0;
+  padding: 0 var(--space-100);
+  border-radius: var(--radius-medium);
+  color: var(--color-text);
+  font: var(--font-body-strong);
+  letter-spacing: var(--font-body-strong-tracking);
+}
+
+/* Code: the six digits of a sign-in code, one input, large figures with wide spacing. Used with --line. */
+.pp-text-field.pp-text-field--code {
+  font: var(--font-heading-xlarge);
+  letter-spacing: var(--size-tracking-code);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---- forms/textarea ---- */
@@ -2044,6 +2120,24 @@ a.pp-tag:hover { text-decoration: underline; }
 /* Line: a warning or a done message without a box, for a page made of lines */
 .pp-section-message.pp-section-message--line { padding: var(--space-150) 0; border-block: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; box-shadow: none; }
 @media (pointer: coarse), (max-width: 767px) { .pp-section-message--line .pp-button { min-height: var(--size-touch-target); } }
+
+/* Plain (NH-609): a message without a box, for the plain Sign-in page. One 2px line on top in the tone's colour.
+   Not the same as --line, which has a thin line above and below and is for pages inside the app. */
+.pp-section-message.pp-section-message--plain {
+  --_line: var(--color-text);
+  --_icon: var(--color-icon);
+  padding: var(--space-150) 0 var(--space-050);
+  border-top: var(--border-width-selected) solid var(--_line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.pp-section-message--plain.pp-section-message--danger { --_line: var(--color-border-danger); --_icon: var(--color-icon-danger); }
+.pp-section-message--plain.pp-section-message--success { --_line: var(--color-border-success); --_icon: var(--color-icon-success); }
+.pp-section-message--plain .pp-section-message__title { font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); }
+.pp-section-message--plain.pp-section-message--danger .pp-section-message__title { color: var(--color-text-danger); }
+.pp-section-message--plain.pp-section-message--success .pp-section-message__title { color: var(--color-text-success); }
+.pp-section-message--plain .pp-section-message__body { font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); color: var(--color-text-subtle); }
 
 /* ---- messages/tooltip ---- */
 /* Tooltip. Spec: tooltip.md */
@@ -2869,6 +2963,87 @@ button.pp-side-navigation__item:hover { background: var(--color-background-neutr
 @media (max-width: 767px) {
   .pp-sign-in { padding: var(--space-500) var(--layout-gutter-phone) var(--space-400); }
 }
+
+/* ==== Plain look (NH-609): a white page, no box, one dark button, the company's name ahead of ours. ====
+   pp-sign-in--plain is the container: what changes with its width is inside it, never on it.
+   One column up to 1023px (at most 560px, left aligned); two columns from 1024px. */
+.pp-sign-in.pp-sign-in--plain {
+  container-type: inline-size;
+  container-name: pp-sign-in;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: var(--elevation-surface);
+}
+.pp-sign-in--plain .pp-sign-in__sheet { box-sizing: border-box; display: flex; flex-direction: column; flex: 1 0 auto; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-250); }
+
+/* Top: whose page it is. The company's logo in its white box, then the name as text, which wraps. */
+.pp-sign-in--plain .pp-sign-in__who { display: flex; align-items: center; gap: var(--space-150); min-height: var(--space-800); padding-block: var(--space-100); }
+.pp-sign-in--plain .pp-sign-in__who > .pp-company-logo { flex: none; }
+.pp-sign-in--plain .pp-sign-in__who-name { min-width: 0; font: var(--font-heading-medium); letter-spacing: var(--font-heading-medium-tracking); color: var(--color-text); overflow-wrap: anywhere; }
+.pp-sign-in--plain .pp-sign-in__who-name--empty { color: var(--color-text-subtle); }
+/* "Naleko People" as one small line, at the top when no company is known, otherwise at the bottom */
+.pp-sign-in--plain .pp-sign-in__naleko { display: inline-flex; align-items: center; gap: var(--space-100); font: var(--font-body); letter-spacing: var(--font-body-tracking); color: var(--color-text-subtle); }
+
+/* Middle: heading on the left, form on the right */
+.pp-sign-in--plain .pp-sign-in__columns { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-250); flex: 1; width: 100%; max-width: 560px; padding: var(--space-150) 0 var(--space-300); }
+.pp-sign-in--plain .pp-sign-in__heading { align-self: start; min-width: 0; gap: var(--space-150); }
+.pp-sign-in--plain .pp-sign-in__title { font: var(--font-heading-xxlarge); letter-spacing: var(--font-heading-xxlarge-tracking); overflow-wrap: anywhere; text-wrap: balance; }
+.pp-sign-in--plain .pp-sign-in__lead { max-width: 40ch; font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); overflow-wrap: anywhere; }
+.pp-sign-in--plain .pp-sign-in__form { display: flex; flex-direction: column; gap: var(--space-200); min-width: 0; }
+.pp-sign-in--plain .pp-form { gap: var(--space-200); max-width: none; }
+.pp-sign-in--plain .pp-checkbox { font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); }
+/* Small links under the button, in a row */
+.pp-sign-in--plain .pp-sign-in__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-300); font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); }
+.pp-sign-in--plain .pp-sign-in__links > * { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+
+/* Bottom: one line under the sheet */
+.pp-sign-in--plain .pp-sign-in__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-050) var(--space-300); padding: var(--space-150) 0 var(--space-250); border-top: var(--border-width) solid var(--color-border); font: var(--font-body); letter-spacing: var(--font-body-tracking); }
+
+/* Links and the tick box are ink, not violet: violet would bring Naleko People's colour back. */
+.pp-sign-in--plain .pp-link { color: var(--color-text); text-decoration: underline; }
+.pp-sign-in--plain .pp-link.pp-link--subtle { color: var(--color-text-subtle); }
+.pp-sign-in--plain .pp-section-message__body .pp-link { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+.pp-sign-in--plain .pp-button--link { min-height: var(--size-touch-target); height: auto; justify-content: flex-start; padding: var(--space-050) 0; font: var(--font-body-strong); letter-spacing: var(--font-body-strong-tracking); text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.pp-sign-in--plain .pp-button--link:not(:disabled):not([aria-disabled="true"]) { --_fg: var(--color-text); text-decoration: underline; text-decoration-thickness: var(--border-width); text-underline-offset: var(--space-050); }
+/* A waiting link ("Send a new code (24s)") stays quiet and is not underlined */
+.pp-sign-in--plain .pp-button--link:disabled, .pp-sign-in--plain .pp-button--link[aria-disabled="true"] { --_fg: var(--color-text-subtle); font: var(--font-body); letter-spacing: var(--font-body-tracking); text-decoration: none; }
+.pp-sign-in--plain .pp-checkbox__input:checked { --_bg: var(--color-background-neutral-bold); --_border: var(--color-background-neutral-bold); }
+.pp-sign-in--plain .pp-checkbox__input:checked:hover { --_bg: var(--color-background-neutral-bold-hovered); --_border: var(--color-background-neutral-bold-hovered); }
+
+/* Progress when registering: one list that shows two ways. One column: Company, Code, Password in a row. */
+.pp-sign-in--plain .pp-sign-in__steps { display: flex; gap: var(--space-250); margin: var(--space-200) 0 0; padding: 0; list-style: none; border-bottom: var(--border-width) solid var(--color-border); }
+.pp-sign-in--plain .pp-sign-in__step { display: block; margin-bottom: calc(-1 * var(--border-width)); padding: var(--space-100) 0; border-bottom: var(--border-width-selected) solid transparent; font: var(--font-body-large); letter-spacing: var(--font-body-large-tracking); color: var(--color-text-subtle); }
+.pp-sign-in--plain .pp-sign-in__step:not(:has(.pp-sign-in__step-short)) { display: none; }
+.pp-sign-in--plain .pp-sign-in__step--current { border-bottom-color: var(--color-text); font: var(--font-heading-small); letter-spacing: var(--font-heading-small-tracking); color: var(--color-text); }
+.pp-sign-in--plain .pp-sign-in__step--done { color: var(--color-text-success); }
+.pp-sign-in--plain .pp-sign-in__step-state { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pp-sign-in--plain .pp-sign-in__step-long { display: none; }
+.pp-sign-in--plain .pp-sign-in__step-short { display: inline-flex; align-items: center; gap: var(--space-050); }
+.pp-sign-in--plain .pp-sign-in__step-short > svg { width: var(--size-icon-small); height: var(--size-icon-small); flex: none; stroke-width: 3; }
+
+/* Two columns from 1024px of the page's own width */
+@container pp-sign-in (min-width: 1024px) {
+  .pp-sign-in--plain .pp-sign-in__sheet { padding-inline: var(--space-500); }
+  .pp-sign-in--plain .pp-sign-in__who { min-height: var(--space-1000); }
+  .pp-sign-in--plain .pp-sign-in__columns { grid-template-columns: minmax(0, 1fr) 420px; gap: 96px; max-width: none; padding: var(--space-800) 0 var(--space-800); }
+  .pp-sign-in--plain .pp-sign-in__title { font: var(--font-display); letter-spacing: var(--font-display-tracking); }
+  .pp-sign-in--plain .pp-form { gap: var(--space-300); }
+  .pp-sign-in--plain .pp-sign-in__steps { display: block; max-width: 440px; margin-top: var(--space-400); border-top: var(--border-width-selected) solid var(--color-text); border-bottom: 0; }
+  .pp-sign-in--plain .pp-sign-in__step { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-150); margin-bottom: 0; padding: var(--space-150) 0; border-top: var(--border-width) solid var(--color-border); border-bottom: 0; }
+  .pp-sign-in--plain .pp-sign-in__step:first-child { border-top: 0; }
+  .pp-sign-in--plain .pp-sign-in__step:not(:has(.pp-sign-in__step-short)) { display: grid; }
+  .pp-sign-in--plain .pp-sign-in__step-state { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+  .pp-sign-in--plain .pp-sign-in__step--done .pp-sign-in__step-state { font-weight: var(--font-weight-semibold); }
+  .pp-sign-in--plain .pp-sign-in__step--done { color: var(--color-text-subtle); }
+  .pp-sign-in--plain .pp-sign-in__step--done .pp-sign-in__step-state { color: var(--color-text-success); }
+  .pp-sign-in--plain .pp-sign-in__step-long { display: block; }
+  .pp-sign-in--plain .pp-sign-in__step-short { display: none; }
+}
+
+/* Help under a field is 14px; a ticked box that is disabled looks disabled */
+.pp-sign-in--plain .pp-field__help { font: var(--font-body); letter-spacing: var(--font-body-tracking); }
+.pp-sign-in--plain .pp-checkbox__input:checked:disabled { --_bg: var(--color-background-disabled); --_border: var(--color-border-disabled); }
 
 /* ---- navigation/tabs ---- */
 /* Tabs. Spec: tabs.md */

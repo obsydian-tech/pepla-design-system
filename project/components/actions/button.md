@@ -2,7 +2,7 @@
 name: Button
 group: actions
 status: ready
-classes: pp-button, pp-button-group
+classes: pp-button, pp-button-group, pp-button--ink
 primeng: reference only (built without PrimeNG) — Button (p-button)
 replaces: p-button (87 uses), hand-styled .btn-* classes
 ---
@@ -59,11 +59,15 @@ No class gives the neutral filled button, for rare tertiary actions in dense UI.
 - In a button group the primary sits last on desktop (right) and first on phone (top) with `pp-button-group--stack-phone`.
 - A danger action that cannot be undone opens a Modal dialog that names the person and the consequence.
 
+## Ink
+
+`pp-button--ink`: the one dark button before sign-in, always beside `pp-button--primary` (so the "one filled button" check still counts it), and only on the plain Sign-in page. It uses `color.background.neutral.bold` with its hover and pressed steps, and `color.text.inverse`. It reads no brand token, so a company colour cannot reach it. In dark mode it turns cream with dark words. Busy and disabled stay as today.
+
 ## Content
 
 - Verb plus object, sentence case: "Send contract", "Approve 3 documents", "Add new employee".
 - Never "OK", "Submit", "Yes", "Click here". In a confirm dialog, repeat the verb: "Withdraw offer" / "Keep offer".
-- At most 3 words where possible; never wrap to two lines.
+- At most 3 words where possible; never wrap to two lines. The one exception is a link button on the plain Sign-in page that holds a company's name.
 
 ## Accessibility
 

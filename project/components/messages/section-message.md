@@ -2,7 +2,7 @@
 name: Section message
 group: messages
 status: ready
-classes: pp-section-message, pp-section-message--line
+classes: pp-section-message, pp-section-message--line, pp-section-message--plain
 primeng: reference only (built without PrimeNG) — Message (p-message)
 replaces: p-message (11 uses), hand-built alert boxes in forms and drawers
 ---
@@ -49,6 +49,12 @@ A section message explains something about the part of the page it sits in: a re
 
 `pp-section-message--line`: a warning or a done message between two thin lines, without a box or wash, on a page made of lines. Could not load uses Empty state `--line --failed`; loading uses Skeleton in the shape of the lines.
 
+## Plain
+
+`pp-section-message--plain`: a message without a box, for the plain Sign-in page. It takes the box away and puts one 2px line on top, in the tone's colour, with today's `--danger`, `--success`, or neither (neutral). The title is in danger, success or normal text colour and the body in quiet text. Icons: `octagon-alert`, `circle-check`, `info`. It is not `--line`, which has a thin line above and below and is for pages inside the app.
+
+A failed message has `role="alert"`. A success or neutral message has `role="status"`, never `alert`. A standing line that is there from the start ("Already set your password?") has no role. Keep an empty `role="status"` holder on the page and put the words in it, or some screen readers stay silent.
+
 ## Content
 
 - Title states the situation in plain words: "Lerato's contract is waiting on her tax number". No "Warning:" or "Error:" prefix; the icon says that.
@@ -58,9 +64,9 @@ A section message explains something about the part of the page it sits in: a re
 
 ## Accessibility
 
-- Use `role="region"` with `aria-labelledby` pointing at the title for messages present on load.
+- Use `role="region"` with `aria-labelledby` pointing at the title for messages present on load. On the plain Sign-in page such a message has no role: the page is short and it is read in its place.
 - A danger message that appears after an action uses `role="alert"`; a success one uses `role="status"`.
-- The title is a real heading at the right level for the page (often `h3`).
+- The title is a real heading at the right level for the page (often `h3`). On the plain Sign-in page it is a plain paragraph.
 - Status is icon, title and colour together, never colour alone (rule 4).
 - The dismiss button has `aria-label="Dismiss"`; after dismiss, focus moves to the section heading.
 

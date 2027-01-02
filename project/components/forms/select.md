@@ -2,7 +2,7 @@
 name: Select
 group: forms
 status: ready
-classes: pp-select, pp-select-panel, pp-select-option
+classes: pp-select, pp-select-panel, pp-select-option, pp-select--line
 primeng: Select (p-select, formerly p-dropdown), MultiSelect (p-multiselect) — reference only (built without PrimeNG) — pp-select is a native select; the rich select (`<pp-rich-select>`, groups, second lines, icons, a filter) and the multi-select are built on Angular Aria combobox and listbox.
 replaces: p-dropdown with default theme, raw select elements, the stage selector's custom menu
 ---
@@ -50,6 +50,10 @@ A select picks one value from a list someone already knows: a department, a coun
 | Option focused | `pp-select-option--focused` (keyboard) or hover: `--color-background-neutral-subtle-hovered` |
 | Option selected | `aria-selected="true"`: `--color-background-selected`, `--color-text-selected`, check icon |
 | Option disabled | `aria-disabled="true"` and a second line that says when it becomes available |
+
+## Line
+
+`pp-select--line`: a country list with one line under it and no box, with 16px text and at least 48px high. Only on the plain Sign-in page (see Sign-in page). Use it together with `pp-select`.
 
 ## Behaviour
 
